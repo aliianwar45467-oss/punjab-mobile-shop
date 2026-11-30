@@ -1,0 +1,718 @@
+let orderStatusFilter = "All";
+let orderSearch = "";
+let prodSearch = "";
+let prodCatFilter = "All";
+let prodStockFilter = "All";
+let pkgSearch = "";
+let pkgNetFilter = "All";
+let pkgValFilter = "All";
+let admPhoneSearch = "";
+let admPhoneBrand = "All";
+
+const CAT_STYLES = {
+  Chargers: { icon: "plug-zap", tint: "#fff4d6", color: "#f59e0b" },
+  Cables: { icon: "cable", tint: "#e0f2fe", color: "#0ea5e9" },
+  Audio: { icon: "headphones", tint: "#ede9fe", color: "#8b5cf6" },
+  Power: { icon: "battery-charging", tint: "#dcfce7", color: "#00a372" },
+  Protection: { icon: "shield-check", tint: "#ffe4e6", color: "#e11d48" }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  bindAdminEvents();
+  if (sessionStorage.getItem("pms_admin_unlocked") === "1") {
+    unlockAdmin();
+  }
+  if (window.lucide) lucide.createIcons();
+});
+
+function unlockAdmin() {
+  document.getElementById("pin-gate").classList.add("hidden");
+  document.getElementById("admin-shell").classList.remove("hidden");
+  renderAll();
+}
+
+function bindAdminEvents() {
+  document.getElementById("pin-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const pin = document.getElementById("pin-input").value.trim();
+    const settings = PMSStore.getSettings();
+    if (pin === settings.adminPin) {
+      sessionStorage.setItem("pms_admin_unlocked", "1");
+      document.getElementById("pin-error").classList.add("hidden");
+      unlockAdmin();
+    } else {
+      document.getElementById("pin-error").classList.remove("hidden");
+    }
+  });
+
+  document.getElementById("lock-btn").addEventListener("click", () => {
+    sessionStorage.removeItem("pms_admin_unlocked");
+    location.reload();
+  });
+
+  document.querySelectorAll("[data-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll("[data-ostatus]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-ostatus]").forEach((b) => {
+        b.className = "ostatus-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700";
+      });
+      btn.className = "ostatus-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0b1623] text-white";
+      orderStatusFilter = btn.dataset.ostatus;
+      renderOrders();
+    });
+  });
+
+  document.getElementById("order-search").addEventListener("input", (e) => {
+    orderSearch = e.target.value.trim().toLowerCase();
+    renderOrders();
+  });
+
+  // Real-time sync when storefront tabs update localStorage
+  window.addEventListener("storage", () => {
+    if (sessionStorage.getItem("pms_admin_unlocked") === "1") renderAll();
+  });
+  window.addEventListener("focus", () => {
+    if (sessionStorage.getItem("pms_admin_unlocked") === "1") renderAll();
+  });
+
+  // Product search & filters
+  const prodSearchEl = document.getElementById("prod-search");
+  if (prodSearchEl) {
+    prodSearchEl.addEventListener("input", (e) => {
+      prodSearch = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+  }
+  const prodCatEl = document.getElementById("prod-cat-filter");
+  if (prodCatEl) {
+    prodCatEl.addEventListener("change", (e) => {
+      prodCatFilter = e.target.value;
+      renderProducts();
+    });
+  }
+  const prodStockEl = document.getElementById("prod-stock-filter");
+  if (prodStockEl) {
+    prodStockEl.addEventListener("change", (e) => {
+      prodStockFilter = e.target.value;
+      renderProducts();
+    });
+  }
+
+  // Package search & filters
+  const pkgSearchEl = document.getElementById("pkg-search");
+  if (pkgSearchEl) {
+    pkgSearchEl.addEventListener("input", (e) => {
+      pkgSearch = e.target.value.trim().toLowerCase();
+      renderPackagesAdmin();
+    });
+  }
+  const pkgNetEl = document.getElementById("pkg-net-filter");
+  if (pkgNetEl) {
+    pkgNetEl.addEventListener("change", (e) => {
+      pkgNetFilter = e.target.value;
+      renderPackagesAdmin();
+    });
+  }
+  const pkgValEl = document.getElementById("pkg-val-filter");
+  if (pkgValEl) {
+    pkgValEl.addEventListener("change", (e) => {
+      pkgValFilter = e.target.value;
+      renderPackagesAdmin();
+    });
+  }
+
+  // Phone search, filter & form
+  const admPhSearch = document.getElementById("adm-phone-search");
+  if (admPhSearch) {
+    admPhSearch.addEventListener("input", (e) => {
+      admPhoneSearch = e.target.value.trim().toLowerCase();
+      renderPhonesAdmin();
+    });
+  }
+  const admPhBrand = document.getElementById("adm-phone-brand");
+  if (admPhBrand) {
+    admPhBrand.addEventListener("change", (e) => {
+      admPhoneBrand = e.target.value;
+      renderPhonesAdmin();
+    });
+  }
+  const phoneForm = document.getElementById("phone-form");
+  if (phoneForm) {
+    phoneForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idVal = document.getElementById("ph-id").value;
+      const list = PMSStore.getPhones();
+      const phone = {
+        id: idVal ? Number(idVal) : Date.now(),
+        name: document.getElementById("ph-name").value.trim(),
+        brand: document.getElementById("ph-brand").value,
+        condition: document.getElementById("ph-cond").value,
+        specs: document.getElementById("ph-specs").value.trim(),
+        price: Number(document.getElementById("ph-price").value),
+        stock: Number(document.getElementById("ph-stock").value),
+        badge: document.getElementById("ph-badge").value,
+        warranty: document.getElementById("ph-warranty").value.trim()
+      };
+      if (idVal) {
+        const idx = list.findIndex((x) => x.id === Number(idVal));
+        if (idx !== -1) list[idx] = phone;
+      } else {
+        list.unshift(phone);
+      }
+      PMSStore.savePhones(list);
+      closeAdminModal("phone-modal");
+      renderPhonesAdmin();
+      showAdminToast("Mobile phone saved and synced to storefront.");
+    });
+  }
+
+  document.getElementById("product-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const idVal = document.getElementById("prod-id").value;
+    const cat = document.getElementById("prod-cat").value;
+    const style = CAT_STYLES[cat] || CAT_STYLES.Protection;
+    const products = PMSStore.getProducts();
+
+    const item = {
+      id: idVal ? Number(idVal) : Date.now(),
+      name: document.getElementById("prod-name").value.trim(),
+      category: cat,
+      price: Number(document.getElementById("prod-price").value),
+      stock: Number(document.getElementById("prod-stock").value),
+      badge: document.getElementById("prod-badge").value.trim() || "In Stock",
+      warranty: document.getElementById("prod-warranty").value.trim(),
+      icon: style.icon,
+      tint: style.tint,
+      color: style.color
+    };
+
+    if (idVal) {
+      const idx = products.findIndex((p) => p.id === Number(idVal));
+      if (idx !== -1) products[idx] = item;
+    } else {
+      products.unshift(item);
+    }
+
+    PMSStore.saveProducts(products);
+    closeAdminModal("product-modal");
+    renderProducts();
+    showAdminToast("Product saved and synced to storefront.");
+  });
+
+  document.getElementById("settings-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const s = PMSStore.getSettings();
+    s.whatsapp = document.getElementById("set-whatsapp").value.trim();
+    s.adminPin = document.getElementById("set-pin").value.trim();
+    s.codFee = Number(document.getElementById("set-cod").value);
+    s.freeShippingThreshold = Number(document.getElementById("set-free").value);
+    s.promoCode = document.getElementById("set-promo").value.trim().toUpperCase();
+    s.promoDiscountPercent = Number(document.getElementById("set-discount").value);
+    PMSStore.saveSettings(s);
+    showAdminToast("Settings saved.");
+  });
+
+  document.getElementById("package-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const idVal = document.getElementById("pkg-id").value;
+    const list = PMSStore.getPackages();
+    const pkg = {
+      id: idVal ? Number(idVal) : Date.now(),
+      network: document.getElementById("pkg-network").value,
+      validity: document.getElementById("pkg-validity").value,
+      name: document.getElementById("pkg-name").value.trim(),
+      price: Number(document.getElementById("pkg-price").value),
+      type: document.getElementById("pkg-type").value,
+      durationLabel: document.getElementById("pkg-duration").value.trim(),
+      data: document.getElementById("pkg-data").value.trim(),
+      onNet: document.getElementById("pkg-onnet").value.trim() || "—",
+      offNet: document.getElementById("pkg-offnet").value.trim() || "—",
+      sms: document.getElementById("pkg-sms").value.trim() || "—"
+    };
+
+    if (idVal) {
+      const idx = list.findIndex((x) => x.id === Number(idVal));
+      if (idx !== -1) list[idx] = pkg;
+    } else {
+      list.unshift(pkg);
+    }
+
+    PMSStore.savePackages(list);
+    closeAdminModal("package-modal");
+    renderPackagesAdmin();
+    showAdminToast("Package saved and synced to storefront.");
+  });
+}
+
+function switchTab(tab) {
+  const titles = {
+    overview: "Home",
+    orders: "Orders",
+    products: "Products",
+    phones: "Mobile Phones",
+    packages: "Mobile Packages",
+    services: "Service Requests",
+    prints: "Print & Studio Jobs",
+    settings: "Settings"
+  };
+  document.getElementById("page-title").textContent = titles[tab] || "Admin";
+  document.querySelectorAll("[data-tab]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  ["overview", "orders", "products", "phones", "packages", "services", "prints", "settings"].forEach((t) => {
+    document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+  });
+  renderAll();
+}
+
+function renderAll() {
+  renderOverview();
+  renderOrders();
+  renderProducts();
+  renderPhonesAdmin();
+  renderPackagesAdmin();
+  renderServices();
+  renderPrints();
+  renderSettings();
+  if (window.lucide) lucide.createIcons();
+}
+
+function statusPill(status) {
+  const map = {
+    Pending: "bg-amber-100 text-amber-800",
+    Processing: "bg-sky-100 text-sky-800",
+    "In Progress": "bg-sky-100 text-sky-800",
+    "Ready for Pickup": "bg-purple-100 text-purple-800",
+    Completed: "bg-emerald-100 text-emerald-800",
+    Cancelled: "bg-rose-100 text-rose-700"
+  };
+  return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${map[status] || "bg-slate-100 text-slate-700"}">${status}</span>`;
+}
+
+function renderOverview() {
+  const orders = PMSStore.getOrders();
+  const services = PMSStore.getServices();
+  const prints = PMSStore.getPrints();
+
+  const revenue = orders.filter((o) => o.status !== "Cancelled").reduce((s, o) => s + (o.total || 0), 0);
+  const pendingOrders = orders.filter((o) => o.status === "Pending").length;
+  const pendingServices = services.filter((s) => s.status !== "Completed").length;
+  const pendingPrints = prints.filter((p) => p.status !== "Completed").length;
+
+  document.getElementById("kpi-revenue").textContent = `Rs. ${revenue.toLocaleString()}`;
+  document.getElementById("kpi-pending-orders").textContent = pendingOrders;
+  document.getElementById("kpi-services").textContent = services.length;
+  document.getElementById("kpi-prints").textContent = prints.length;
+
+  document.getElementById("nav-orders-badge").textContent = pendingOrders;
+  document.getElementById("nav-services-badge").textContent = pendingServices;
+  document.getElementById("nav-prints-badge").textContent = pendingPrints;
+
+  document.getElementById("overview-orders").innerHTML =
+    orders.slice(0, 4).map((o) => `
+      <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+        <div>
+          <div class="font-bold text-[#0b1623]">#${o.id} • ${o.customerName}</div>
+          <div class="text-slate-500">${o.items.length} item(s) • Rs. ${o.total.toLocaleString()}</div>
+        </div>
+        ${statusPill(o.status)}
+      </div>
+    `).join("") || `<div class="text-slate-400">No orders yet.</div>`;
+
+  const combined = [
+    ...services.map((s) => ({ title: s.type, sub: `${s.name} (${s.phone})`, status: s.status })),
+    ...prints.map((p) => ({ title: `Print: ${p.fileName}`, sub: `${p.name} • ${p.printType}`, status: p.status }))
+  ].slice(0, 4);
+
+  document.getElementById("overview-requests").innerHTML =
+    combined.map((r) => `
+      <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+        <div>
+          <div class="font-bold text-[#0b1623]">${r.title}</div>
+          <div class="text-slate-500">${r.sub}</div>
+        </div>
+        ${statusPill(r.status)}
+      </div>
+    `).join("") || `<div class="text-slate-400">No requests yet.</div>`;
+}
+
+function renderOrders() {
+  const orders = PMSStore.getOrders().filter((o) => {
+    const matchStatus = orderStatusFilter === "All" || o.status === orderStatusFilter;
+    const matchSearch =
+      !orderSearch ||
+      o.id.toLowerCase().includes(orderSearch) ||
+      o.customerName.toLowerCase().includes(orderSearch) ||
+      o.phone.toLowerCase().includes(orderSearch);
+    return matchStatus && matchSearch;
+  });
+
+  document.getElementById("orders-tbody").innerHTML =
+    orders.map((o) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-3 px-4 font-bold text-[#0b1623]">#${o.id}</td>
+        <td class="py-3 px-4">
+          <div class="font-semibold">${o.customerName}</div>
+          <div class="text-slate-500">${o.phone}</div>
+        </td>
+        <td class="py-3 px-4 text-slate-600">${o.deliveryMethod === "pickup" ? "Shop Pickup" : o.city}</td>
+        <td class="py-3 px-4 text-slate-600">${o.paymentMethod}${o.tid ? ` (${o.tid})` : ""}</td>
+        <td class="py-3 px-4 font-bold">Rs. ${o.total.toLocaleString()}</td>
+        <td class="py-3 px-4">${statusPill(o.status)}</td>
+        <td class="py-3 px-4 text-right">
+          <button onclick="openOrderModal('${o.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-[#0b1623]">Manage</button>
+        </td>
+      </tr>
+    `).join("") || `<tr><td colspan="7" class="py-8 text-center text-slate-400">No matching orders.</td></tr>`;
+}
+
+function openOrderModal(id) {
+  const o = PMSStore.getOrders().find((x) => x.id === id);
+  if (!o) return;
+  document.getElementById("om-title").textContent = `Order #${o.id}`;
+  document.getElementById("om-body").innerHTML = `
+    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+      <div><strong>Customer:</strong> ${o.customerName} (${o.phone})</div>
+      <div><strong>Delivery:</strong> ${o.address} (${o.city})</div>
+      <div><strong>Payment:</strong> ${o.paymentMethod}${o.tid ? ` • TID: ${o.tid}` : ""}</div>
+      ${o.note ? `<div><strong>Note:</strong> ${o.note}</div>` : ""}
+    </div>
+    <div class="space-y-1.5">
+      <div class="font-bold text-[#0b1623]">Items</div>
+      ${o.items.map((i) => `<div class="flex justify-between"><span>${i.name} x${i.qty}</span><span class="font-semibold">Rs. ${(i.price * i.qty).toLocaleString()}</span></div>`).join("")}
+      <div class="flex justify-between pt-2 border-t border-slate-200 font-extrabold text-sm">
+        <span>Total</span><span>Rs. ${o.total.toLocaleString()}</span>
+      </div>
+    </div>
+    <div class="pt-2 flex items-center gap-2">
+      <select id="om-status" class="admin-input flex-1">
+        ${["Pending", "Processing", "Completed", "Cancelled"].map((st) => `<option ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+      </select>
+      <button onclick="saveOrderStatus('${o.id}')" class="px-4 py-2 rounded-xl bg-[#00a372] text-white font-bold">Update</button>
+    </div>
+  `;
+  const modal = document.getElementById("order-modal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function saveOrderStatus(id) {
+  const status = document.getElementById("om-status").value;
+  const orders = PMSStore.getOrders();
+  const idx = orders.findIndex((o) => o.id === id);
+  if (idx !== -1) {
+    orders[idx].status = status;
+    PMSStore.saveOrders(orders);
+  }
+  closeAdminModal("order-modal");
+  renderAll();
+  showAdminToast(`Order #${id} marked ${status}`);
+}
+
+function renderProducts() {
+  const products = PMSStore.getProducts().filter((p) => {
+    const stock = p.stock ?? 10;
+    const matchSearch =
+      !prodSearch ||
+      p.name.toLowerCase().includes(prodSearch) ||
+      p.category.toLowerCase().includes(prodSearch) ||
+      (p.badge || "").toLowerCase().includes(prodSearch) ||
+      (p.warranty || "").toLowerCase().includes(prodSearch);
+    const matchCat = prodCatFilter === "All" || p.category === prodCatFilter;
+    const matchStock =
+      prodStockFilter === "All" ||
+      (prodStockFilter === "In Stock" && stock > 5) ||
+      (prodStockFilter === "Low Stock" && stock > 0 && stock <= 5) ||
+      (prodStockFilter === "Out of Stock" && stock <= 0);
+    return matchSearch && matchCat && matchStock;
+  });
+
+  document.getElementById("products-tbody").innerHTML =
+    products
+      .map((p) => {
+        const stock = p.stock ?? 10;
+        const stockBadge =
+          stock <= 0
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Out of stock</span>`
+            : stock <= 5
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">${stock} left (Low)</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${stock} in stock</span>`;
+        const st = CAT_STYLES[p.category] || CAT_STYLES.Protection;
+        return `
+      <tr class="hover:bg-slate-50">
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:${p.tint || st.tint};color:${p.color || st.color}"><i data-lucide="${p.icon || st.icon}" class="w-4 h-4"></i></span>
+            <div>
+              <div class="font-bold text-[#0b1623]">${p.name}</div>
+              <div class="text-[11px] text-slate-400">${p.warranty}</div>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-4 text-slate-600 font-medium">${p.category}</td>
+        <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${p.badge || "In Stock"}</span></td>
+        <td class="py-3 px-4 font-bold">Rs. ${p.price.toLocaleString()}</td>
+        <td class="py-3 px-4">${stockBadge}</td>
+        <td class="py-3 px-4 text-right space-x-2">
+          <button onclick="openProductModal(${p.id})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0b1623] font-semibold">Edit</button>
+          <button onclick="deleteProduct(${p.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold">Delete</button>
+        </td>
+      </tr>`;
+      })
+      .join("") || `<tr><td colspan="6" class="py-8 text-center text-slate-400">No products match your search or filter.</td></tr>`;
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function openProductModal(id = null) {
+  const form = document.getElementById("product-form");
+  form.reset();
+  document.getElementById("prod-id").value = "";
+  document.getElementById("product-modal-title").textContent = id ? "Edit Product" : "Add Product";
+
+  if (id) {
+    const p = PMSStore.getProducts().find((x) => x.id === id);
+    if (p) {
+      document.getElementById("prod-id").value = p.id;
+      document.getElementById("prod-name").value = p.name;
+      document.getElementById("prod-cat").value = p.category;
+      document.getElementById("prod-price").value = p.price;
+      document.getElementById("prod-stock").value = p.stock ?? 10;
+      document.getElementById("prod-badge").value = p.badge || "In Stock";
+      document.getElementById("prod-warranty").value = p.warranty;
+    }
+  }
+  const modal = document.getElementById("product-modal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function deleteProduct(id) {
+  const list = PMSStore.getProducts().filter((p) => p.id !== id);
+  PMSStore.saveProducts(list);
+  renderProducts();
+  showAdminToast("Product deleted.");
+}
+
+function renderPhonesAdmin() {
+  const tbody = document.getElementById("phones-tbody");
+  if (!tbody) return;
+  const list = PMSStore.getPhones().filter((ph) => {
+    const matchSearch =
+      !admPhoneSearch ||
+      ph.name.toLowerCase().includes(admPhoneSearch) ||
+      ph.brand.toLowerCase().includes(admPhoneSearch) ||
+      ph.specs.toLowerCase().includes(admPhoneSearch);
+    const matchBrand = admPhoneBrand === "All" || ph.brand === admPhoneBrand;
+    return matchSearch && matchBrand;
+  });
+
+  tbody.innerHTML =
+    list
+      .map(
+        (ph) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-3 px-4">
+          <div class="font-bold text-[#0b1623]">${ph.name}</div>
+          <div class="text-[11px] text-slate-400">${ph.specs}</div>
+        </td>
+        <td class="py-3 px-4 font-semibold">${ph.brand}</td>
+        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700">${ph.condition}</span></td>
+        <td class="py-3 px-4 font-bold">Rs. ${Number(ph.price).toLocaleString()}</td>
+        <td class="py-3 px-4">${ph.stock ?? 1} in stock</td>
+        <td class="py-3 px-4 text-right space-x-2">
+          <button onclick="openPhoneModal(${ph.id})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0b1623] font-semibold">Edit</button>
+          <button onclick="deletePhone(${ph.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold">Delete</button>
+        </td>
+      </tr>`
+      )
+      .join("") || `<tr><td colspan="6" class="py-8 text-center text-slate-400">No phones match your search.</td></tr>`;
+}
+
+function openPhoneModal(id = null) {
+  const form = document.getElementById("phone-form");
+  form.reset();
+  document.getElementById("ph-id").value = "";
+  document.getElementById("phone-modal-title").textContent = id ? "Edit Mobile Phone" : "Add Mobile Phone";
+  if (id) {
+    const ph = PMSStore.getPhones().find((x) => x.id === id);
+    if (ph) {
+      document.getElementById("ph-id").value = ph.id;
+      document.getElementById("ph-name").value = ph.name;
+      document.getElementById("ph-brand").value = ph.brand;
+      document.getElementById("ph-cond").value = ph.condition;
+      document.getElementById("ph-specs").value = ph.specs;
+      document.getElementById("ph-price").value = ph.price;
+      document.getElementById("ph-stock").value = ph.stock ?? 1;
+      document.getElementById("ph-badge").value = ph.badge || "In Stock";
+      document.getElementById("ph-warranty").value = ph.warranty;
+    }
+  }
+  const modal = document.getElementById("phone-modal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function deletePhone(id) {
+  const list = PMSStore.getPhones().filter((p) => p.id !== id);
+  PMSStore.savePhones(list);
+  renderPhonesAdmin();
+  showAdminToast("Phone deleted.");
+}
+
+function renderPackagesAdmin() {
+  const tbody = document.getElementById("packages-tbody");
+  if (!tbody) return;
+  const list = PMSStore.getPackages().filter((p) => {
+    const matchSearch =
+      !pkgSearch ||
+      p.name.toLowerCase().includes(pkgSearch) ||
+      p.network.toLowerCase().includes(pkgSearch) ||
+      p.data.toLowerCase().includes(pkgSearch) ||
+      String(p.price).includes(pkgSearch);
+    const matchNet = pkgNetFilter === "All" || p.network === pkgNetFilter;
+    const matchVal = pkgValFilter === "All" || p.validity === pkgValFilter;
+    return matchSearch && matchNet && matchVal;
+  });
+
+  tbody.innerHTML =
+    list
+      .map(
+        (p) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-3 px-4 font-bold text-[#0b1623]">${p.network}</td>
+        <td class="py-3 px-4 font-semibold">${p.name}<div class="text-[11px] text-slate-400">${p.type}</div></td>
+        <td class="py-3 px-4 text-slate-600">${p.durationLabel}</td>
+        <td class="py-3 px-4 text-slate-600">${p.data} • On: ${p.onNet} • Off: ${p.offNet}</td>
+        <td class="py-3 px-4 font-bold">Rs. ${Number(p.price).toLocaleString()}</td>
+        <td class="py-3 px-4 text-right space-x-2">
+          <button onclick="openPackageModal(${p.id})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0b1623] font-semibold">Edit</button>
+          <button onclick="deletePackage(${p.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold">Delete</button>
+        </td>
+      </tr>`
+      )
+      .join("") || `<tr><td colspan="6" class="py-8 text-center text-slate-400">No packages match your search or filter.</td></tr>`;
+}
+
+function openPackageModal(id = null) {
+  const form = document.getElementById("package-form");
+  form.reset();
+  document.getElementById("pkg-id").value = "";
+  document.getElementById("package-modal-title").textContent = id ? "Edit Package" : "Add Package";
+
+  if (id) {
+    const p = PMSStore.getPackages().find((x) => x.id === id);
+    if (p) {
+      document.getElementById("pkg-id").value = p.id;
+      document.getElementById("pkg-network").value = p.network;
+      document.getElementById("pkg-validity").value = p.validity;
+      document.getElementById("pkg-name").value = p.name;
+      document.getElementById("pkg-price").value = p.price;
+      document.getElementById("pkg-type").value = p.type;
+      document.getElementById("pkg-duration").value = p.durationLabel;
+      document.getElementById("pkg-data").value = p.data;
+      document.getElementById("pkg-onnet").value = p.onNet;
+      document.getElementById("pkg-offnet").value = p.offNet;
+      document.getElementById("pkg-sms").value = p.sms;
+    }
+  }
+  const modal = document.getElementById("package-modal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function deletePackage(id) {
+  const list = PMSStore.getPackages().filter((p) => p.id !== id);
+  PMSStore.savePackages(list);
+  renderPackagesAdmin();
+  showAdminToast("Package deleted.");
+}
+
+function renderServices() {
+  const list = PMSStore.getServices();
+  document.getElementById("services-tbody").innerHTML = list
+    .map(
+      (s) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-3 px-4 font-bold">${s.id}</td>
+        <td class="py-3 px-4 font-semibold text-[#0b1623]">${s.type}</td>
+        <td class="py-3 px-4">${s.name}<div class="text-slate-500">${s.phone}</div></td>
+        <td class="py-3 px-4 text-slate-600 max-w-xs">${s.details}</td>
+        <td class="py-3 px-4">
+          <select onchange="updateServiceStatus('${s.id}', this.value)" class="admin-input !py-1 !px-2 !w-auto">
+            ${["Pending", "In Progress", "Completed"].map((st) => `<option ${s.status === st ? "selected" : ""}>${st}</option>`).join("")}
+          </select>
+        </td>
+      </tr>`
+    )
+    .join("");
+}
+
+function updateServiceStatus(id, status) {
+  const list = PMSStore.getServices();
+  const idx = list.findIndex((s) => s.id === id);
+  if (idx !== -1) {
+    list[idx].status = status;
+    PMSStore.saveServices(list);
+    renderOverview();
+    showAdminToast(`Service ${id} updated.`);
+  }
+}
+
+function renderPrints() {
+  const list = PMSStore.getPrints();
+  document.getElementById("prints-tbody").innerHTML = list
+    .map(
+      (p) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-3 px-4 font-bold">${p.id}</td>
+        <td class="py-3 px-4 font-semibold text-[#0b1623]">${p.fileName}</td>
+        <td class="py-3 px-4 text-slate-600">${p.printType} • ${p.copies} copy(s) • Lam: ${p.lamination ? "Yes" : "No"}</td>
+        <td class="py-3 px-4">${p.name}<div class="text-slate-500">${p.phone}</div></td>
+        <td class="py-3 px-4">
+          <select onchange="updatePrintStatus('${p.id}', this.value)" class="admin-input !py-1 !px-2 !w-auto">
+            ${["Pending", "Ready for Pickup", "Completed"].map((st) => `<option ${p.status === st ? "selected" : ""}>${st}</option>`).join("")}
+          </select>
+        </td>
+      </tr>`
+    )
+    .join("");
+}
+
+function updatePrintStatus(id, status) {
+  const list = PMSStore.getPrints();
+  const idx = list.findIndex((p) => p.id === id);
+  if (idx !== -1) {
+    list[idx].status = status;
+    PMSStore.savePrints(list);
+    renderOverview();
+    showAdminToast(`Print job ${id} updated.`);
+  }
+}
+
+function renderSettings() {
+  const s = PMSStore.getSettings();
+  document.getElementById("set-whatsapp").value = s.whatsapp;
+  document.getElementById("set-pin").value = s.adminPin;
+  document.getElementById("set-cod").value = s.codFee;
+  document.getElementById("set-free").value = s.freeShippingThreshold;
+  document.getElementById("set-promo").value = s.promoCode;
+  document.getElementById("set-discount").value = s.promoDiscountPercent;
+}
+
+function closeAdminModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+function showAdminToast(text) {
+  const t = document.getElementById("admin-toast");
+  t.textContent = text;
+  t.classList.remove("hidden");
+  clearTimeout(window.__admToast);
+  window.__admToast = setTimeout(() => t.classList.add("hidden"), 2500);
+}

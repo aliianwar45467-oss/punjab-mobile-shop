@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Punjab Mobile Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0b1623; background: #ffffff; }
+    .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+    .shopify-input {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: #fff;
+    }
+    .shopify-input:focus {
+      outline: none;
+      border-color: #00a372;
+      box-shadow: 0 0 0 3px rgba(0, 163, 114, 0.15);
+    }
+    .option-box {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .option-box.selected {
+      border-color: #00a372;
+      background-color: #f0fdf8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Checkout Header -->
+  <header class="border-b border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-12 w-auto object-contain" />
+      </a>
+      <a href="index.html#accessories" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Return to Store
+      </a>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Shopify Checkout -->
+  <main id="checkout-main" class="flex-1 grid lg:grid-cols-12 max-w-6xl w-full mx-auto">
+
+    <!-- Left Column: Form -->
+    <section class="lg:col-span-7 px-4 sm:px-8 py-8 lg:py-10 lg:border-r border-slate-200">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-7">
+        <a href="index.html#accessories" class="text-emerald-700 hover:underline">Cart</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-[#0b1623]">Information</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-[#0b1623]">Delivery</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-[#0b1623]">Payment</span>
+      </nav>
+
+      <!-- Empty Cart State -->
+      <div id="empty-state" class="hidden py-14 text-center border border-dashed border-slate-300 rounded-2xl">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 mx-auto flex items-center justify-center mb-3">
+          <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+        </div>
+        <h2 class="font-display font-bold text-lg text-[#0b1623]">Your cart is empty</h2>
+        <p class="text-sm text-slate-500 mt-1 mb-5">Add mobile accessories from the shop before checking out.</p>
+        <a href="index.html#accessories" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0b1623] text-white text-sm font-semibold">
+          Browse Accessories
+        </a>
+      </div>
+
+      <form id="checkout-form" class="space-y-8">
+        <!-- 1. Contact -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display text-lg font-extrabold text-[#0b1623]">Contact</h2>
+            <span class="text-xs text-slate-500">For order updates &amp; receipt</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name *</label>
+              <input id="chk-name" type="text" required placeholder="e.g., Ali Raza" class="shopify-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp / Phone *</label>
+              <input id="chk-phone" type="tel" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Enter an 11-digit phone number (e.g., 03001234567)" required placeholder="03XXXXXXXXX (11 digits)" class="shopify-input" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Delivery -->
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-[#0b1623] mb-3">Delivery</h2>
+          <div class="space-y-2.5">
+            <label class="option-box selected flex items-center justify-between p-4 cursor-pointer" data-delivery-box="pickup">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="deliveryMethod" value="pickup" checked class="accent-emerald-600 w-4 h-4" />
+                <div>
+                  <div class="text-sm font-bold text-[#0b1623] flex items-center gap-1.5">
+                    <i data-lucide="store" class="w-4 h-4 text-emerald-600"></i> Pick up in store
+                  </div>
+                  <div class="text-xs text-slate-500">Main Asghar Mall Rd, Opp. HBL Bank, Rawalpindi • Usually ready in 30 mins</div>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold text-emerald-700">FREE</span>
+            </label>
+
+            <label class="option-box flex items-center justify-between p-4 cursor-pointer" data-delivery-box="cod">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="deliveryMethod" value="cod" class="accent-emerald-600 w-4 h-4" />
+                <div>
+                  <div class="text-sm font-bold text-[#0b1623] flex items-center gap-1.5">
+                    <i data-lucide="bike" class="w-4 h-4 text-emerald-600"></i> Local Courier Delivery (Rawalpindi / Islamabad)
+                  </div>
+                  <div class="text-xs text-slate-500" id="cod-subtext">Same-day or next-day rider delivery</div>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold text-[#0b1623]" id="cod-badge">Rs. 150</span>
+            </label>
+          </div>
+
+          <!-- Shipping Address (shown when COD is selected) -->
+          <div id="shipping-fields" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">City *</label>
+                <select id="chk-city" class="shopify-input">
+                  <option value="Rawalpindi">Rawalpindi</option>
+                  <option value="Islamabad">Islamabad</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Area / Sector *</label>
+                <input id="chk-area" type="text" placeholder="e.g., Satellite Town / F-10" class="shopify-input" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Street Address / House / Shop No. *</label>
+              <input id="chk-address" type="text" placeholder="House #, Street #, Landmark" class="shopify-input" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Payment -->
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-[#0b1623] mb-1">Payment</h2>
+          <p class="text-xs text-slate-500 mb-3">Choose Cash or instant Easypaisa / JazzCash transfer.</p>
+
+          <div class="space-y-2.5">
+            <label class="option-box selected flex items-center justify-between p-4 cursor-pointer" data-pay-box="Cash">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="paymentMethod" value="Cash" checked class="accent-emerald-600 w-4 h-4" />
+                <div>
+                  <div class="text-sm font-bold text-[#0b1623]">Cash on Delivery / Pay at Counter</div>
+                  <div class="text-xs text-slate-500">Pay cash when you pick up or receive your parcel</div>
+                </div>
+              </div>
+              <i data-lucide="banknote" class="w-5 h-5 text-slate-500"></i>
+            </label>
+
+            <label class="option-box flex items-center justify-between p-4 cursor-pointer" data-pay-box="Easypaisa">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="paymentMethod" value="Easypaisa" class="accent-emerald-600 w-4 h-4" />
+                <div>
+                  <div class="text-sm font-bold text-[#0b1623]">Easypaisa Transfer</div>
+                  <div class="text-xs text-slate-500">Send to <strong>0336-5202011</strong> &amp; enter TID below</div>
+                </div>
+              </div>
+              <img src="assets/easypaisa.png" alt="Easypaisa" class="h-5 object-contain" />
+            </label>
+
+            <label class="option-box flex items-center justify-between p-4 cursor-pointer" data-pay-box="JazzCash">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="paymentMethod" value="JazzCash" class="accent-emerald-600 w-4 h-4" />
+                <div>
+                  <div class="text-sm font-bold text-[#0b1623]">JazzCash Transfer</div>
+                  <div class="text-xs text-slate-500">Send to <strong>0336-5202011</strong> &amp; enter TID below</div>
+                </div>
+              </div>
+              <img src="assets/jazzcash.png" alt="JazzCash" class="h-6 object-contain" />
+            </label>
+          </div>
+
+          <!-- TID Field for Digital Wallets -->
+          <div id="tid-box" class="hidden mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="text-xs text-emerald-900 font-semibold">
+              Transfer the total amount to <span class="font-extrabold">0336-5202011</span> (Punjab Mobile Shop) and enter your Transaction ID (TID):
+            </div>
+            <input id="chk-tid" type="text" placeholder="e.g., TID 8849201134" class="shopify-input" />
+          </div>
+        </div>
+
+        <!-- Order Note -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Order Note (Optional)</label>
+          <input id="chk-note" type="text" placeholder="Any special instruction for our team..." class="shopify-input" />
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-xl bg-[#00a372] hover:bg-[#008b61] text-white font-display font-extrabold text-base shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4"></i> Complete Order
+        </button>
+      </form>
+
+      <!-- Order Confirmation Screen (hidden until order placed) -->
+      <div id="confirmation-view" class="hidden space-y-6">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700" id="conf-order-id">Order #PMS-0000</div>
+            <h1 class="font-display text-2xl font-extrabold text-[#0b1623]">Thank you, <span id="conf-name">Customer</span>!</h1>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50 space-y-3 text-sm">
+          <div class="font-bold text-[#0b1623]">Your order is confirmed</div>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            We have saved your order in our shop system. You can send this receipt to our WhatsApp counter for instant priority processing.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200 text-xs">
+            <div>
+              <span class="text-slate-500 block">Delivery</span>
+              <strong id="conf-delivery" class="text-[#0b1623]"></strong>
+            </div>
+            <div>
+              <span class="text-slate-500 block">Payment</span>
+              <strong id="conf-payment" class="text-[#0b1623]"></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button id="conf-wa-btn" class="flex-1 py-3.5 px-5 rounded-xl bg-[#25d366] hover:bg-[#1ebe5d] text-[#0b1623] font-bold text-sm flex items-center justify-center gap-2 transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Send Receipt on WhatsApp
+          </button>
+          <a href="index.html" class="py-3.5 px-5 rounded-xl border border-slate-300 hover:bg-slate-100 text-sm font-bold text-[#0b1623] transition">
+            Continue Shopping
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Sticky Order Summary -->
+    <aside class="lg:col-span-5 bg-[#f7f7f5] px-4 sm:px-8 py-8 lg:py-10">
+      <div class="lg:sticky lg:top-8 space-y-6">
+        <h2 class="font-display text-base font-extrabold text-[#0b1623]">Order Summary</h2>
+
+        <div id="summary-items" class="space-y-3.5"></div>
+
+        <!-- Promo Code -->
+        <div class="pt-4 border-t border-slate-200">
+          <div class="flex gap-2">
+            <input id="promo-input" type="text" placeholder="Discount code (try PUNJAB10)" class="shopify-input flex-1 uppercase" />
+            <button id="apply-promo-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#0b1623] hover:bg-slate-800 text-white text-xs font-bold transition">
+              Apply
+            </button>
+          </div>
+          <p id="promo-msg" class="text-xs mt-1.5 hidden"></p>
+        </div>
+
+        <!-- Totals -->
+        <div class="pt-4 border-t border-slate-200 space-y-2.5 text-sm">
+          <div class="flex justify-between text-slate-600">
+            <span>Subtotal</span>
+            <span id="sum-subtotal" class="font-semibold text-[#0b1623]">Rs. 0</span>
+          </div>
+          <div id="discount-row" class="hidden justify-between text-emerald-700">
+            <span>Discount (<span id="discount-code-label"></span>)</span>
+            <span id="sum-discount" class="font-semibold">- Rs. 0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Delivery</span>
+            <span id="sum-shipping" class="font-semibold text-[#0b1623]">FREE</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-3 border-t border-slate-300">
+            <span class="font-display font-extrabold text-base text-[#0b1623]">Total</span>
+            <div class="text-right">
+              <span class="text-[11px] text-slate-500 mr-1">PKR</span>
+              <span id="sum-total" class="font-display text-2xl font-extrabold text-[#0b1623]">Rs. 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="store.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punjab Mobile Shop | NADRA e-Sahulat, Easypaisa, JazzCash, Photo Studio & Accessories — Rawalpindi</title>
+  <meta name="description" content="Punjab Mobile Shop on Main Asghar Mall Road, Rawalpindi. NADRA e-Sahulat Biometrics, Easypaisa, JazzCash, GCC & NAVTTC Bookings, Photo Studio, Printing & Mobile Accessories." />
+  <meta name="theme-color" content="#070d1a" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { DEFAULT: '#070d1a', 2: '#0e1a2f' },
+            emerald2: { DEFAULT: '#00c389', deep: '#00875f' },
+            saffron: '#ffb703',
+            jazz: { red: '#e3262e', yellow: '#ffc20e' },
+            paper: '#f6f8f5'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['Sora', '"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- Centered Logo Preloader -->
+  <div id="page-loader" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center gap-4 transition-opacity duration-500">
+    <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-24 sm:h-28 w-auto object-contain animate-pulse" />
+    <div class="w-36 h-1 rounded-full bg-slate-100 overflow-hidden">
+      <div class="h-full w-1/2 bg-[#00c389] rounded-full loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Scroll progress -->
+  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[3px] z-[70] bg-gradient-to-r from-[#00c389] via-[#ffb703] to-[#e3262e]"></div>
+
+  <!-- Top Info Bar -->
+  <div class="bg-ink text-slate-300 text-xs py-2.5">
+    <div class="max-w-[1520px] mx-auto px-6 sm:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#00c389]"></i>Main Asghar Mall Road, Opp. HBL Bank, Rawalpindi</span>
+        <span class="hidden sm:flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-saffron"></i>Mon–Sat: 9:00 AM – 9:30 PM</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="open-status" class="hidden md:flex items-center gap-1.5 font-semibold"></span>
+        <a href="https://wa.me/923365202011" target="_blank" rel="noopener" class="hover:text-[#00c389] transition font-semibold flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-[#25d366]"></i>+92 336 520 2011</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/70 transition-shadow">
+    <div class="max-w-[1520px] mx-auto px-6 sm:px-8 h-[84px] flex items-center justify-between gap-2">
+      <a href="#top" class="brand flex items-center shrink-0" aria-label="Punjab Mobile Shop home">
+        <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-14 sm:h-16 w-auto object-contain" />
+      </a>
+
+      <nav class="hidden min-[1480px]:flex items-center gap-0.5 p-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 whitespace-nowrap" aria-label="Main">
+        <a href="#nadra" class="nav-link">e-Sahulat</a>
+        <a href="#wallets" class="nav-link">Easypaisa &amp; JazzCash</a>
+        <a href="#bookings" class="nav-link">GCC &amp; NAVTTC</a>
+        <a href="#studio" class="nav-link">Photo Studio</a>
+        <a href="#accessories" class="nav-link">Mobile Accessories</a>
+        <a href="#phones" class="nav-link">Mobile Phones</a>
+        <a href="#repair" class="nav-link">Mobile Repair</a>
+        <a href="packages.html" class="nav-link">Mobile Packages</a>
+        <a href="#location" class="nav-link">Location</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="open-cart-btn" class="relative h-11 min-w-[44px] px-4 inline-flex items-center justify-center gap-2 rounded-full bg-slate-100 hover:bg-slate-200 text-ink text-sm font-bold transition" aria-label="Open cart">
+          <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i><span class="hidden sm:inline">Cart</span>
+          <span id="cart-count" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1 text-[11px] font-extrabold bg-[#00c389] text-ink rounded-full ring-2 ring-white">0</span>
+        </button>
+        <button onclick="openServiceModal('General Inquiry')" class="btn btn-wa hidden sm:inline-flex h-11 px-5 text-sm whitespace-nowrap">
+          Request Service <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+        <button id="mobile-menu-btn" class="min-[1480px]:hidden w-11 h-11 inline-flex items-center justify-center rounded-full text-ink hover:bg-slate-100" aria-label="Toggle menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden min-[1480px]:hidden border-t border-slate-200 bg-white px-4 py-4 grid grid-cols-2 gap-2 text-sm font-semibold">
+      <a href="#nadra" class="m-link"><i data-lucide="fingerprint" class="w-4 h-4 text-emerald-600"></i>e-Sahulat</a>
+      <a href="#wallets" class="m-link"><i data-lucide="wallet" class="w-4 h-4 text-red-600"></i>Easypaisa &amp; JazzCash</a>
+      <a href="#bookings" class="m-link"><i data-lucide="plane" class="w-4 h-4 text-sky-600"></i>GCC &amp; NAVTTC</a>
+      <a href="#studio" class="m-link"><i data-lucide="camera" class="w-4 h-4 text-violet-600"></i>Photo Studio</a>
+      <a href="#accessories" class="m-link"><i data-lucide="headphones" class="w-4 h-4 text-amber-600"></i>Mobile Accessories</a>
+      <a href="#phones" class="m-link"><i data-lucide="smartphone" class="w-4 h-4 text-blue-600"></i>Mobile Phones</a>
+      <a href="#repair" class="m-link"><i data-lucide="wrench" class="w-4 h-4 text-rose-600"></i>Mobile Repair</a>
+      <a href="packages.html" class="m-link"><i data-lucide="smartphone" class="w-4 h-4 text-green-600"></i>Mobile Packages</a>
+      <a href="#location" class="m-link"><i data-lucide="map-pin" class="w-4 h-4 text-teal-600"></i>Location</a>
+      <button onclick="openServiceModal('General Inquiry')" class="btn btn-wa col-span-2 h-11 text-sm sm:hidden">Request Service <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section id="top" class="relative overflow-hidden bg-ink text-white">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="absolute inset-0 grid-bg"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-24 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-7">
+        <div class="reveal inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-200 backdrop-blur">
+          <span class="flex -space-x-2">
+            <span class="w-6 h-6 rounded-full bg-white p-0.5 ring-2 ring-ink flex items-center justify-center"><img src="assets/nadra.png" alt="NADRA" class="h-full object-contain" /></span>
+            <span class="w-6 h-6 rounded-full bg-white p-0.5 ring-2 ring-ink flex items-center justify-center"><img src="assets/jazzcash.png" alt="JazzCash" class="h-full object-contain" /></span>
+            <span class="w-6 h-6 rounded-full bg-[#00c389] ring-2 ring-ink flex items-center justify-center text-[10px] font-extrabold text-ink">ep</span>
+          </span>
+          Authorized e-Sahulat, Easypaisa &amp; JazzCash Center
+        </div>
+
+        <h1 class="reveal font-display text-[30px] sm:text-5xl lg:text-6xl font-extrabold leading-[1.08]">
+          Your one stop for
+          <span class="block mt-1">
+            <span class="rotator" id="hero-rotator">
+              <span class="text-shimmer on">NADRA e-Sahulat.</span>
+              <span class="text-shimmer">Easypaisa &amp; JazzCash.</span>
+              <span class="text-shimmer">GCC &amp; NAVTTC.</span>
+              <span class="text-shimmer">Passport Photos.</span>
+              <span class="text-shimmer">Mobile Accessories.</span>
+              <span class="text-shimmer">Mobile Repairing.</span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="reveal text-slate-300 text-sm sm:text-lg max-w-xl leading-relaxed">
+          Biometric verification, bills and wallet transfers, overseas bookings, 5-minute studio photos, mobile repair services and genuine accessories, all on Main Asghar Mall Road.
+        </p>
+
+        <div class="reveal grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
+          <a href="#nadra" class="btn btn-primary px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm justify-center">Explore Services <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i></a>
+          <a href="#repair" class="btn px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm bg-rose-600 hover:bg-rose-500 text-white justify-center"><i data-lucide="wrench" class="w-4 h-4"></i> Mobile Repair</a>
+          <button onclick="openPrintModal()" class="btn px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm bg-white/10 hover:bg-white/15 border border-white/15 text-white justify-center">
+            <i data-lucide="upload" class="w-4 h-4"></i> Upload &amp; Print
+          </button>
+          <a href="#accessories" class="btn px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm bg-saffron text-ink hover:bg-[#ffc533] justify-center"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Accessories</a>
+          <a href="packages.html" class="btn col-span-2 sm:col-span-1 px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm bg-sky-500 hover:bg-sky-400 text-ink justify-center"><i data-lucide="smartphone" class="w-4 h-4"></i> Mobile Packages</a>
+        </div>
+
+        <div class="reveal grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-extrabold"><span class="counter" data-to="5">0</span><span class="text-[#00c389]">-min</span></div>
+            <div class="text-xs text-slate-400 mt-0.5">Urgent passport photos</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-extrabold"><span class="counter" data-to="100">0</span><span class="text-[#00c389]">%</span></div>
+            <div class="text-xs text-slate-400 mt-0.5">Official e-Sahulat</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-extrabold"><span class="counter" data-to="6">0</span><span class="text-[#00c389]">+</span></div>
+            <div class="text-xs text-slate-400 mt-0.5">Services under one roof</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating logo constellation -->
+      <div class="lg:col-span-5 reveal-right">
+        <div id="orbit-stage" class="relative h-[420px] sm:h-[500px] select-none">
+          <!-- rings -->
+          <div class="orbit-ring orbit-center absolute left-1/2 w-[260px] h-[260px] sm:w-[320px] sm:h-[320px]"></div>
+          <div class="orbit-ring orbit-ring-2 orbit-center absolute left-1/2 w-[340px] h-[380px] sm:w-[460px] sm:h-[460px]"></div>
+
+          <!-- center orb -->
+          <div class="orbit-center absolute left-1/2 -translate-x-1/2 -translate-y-1/2" data-depth="0.4">
+            <div class="orb-core w-32 h-20 sm:w-44 sm:h-24 rounded-3xl bg-white p-3 sm:p-3.5 flex items-center justify-center shadow-2xl border border-emerald-400/30">
+              <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="max-h-full max-w-full object-contain" />
+            </div>
+            <span id="hero-open-pill" class="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold px-2.5 py-1 rounded-full bg-ink border border-white/15 text-[#7cf5c8] flex items-center gap-1.5 shadow-lg"></span>
+          </div>
+
+          <!-- chips: each links to its section -->
+          <a href="#wallets" class="float-chip c-jazz" data-depth="1.2">
+            <div class="chip-inner" style="animation-delay:-1s">
+              <span class="chip-logo"><img src="assets/jazzcash.png" alt="JazzCash" /></span>
+              <span class="chip-text"><b>Cash in / out</b><small>JazzCash · Instant</small></span>
+            </div>
+          </a>
+          <a href="#wallets" class="float-chip c-ep" data-depth="0.9">
+            <div class="chip-inner" style="animation-delay:-3.5s">
+              <span class="chip-logo chip-logo-wide"><img src="assets/easypaisa.png" alt="Easypaisa" /></span>
+              <span class="chip-text"><b>Send money</b><small>Easypaisa</small></span>
+            </div>
+          </a>
+          <a href="#nadra" class="float-chip c-nadra" data-depth="1.5">
+            <div class="chip-inner" style="animation-delay:-2.2s">
+              <span class="chip-logo"><img src="assets/nadra.png" alt="NADRA" /></span>
+              <span class="chip-text"><b>Biometric</b><small>NADRA e-Sahulat</small></span>
+            </div>
+          </a>
+          <a href="#bookings" class="float-chip c-wafid" data-depth="1.1">
+            <div class="chip-inner" style="animation-delay:-4.6s">
+              <span class="chip-logo chip-logo-wide"><img src="assets/wafid.svg" alt="Wafid" /></span>
+              <span class="chip-text"><b>GCC Medical</b><small>Wafid booking</small></span>
+            </div>
+          </a>
+          <a href="#studio" class="float-chip c-photo" data-depth="1.3">
+            <div class="chip-inner" style="animation-delay:-0.4s">
+              <span class="chip-logo !bg-violet-100 text-violet-600"><i data-lucide="camera" class="w-5 h-5"></i></span>
+              <span class="chip-text"><b>Photos ready</b><small>in 5 minutes</small></span>
+            </div>
+          </a>
+          <a href="#bookings" class="float-chip c-navttc" data-depth="0.8">
+            <div class="chip-inner" style="animation-delay:-5.4s">
+              <span class="chip-logo"><img src="assets/navttc.png" alt="NAVTTC" /></span>
+              <span class="chip-text"><b>Skill test</b><small>NAVTTC desk</small></span>
+            </div>
+          </a>
+          <a href="#nadra" class="float-chip c-bills hidden sm:block" data-depth="1.6">
+            <div class="chip-inner chip-mini" style="animation-delay:-2.8s">
+              <span class="chip-logo !bg-amber-100 text-amber-600"><i data-lucide="zap" class="w-5 h-5"></i></span>
+              <span class="chip-text"><b>Bills</b><small>IESCO · SNGPL</small></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logo / service marquee -->
+    <div class="relative border-t border-white/10 bg-white/[0.03] py-5">
+      <div class="marquee">
+        <div class="marquee-track gap-4 items-center" id="marquee-track">
+          <!-- filled twice by JS for a seamless loop -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 · NADRA e-Sahulat ================= -->
+  <section id="nadra" class="sec sec-nadra">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">01</span>Authorized Franchise</span>
+          <h2 class="sec-h2">NADRA e-Sahulat Services</h2>
+          <p class="sec-sub">Official biometric verification, government tax deposits, Pak ID fee payments, and utility bill processing.</p>
+        </div>
+        <div class="sec-aside reveal">
+          <span class="aside-logo w-14 h-14 p-1.5"><img src="assets/nadra.png" alt="NADRA logo" /></span>
+          <span><strong class="text-ink">What to bring for biometrics:</strong> Original CNIC + relevant Tracking ID / Vehicle Registration / Challan.</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card reveal p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="icon-tile tile-acc w-14 h-14"><i data-lucide="fingerprint" class="w-7 h-7"></i></span>
+              <span class="pill-acc">In-Shop / Doorstep</span>
+            </div>
+            <h3 class="card-h3">Biometric Verification</h3>
+            <ul class="tick-list">
+              <li><i data-lucide="circle-check"></i>FBR &amp; PSW Verification</li>
+              <li><i data-lucide="circle-check"></i>ETO Islamabad, Punjab &amp; Sindh</li>
+              <li><i data-lucide="circle-check"></i>KPK Excise Biometric</li>
+              <li><i data-lucide="circle-check"></i>BISP &amp; General Purpose</li>
+              <li><i data-lucide="circle-check"></i>Lahore High Court Biometric</li>
+              <li><i data-lucide="navigation"></i>Doorstep (within 1 km) — Rs. 2,000</li>
+            </ul>
+          </div>
+          <div class="mt-6 space-y-2.5">
+            <button onclick="openDoorstepModal()" class="btn btn-acc w-full h-11 text-xs">Book Doorstep (Rs. 2,000) <i data-lucide="navigation" class="w-4 h-4"></i></button>
+            <a href="#location" class="btn btn-ghost-acc w-full h-10 text-xs">Visit Shop for Thumbprint <i data-lucide="map-pin" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+
+        <div class="card reveal p-6 flex flex-col justify-between" style="transition-delay:.08s">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="icon-tile tile-acc w-14 h-14"><i data-lucide="landmark" class="w-7 h-7"></i></span>
+              <span class="pill-acc">In-Shop / Online</span>
+            </div>
+            <h3 class="card-h3">Fee &amp; Tax Payments</h3>
+            <ul class="tick-list">
+              <li><i data-lucide="car"></i>Punjab Token Tax</li>
+              <li><i data-lucide="car"></i>Islamabad Token Tax</li>
+              <li><i data-lucide="circle-check"></i>Smart Card Conversions</li>
+              <li><i data-lucide="circle-check"></i>Property Tax &amp; FBR Tax</li>
+              <li><i data-lucide="circle-check"></i>NADRA Fee &amp; Arms Licence Fee</li>
+              <li><i data-lucide="circle-check"></i>Traffic Violation Challan (E-Challan Punjab)</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('Fee & Tax Payment (Token Tax / Property / FBR / E-Challan)')" class="btn btn-acc mt-6 w-full h-11 text-sm">Request Tax Payment <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+
+        <div class="card reveal p-6 flex flex-col justify-between" style="transition-delay:.16s">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="icon-tile tile-acc w-14 h-14"><i data-lucide="id-card" class="w-7 h-7"></i></span>
+              <span class="pill-acc">Online Possible</span>
+            </div>
+            <h3 class="card-h3">Application Fee Deposits</h3>
+            <ul class="tick-list">
+              <li><i data-lucide="circle-check"></i>NADRA ID Card Tracking IDs</li>
+              <li><i data-lucide="circle-check"></i>Pak ID Mobile App Fee Payments</li>
+              <li><i data-lucide="circle-check"></i>FRC / CRC / Renewal Fee</li>
+              <li><i data-lucide="circle-check"></i>Instant Payment Slip Print</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('Pak ID / NADRA Tracking ID Fee Deposit')" class="btn btn-acc mt-6 w-full h-11 text-sm">Submit Tracking ID <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+
+        <div class="card reveal p-6 flex flex-col justify-between" style="transition-delay:.24s">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="icon-tile tile-acc w-14 h-14"><i data-lucide="zap" class="w-7 h-7"></i></span>
+              <span class="pill-acc">Instant Receipt</span>
+            </div>
+            <h3 class="card-h3">Utility Bill Payments</h3>
+            <ul class="tick-list">
+              <li><i data-lucide="zap"></i>Electricity Bills (IESCO / WAPDA)</li>
+              <li><i data-lucide="flame"></i>Sui Gas (SNGPL)</li>
+              <li><i data-lucide="droplets"></i>Water &amp; Sanitation (WASA)</li>
+              <li><i data-lucide="wifi"></i>Nayatel &amp; PTCL / CharJi</li>
+              <li><i data-lucide="file-text"></i>1-Bill Invoices &amp; Challans</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('Utility Bill / 1-Bill Payment')" class="btn btn-acc mt-6 w-full h-11 text-sm">Pay Utility / 1-Bill <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 · Easypaisa & JazzCash ================= -->
+  <section id="wallets" class="sec sec-wallets">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">02</span>Mobile Wallets</span>
+          <h2 class="sec-h2">Easypaisa &amp; JazzCash Services</h2>
+          <p class="sec-sub">Fast, reliable cash-in, cash-out, biometric verification, and wallet account services.</p>
+        </div>
+        <div class="sec-aside reveal">
+          <span class="aside-logo w-16 h-12 p-2 flex items-center justify-center"><img src="assets/easypaisa.png" alt="Easypaisa logo" class="max-h-full max-w-full object-contain" /></span>
+          <span class="aside-logo w-16 h-12 p-2 flex items-center justify-center"><img src="assets/jazzcash.png" alt="JazzCash logo" class="max-h-full max-w-full object-contain" /></span>
+          <span><strong class="text-ink">Authorized Retailer Counter</strong> for both wallets.</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="reveal card wallet-ep p-7 sm:p-8 overflow-hidden" style="--acc:#00a674;--acc-soft:#e6f8f1">
+          <div class="relative flex items-center justify-between mb-7">
+            <div class="logo-chip w-32 h-14 p-2.5 flex items-center justify-center"><img src="assets/easypaisa.png" alt="Easypaisa logo" class="max-h-full max-w-full object-contain" /></div>
+            <span class="pill-acc flex items-center gap-1.5"><span class="live-dot w-2 h-2 rounded-full bg-[#00c389]"></span>Available</span>
+          </div>
+          <div class="relative grid grid-cols-2 gap-3 text-sm font-semibold text-slate-700 mb-7">
+            <div class="wallet-feature"><i data-lucide="arrow-down-to-line"></i>Cash Deposit</div>
+            <div class="wallet-feature"><i data-lucide="arrow-up-from-line"></i>Cash Withdrawal</div>
+            <div class="wallet-feature"><i data-lucide="send"></i>Money Transfer</div>
+            <div class="wallet-feature"><i data-lucide="fingerprint"></i>Biometric Verification</div>
+            <div class="wallet-feature"><i data-lucide="receipt"></i>Bill Payments</div>
+            <div class="wallet-feature"><i data-lucide="user-check"></i>Wallet Opening</div>
+          </div>
+          <button onclick="openServiceModal('Easypaisa Service Inquiry')" class="btn btn-acc relative w-full h-12 text-sm">Request Easypaisa Service <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+
+        <div class="reveal card wallet-jc p-7 sm:p-8 overflow-hidden" style="--acc:#d81f27;--acc-soft:#fdecec;transition-delay:.1s">
+          <div class="relative flex items-center justify-between mb-7">
+            <div class="logo-chip w-32 h-14 p-2.5 flex items-center justify-center"><img src="assets/jazzcash.png" alt="JazzCash logo" class="max-h-full max-w-full object-contain" /></div>
+            <span class="pill-acc flex items-center gap-1.5"><span class="live-dot w-2 h-2 rounded-full bg-[#e3262e]"></span>Available</span>
+          </div>
+          <div class="relative grid grid-cols-2 gap-3 text-sm font-semibold text-slate-700 mb-7">
+            <div class="wallet-feature"><i data-lucide="arrow-down-to-line"></i>Cash Deposit</div>
+            <div class="wallet-feature"><i data-lucide="arrow-up-from-line"></i>Cash Withdrawal</div>
+            <div class="wallet-feature"><i data-lucide="send"></i>Money Transfer</div>
+            <div class="wallet-feature"><i data-lucide="fingerprint"></i>Biometric Verification</div>
+            <div class="wallet-feature"><i data-lucide="receipt"></i>Bill Payments</div>
+            <div class="wallet-feature"><i data-lucide="user-check"></i>Wallet Opening</div>
+          </div>
+          <button onclick="openServiceModal('JazzCash Service Inquiry')" class="btn btn-acc relative w-full h-12 text-sm">Request JazzCash Service <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 · GCC & NAVTTC ================= -->
+  <section id="bookings" class="sec sec-bookings">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">03</span>Overseas &amp; Skill Desk</span>
+          <h2 class="sec-h2">GCC &amp; NAVTTC Bookings &amp; Results</h2>
+          <p class="sec-sub">Hassle-free online appointment booking, slip printing, and result checking for Gulf medical &amp; NAVTTC candidates.</p>
+        </div>
+        <div class="sec-aside reveal">
+          <span class="aside-logo w-16 h-12 p-2 flex items-center justify-center"><img src="assets/wafid.svg" alt="Wafid logo" class="max-h-full max-w-full object-contain" /></span>
+          <span class="aside-logo w-16 h-12 p-2 flex items-center justify-center"><img src="assets/navttc.png" alt="NAVTTC logo" class="max-h-full max-w-full object-contain" /></span>
+          <span><strong class="text-ink">Booking, slip printing &amp; result check</strong> at one desk.</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card reveal p-7 sm:p-8 overflow-hidden">
+          <i data-lucide="plane" class="card-watermark"></i>
+          <div class="relative">
+            <div class="flex items-center justify-between mb-6">
+              <div class="logo-chip w-32 h-14 p-2.5 flex items-center justify-center"><img src="assets/wafid.svg" alt="Wafid (formerly GAMCA) logo" class="max-h-full max-w-full object-contain" /></div>
+              <span class="pill-acc">Online Booking</span>
+            </div>
+            <h3 class="card-h3 !text-xl">GCC (GAMCA) Medical Desk</h3>
+            <p class="text-sm text-slate-600 mb-6 leading-relaxed">Book your GCC medical appointment slip accurately with passport verification, or check your medical status result and get a clean printed report.</p>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="openServiceModal('GCC Appointment Online Booking')" class="btn btn-acc h-11 px-4 text-sm"><i data-lucide="calendar-check" class="w-4 h-4"></i> Book Appointment</button>
+              <button onclick="openServiceModal('GCC Check Result')" class="btn btn-ghost-acc h-11 px-4 text-sm"><i data-lucide="search" class="w-4 h-4"></i> Check Result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal p-7 sm:p-8 overflow-hidden" style="transition-delay:.1s">
+          <i data-lucide="graduation-cap" class="card-watermark"></i>
+          <div class="relative">
+            <div class="flex items-center justify-between mb-6">
+              <div class="logo-chip w-32 h-14 p-2.5 flex items-center justify-center"><img src="assets/navttc.png" alt="NAVTTC logo" class="max-h-full max-w-full object-contain" /></div>
+              <span class="pill-acc">Online Booking</span>
+            </div>
+            <h3 class="card-h3 !text-xl">NAVTTC Skill &amp; Test Desk</h3>
+            <p class="text-sm text-slate-600 mb-6 leading-relaxed">Get assistance with NAVTTC test/trade registration, appointment booking, fee slip printing, and checking your official result.</p>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="openServiceModal('NAVTTC Appointment Online Booking')" class="btn btn-acc h-11 px-4 text-sm"><i data-lucide="calendar-check" class="w-4 h-4"></i> Book Appointment</button>
+              <button onclick="openServiceModal('NAVTTC Check Result')" class="btn btn-ghost-acc h-11 px-4 text-sm"><i data-lucide="search" class="w-4 h-4"></i> Check Result</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 · Photo Studio & Prints ================= -->
+  <section id="studio" class="sec sec-studio">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">04</span>Studio &amp; Printing</span>
+          <h2 class="sec-h2">Photo Studio &amp; Prints</h2>
+          <p class="sec-sub">Applying for NADRA, GCC Medical, or NAVTTC? Get studio-grade passport/visa photos in 5 minutes, or send your PDF/documents ahead of time and pick them up ready at the counter.</p>
+        </div>
+        <div class="sec-aside reveal">
+          <span class="icon-tile tile-acc w-12 h-12 shrink-0"><i data-lucide="upload" class="w-5 h-5"></i></span>
+          <span class="flex-1"><strong class="text-ink block">Send files ahead</strong>Pick them up printed at the counter.</span>
+          <button onclick="openPrintModal()" class="btn btn-acc h-11 px-5 text-sm shrink-0">Upload File</button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+          <div class="card reveal p-6">
+            <span class="icon-tile tile-acc w-14 h-14 mb-5"><i data-lucide="camera" class="w-7 h-7"></i></span>
+            <h3 class="card-h3">Studio Photography</h3>
+            <ul class="tick-list">
+              <li><i data-lucide="circle-check"></i>Urgent Passport Photos (4 / 8 / 12 copies)</li>
+              <li><i data-lucide="circle-check"></i>GCC &amp; Visa White/Blue Background</li>
+              <li><i data-lucide="circle-check"></i>Soft Copy on WhatsApp</li>
+            </ul>
+          </div>
+          <div class="card reveal p-6" style="transition-delay:.08s">
+            <span class="icon-tile tile-acc w-14 h-14 mb-5"><i data-lucide="printer" class="w-7 h-7"></i></span>
+            <h3 class="card-h3">Prints, Scan &amp; Lamination</h3>
+            <ul class="tick-list">
+              <li><i data-lucide="circle-check"></i>Color &amp; B&amp;W Printing</li>
+              <li><i data-lucide="circle-check"></i>Photocopy</li>
+              <li><i data-lucide="circle-check"></i>High-Res PDF Scanning</li>
+              <li><i data-lucide="circle-check"></i>CNIC &amp; Document Lamination</li>
+            </ul>
+          </div>
+          <button onclick="openPrintModal()" class="reveal sm:col-span-2 btn btn-acc h-12 text-sm"><i data-lucide="upload" class="w-4 h-4"></i> Upload File &amp; Order Prints for Pickup</button>
+        </div>
+
+        <div class="lg:col-span-5 card reveal p-6 sm:p-7" style="transition-delay:.12s">
+          <div class="flex items-center justify-between mb-4 pb-4 border-b border-dashed border-slate-200">
+            <div class="flex items-center gap-3">
+              <span class="icon-tile tile-acc w-10 h-10"><i data-lucide="tag" class="w-5 h-5"></i></span>
+              <h3 class="font-display font-bold text-lg text-ink">Studio &amp; Print Rates</h3>
+            </div>
+            <span class="pill-acc">Sample Rates</span>
+          </div>
+          <div class="space-y-1 text-sm">
+            <div class="rate-row flex justify-between items-center py-2.5"><span class="flex items-center gap-2.5 text-slate-700"><i data-lucide="camera" class="w-4 h-4 acc-text"></i>Urgent Passport Photos (8 Copies)</span><span class="font-display font-bold text-ink whitespace-nowrap">Rs. 300</span></div>
+            <div class="rate-row flex justify-between items-center py-2.5"><span class="flex items-center gap-2.5 text-slate-700"><i data-lucide="plane" class="w-4 h-4 acc-text"></i>Visa / GCC Photo + Soft Copy</span><span class="font-display font-bold text-ink whitespace-nowrap">Rs. 400</span></div>
+            <div class="rate-row flex justify-between items-center py-2.5"><span class="flex items-center gap-2.5 text-slate-700"><i data-lucide="file-text" class="w-4 h-4 acc-text"></i>B&amp;W Document Print (Per Page)</span><span class="font-display font-bold text-ink whitespace-nowrap">Rs. 20</span></div>
+            <div class="rate-row flex justify-between items-center py-2.5"><span class="flex items-center gap-2.5 text-slate-700"><i data-lucide="palette" class="w-4 h-4 acc-text"></i>Color Document Print (Per Page)</span><span class="font-display font-bold text-ink whitespace-nowrap">Rs. 50</span></div>
+            <div class="rate-row flex justify-between items-center py-2.5"><span class="flex items-center gap-2.5 text-slate-700"><i data-lucide="scan-line" class="w-4 h-4 acc-text"></i>Document Scan / Lamination</span><span class="font-display font-bold text-ink whitespace-nowrap">Rs. 50 – 100</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 · Mobile Accessories ================= -->
+  <section id="accessories" class="sec sec-acc">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">05</span>Accessories Store</span>
+          <h2 class="sec-h2">Mobile Accessories</h2>
+          <p class="sec-sub">Original chargers, cables, earbuds, power banks &amp; protection. Shop Pickup or Rawalpindi COD.</p>
+        </div>
+        <div class="sec-aside reveal !p-2.5">
+          <div class="relative w-full">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input id="product-search" type="text" placeholder="Search chargers, earbuds, cables..." class="field !rounded-xl !pl-11 !bg-white !border-transparent" />
+          </div>
+        </div>
+      </div>
+
+      <div id="category-filters" class="reveal flex flex-wrap gap-2.5 mb-10">
+        <button data-cat="All" class="cat-btn active"><i data-lucide="layout-grid" class="w-4 h-4"></i>All</button>
+        <button data-cat="Chargers" class="cat-btn"><i data-lucide="plug-zap" class="w-4 h-4"></i>Chargers</button>
+        <button data-cat="Cables" class="cat-btn"><i data-lucide="cable" class="w-4 h-4"></i>Cables</button>
+        <button data-cat="Audio" class="cat-btn"><i data-lucide="headphones" class="w-4 h-4"></i>Earbuds &amp; Audio</button>
+        <button data-cat="Power" class="cat-btn"><i data-lucide="battery-charging" class="w-4 h-4"></i>Power Banks</button>
+        <button data-cat="Protection" class="cat-btn"><i data-lucide="shield-check" class="w-4 h-4"></i>Cases &amp; Glass</button>
+      </div>
+
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ================= 06 · Mobile Phones Store ================= -->
+  <section id="phones" class="sec sec-phones">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">06</span>New &amp; PTA Approved Phones</span>
+          <h2 class="sec-h2">Mobile Phones for Sale</h2>
+          <p class="sec-sub">Box-packed new smartphones and verified PTA-approved used phones with shop warranty.</p>
+        </div>
+        <div class="sec-aside reveal !p-2.5">
+          <div class="relative w-full">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input id="phone-search" type="text" placeholder="Search Samsung, iPhone, Redmi..." class="field !rounded-xl !pl-11 !bg-white !border-transparent" />
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-10">
+        <div id="phone-brand-filters" class="flex flex-wrap gap-2">
+          <button data-brand="All" class="phone-brand-btn cat-btn active">All Brands</button>
+          <button data-brand="Samsung" class="phone-brand-btn cat-btn">Samsung</button>
+          <button data-brand="iPhone" class="phone-brand-btn cat-btn">iPhone</button>
+          <button data-brand="Xiaomi" class="phone-brand-btn cat-btn">Xiaomi</button>
+          <button data-brand="Infinix" class="phone-brand-btn cat-btn">Infinix</button>
+          <button data-brand="Tecno" class="phone-brand-btn cat-btn">Tecno</button>
+          <button data-brand="Vivo" class="phone-brand-btn cat-btn">Vivo</button>
+        </div>
+
+        <div id="phone-cond-filters" class="flex flex-wrap gap-2">
+          <button data-cond="All" class="phone-cond-btn cat-btn active">All Conditions</button>
+          <button data-cond="Brand New" class="phone-cond-btn cat-btn">Brand New</button>
+          <button data-cond="Used · PTA Approved" class="phone-cond-btn cat-btn">Used · PTA</button>
+        </div>
+      </div>
+
+      <div id="phones-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ================= 07 · Mobile Repair Services ================= -->
+  <section id="repair" class="sec sec-repair">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">06</span>All Smartphone Repairs</span>
+          <h2 class="sec-h2">Complete Mobile Repair Services</h2>
+          <p class="sec-sub">Fast, reliable &amp; professional solutions for all mobile brands — 100% customer satisfaction.</p>
+        </div>
+        <div class="sec-aside reveal">
+          <span class="icon-tile tile-acc w-12 h-12 shrink-0"><i data-lucide="wrench" class="w-5 h-5"></i></span>
+          <span><strong class="text-ink block">Expert Technical Lab</strong>Hardware, Software &amp; Motherboard Faults</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 1. Charging & Power -->
+        <div class="card reveal p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="icon-tile tile-acc w-14 h-14"><i data-lucide="battery-charging" class="w-7 h-7"></i></span>
+              <span class="pill-acc">Power &amp; Port</span>
+            </div>
+            <h3 class="card-h3">Charging &amp; Power</h3>
+            <ul class="tick-list">
+              <li><i data-lucide="circle-check"></i>USB Type-C Port Replacement</li>
+              <li><i data-lucide="circle-check"></i>Charging Port Repairs &amp; Fixing</li>
+              <li><i data-lucide="circle-check"></i>Battery Replacement &amp; Drainage Problems</li>
+              <li><i data-lucide="circle-check"></i>Power Button &amp; Charging Circuit Fixes</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('Mobile Repair — Charging & Power')" class="btn btn-acc mt-6 w-full h-11 text-sm">Book Charging Repair <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+
+        <!-- 2. Display & Body Repair -->
+        <div class="card reveal p-6 flex flex-col justify-between" style="transition-delay:.08s">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="icon-tile tile-acc w-14 h-14"><i data-lucide="smartphone" class="w-7 h-7"></i></span>
+              <span class="pill-acc">Screen &amp; Body</span>
+            </div>
+            <h3 class="card-h3">Display &amp; Body Repair</h3>
+            <ul class="tick-list">
+              <li><i data-lucide="circle-check"></i>Screen &amp; Panel Replacement</li>
+              <li><i data-lucide="circle-check"></i>Touch Screen Damage Solutions</li>
+              <li><i data-lucide="circle-check"></i>Mobile Casing &amp; Housing Replacement</li>
+              <li><i data-lucide="circle-check"></i>Back Glass &amp; Body Frame Restoration</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('Mobile Repair — Display & Body')" class="btn btn-acc mt-6 w-full h-11 text-sm">Book Display Repair <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+
+        <!-- 3. Audio & Camera Solutions -->
+        <div class="card reveal p-6 flex flex-col justify-between" style="transition-delay:.16s">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="icon-tile tile-acc w-14 h-14"><i data-lucide="volume-2" class="w-7 h-7"></i></span>
+              <span class="pill-acc">Sound &amp; Lens</span>
+            </div>
+            <h3 class="card-h3">Audio &amp; Camera Solutions</h3>
+            <ul class="tick-list">
+              <li><i data-lucide="circle-check"></i>Speaker &amp; Earpiece Repair</li>
+              <li><i data-lucide="circle-check"></i>Microphone Replacement</li>
+              <li><i data-lucide="circle-check"></i>Camera Lens &amp; Module Fixing</li>
+              <li><i data-lucide="circle-check"></i>Audio IC &amp; Sound Problems</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('Mobile Repair — Audio & Camera')" class="btn btn-acc mt-6 w-full h-11 text-sm">Book Audio / Cam Fix <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+
+        <!-- 4. All Mobile Problems Resolved -->
+        <div class="card reveal p-6 flex flex-col justify-between" style="transition-delay:.24s">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="icon-tile tile-acc w-14 h-14"><i data-lucide="cpu" class="w-7 h-7"></i></span>
+              <span class="pill-acc">All Brands</span>
+            </div>
+            <h3 class="card-h3">All Mobile Problems Resolved</h3>
+            <ul class="tick-list">
+              <li><i data-lucide="circle-check"></i>Water &amp; Liquid Damage Repair</li>
+              <li><i data-lucide="circle-check"></i>Network &amp; Signal Issues</li>
+              <li><i data-lucide="circle-check"></i>Software, Unlocking &amp; OS Issues</li>
+              <li><i data-lucide="circle-check"></i>All Hardware &amp; Motherboard Faults</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('Mobile Repair — Hardware / Software / Water Damage')" class="btn btn-acc mt-6 w-full h-11 text-sm">Book Repair Checkup <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 · Mobile Packages Preview ================= -->
+  <section id="packages" class="sec sec-packages !py-16">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head !mb-10">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">07</span>Zong · Jazz · Ufone · ONIC</span>
+          <h2 class="sec-h2">Popular Mobile Packages</h2>
+          <p class="sec-sub">Preview top monthly &amp; weekly bundles below, or open the full menu to browse all durations and prices.</p>
+        </div>
+        <a href="packages.html" class="reveal btn btn-acc px-6 py-3.5 text-sm shrink-0">
+          View All Packages <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- 4 Featured Cards (1 per Network) -->
+      <div id="featured-packages-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+      <div class="mt-8 text-center">
+        <a href="packages.html" class="inline-flex items-center gap-2 text-sm font-bold text-emerald-700 hover:text-emerald-800 hover:underline">
+          See all Monthly, Weekly &amp; 3-Day packages for Zong, Jazz, Ufone &amp; ONIC <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 08 · Location & Contact ================= -->
+  <section id="location" class="sec sec-loc">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">08</span>Visit Us</span>
+          <h2 class="sec-h2">Visit Our Shop</h2>
+          <p class="sec-sub">Main Asghar Mall Road, Opp. HBL Bank, Rawalpindi. Walk in for biometrics, or message us on WhatsApp first.</p>
+        </div>
+        <div class="sec-aside reveal">
+          <span class="icon-tile tile-acc w-12 h-12 shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></span>
+          <span><strong class="text-ink block">Monday – Saturday</strong>9:00 AM – 9:30 PM</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 card reveal p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="card-h3 !text-xl !mb-6">Punjab Mobile Shop</h3>
+            <div class="space-y-5 text-sm">
+              <div class="flex gap-4">
+                <span class="icon-tile tile-acc w-11 h-11 shrink-0"><i data-lucide="map-pin" class="w-5 h-5"></i></span>
+                <div><div class="font-bold text-ink">Address</div><div class="text-slate-600">Main Asghar Mall Road, Opp. HBL Bank, Rawalpindi, Pakistan</div></div>
+              </div>
+              <div class="flex gap-4">
+                <span class="icon-tile tile-acc w-11 h-11 shrink-0"><i data-lucide="phone" class="w-5 h-5"></i></span>
+                <div>
+                  <div class="font-bold text-ink">Phone &amp; WhatsApp</div>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a href="tel:0512754580" class="acc-text font-bold hover:underline">051-2754580</a>
+                    <span class="text-slate-300">·</span>
+                    <a href="https://wa.me/923365202011" target="_blank" rel="noopener" class="acc-text font-bold hover:underline">0336-5202011 (WhatsApp)</a>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <span class="icon-tile tile-acc w-11 h-11 shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></span>
+                <div><div class="font-bold text-ink">Timings</div><div class="text-slate-600">Monday – Saturday: 9:00 AM – 9:30 PM</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-100 grid grid-cols-2 gap-3">
+            <a href="tel:0512754580" class="btn btn-acc h-11 px-4 text-sm"><i data-lucide="phone" class="w-4 h-4"></i> Call</a>
+            <a href="https://maps.app.goo.gl/p3xeV9Zg5zHYGAkn7" target="_blank" rel="noopener" class="btn btn-ghost-acc h-11 px-4 text-sm"><i data-lucide="navigation" class="w-4 h-4"></i> Directions</a>
+            <button onclick="openServiceModal('General Shop Inquiry')" class="btn btn-wa col-span-2 h-11 px-4 text-sm"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Desk</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal rounded-3xl overflow-hidden border border-slate-200 min-h-[360px] bg-slate-100 shadow-xl">
+          <iframe
+            title="Punjab Mobile Shop Location Map"
+            class="w-full h-full min-h-[360px]"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Punjab+Mobile+Shop+Easypaisa+Nadra+e+Sahulat+Asghar+Mall+Rd+Kartar+Pura+Rawalpindi&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-slate-400 text-xs pt-12 pb-8 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <span class="bg-white rounded-xl px-3 py-1.5 inline-flex items-center"><img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-10 w-auto object-contain" /></span>
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">e-Sahulat Center · Rawalpindi</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="bg-white rounded-xl w-20 h-11 p-2 inline-flex items-center justify-center"><img src="assets/nadra.png" alt="NADRA" class="max-h-full max-w-full object-contain" /></span>
+          <span class="bg-white rounded-xl w-20 h-11 p-2 inline-flex items-center justify-center"><img src="assets/easypaisa.png" alt="Easypaisa" class="max-h-full max-w-full object-contain" /></span>
+          <span class="bg-white rounded-xl w-20 h-11 p-2 inline-flex items-center justify-center"><img src="assets/jazzcash.png" alt="JazzCash" class="max-h-full max-w-full object-contain" /></span>
+          <span class="hidden sm:inline-flex bg-white rounded-xl w-20 h-11 p-2 items-center justify-center"><img src="assets/wafid.svg" alt="Wafid" class="max-h-full max-w-full object-contain" /></span>
+          <span class="hidden sm:inline-flex bg-white rounded-xl w-20 h-11 p-2 items-center justify-center"><img src="assets/navttc.png" alt="NAVTTC" class="max-h-full max-w-full object-contain" /></span>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6">
+        <div>© <span id="year"></span> Punjab Mobile Shop — Main Asghar Mall Road, Rawalpindi.</div>
+        <div class="flex items-center gap-4">
+          <span>NADRA e-Sahulat · Easypaisa · JazzCash · GCC/NAVTTC · Photo Studio · Accessories</span>
+          <a href="admin.html" class="text-slate-400 hover:text-[#00c389] font-semibold underline-offset-2 hover:underline">Admin Panel</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/923365202011" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25d366] text-white flex items-center justify-center shadow-xl hover:scale-110 transition-transform">
+    <span class="fab-ring"></span>
+    <svg class="relative w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42 2.52 0 4.88.98 6.66 2.76a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.44 9.42m8.02-17.44A11.27 11.27 0 0 0 12.05.75C5.8.75.72 5.83.72 12.08c0 2 .52 3.95 1.52 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.78 1.47h.01c6.24 0 11.33-5.08 11.33-11.33 0-3.03-1.18-5.87-3.32-8.01"/></svg>
+  </a>
+
+  <!-- Service Request Modal -->
+  <div id="service-modal" class="overlay items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <div class="bg-gradient-to-br from-ink to-[#0e2a2a] text-white px-6 pt-6 pb-5">
+        <button onclick="closeModal('service-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <span class="icon-tile w-11 h-11 bg-[#00c389] text-ink mb-3"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
+        <h3 class="font-display text-xl font-extrabold">Request a Service</h3>
+        <p id="service-modal-subtitle" class="text-xs text-[#7cf5c8] font-semibold mt-1"></p>
+      </div>
+      <form id="service-form" class="space-y-4 p-6">
+        <input type="hidden" id="service-type-input" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Your Name</label>
+          <input id="srv-name" type="text" required placeholder="e.g., Ali Raza" class="field" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp / Phone Number</label>
+          <input id="srv-phone" type="tel" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Enter an 11-digit phone number (e.g., 03001234567)" required placeholder="03XXXXXXXXX (11 digits)" class="field" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Tracking ID / Consumer No. / Details</label>
+          <textarea id="srv-details" rows="3" required placeholder="Enter Tracking ID, Bill Reference, Passport No. (for GCC/NAVTTC), or amount..." class="field"></textarea>
+        </div>
+        <button type="submit" class="btn w-full py-3.5 text-sm bg-[#25d366] text-ink">
+          <i data-lucide="send" class="w-4 h-4"></i> Send Request to WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload & Print Modal -->
+  <div id="print-modal" class="overlay items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <div class="bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white px-6 pt-6 pb-5">
+        <button onclick="closeModal('print-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <span class="icon-tile w-11 h-11 bg-white text-violet-600 mb-3"><i data-lucide="printer" class="w-5 h-5"></i></span>
+        <h3 class="font-display text-xl font-extrabold">Upload &amp; Print Order</h3>
+        <p class="text-xs text-violet-100 mt-1">Send your print specs ahead and pick up ready prints at the counter.</p>
+      </div>
+      <form id="print-form" class="space-y-4 p-6">
+        <label for="print-file" class="flex flex-col items-center justify-center gap-1.5 p-5 rounded-2xl border-2 border-dashed border-violet-200 bg-violet-50/60 hover:bg-violet-50 hover:border-violet-400 cursor-pointer transition text-center">
+          <i data-lucide="upload" class="w-6 h-6 text-violet-500"></i>
+          <span id="print-file-label" class="text-xs font-bold text-violet-700">Choose document or photo</span>
+          <span class="text-[11px] text-slate-500">PDF, DOC, JPG or PNG</span>
+          <input id="print-file" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="sr-only" />
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Print Type</label>
+            <select id="print-type" class="field">
+              <option>B&amp;W Document</option>
+              <option>Color Document</option>
+              <option>Passport Photos (8)</option>
+              <option>GCC / Visa Photo</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Copies</label>
+            <input id="print-copies" type="number" min="1" value="1" class="field" />
+          </div>
+        </div>
+        <label class="flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
+          <input id="print-lamination" type="checkbox" class="w-4 h-4 rounded accent-violet-600" />
+          Add Lamination
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <input id="print-name" type="text" required placeholder="Your Name" class="field" />
+          <input id="print-phone" type="tel" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Enter an 11-digit phone number (e.g., 03001234567)" required placeholder="03XXXXXXXXX" class="field" />
+        </div>
+        <button type="submit" class="btn w-full py-3.5 text-sm bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white">
+          <i data-lucide="send" class="w-4 h-4"></i> Submit Print Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Doorstep Biometric Verification Modal -->
+  <div id="doorstep-modal" class="overlay items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <div class="bg-ink text-white px-6 pt-6 pb-5">
+        <button onclick="closeModal('doorstep-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <span class="icon-tile w-11 h-11 bg-[#ffb703] text-ink mb-3"><i data-lucide="navigation" class="w-5 h-5"></i></span>
+        <h3 class="font-display text-xl font-extrabold">Doorstep Biometric Verification</h3>
+        <p class="text-xs text-[#ffb703] font-semibold mt-1">Available within 1 km radius of Asghar Mall Rd • Charges: Rs. 2,000</p>
+      </div>
+      <form id="doorstep-form" class="space-y-4 p-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Your Name *</label>
+          <input id="doorstep-name" type="text" required placeholder="e.g., Ali Raza" class="field" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp / Phone Number *</label>
+          <input id="doorstep-phone" type="tel" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Enter an 11-digit phone number (e.g., 03001234567)" required placeholder="03XXXXXXXXX (11 digits)" class="field" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Verification Purpose</label>
+          <select id="doorstep-purpose" class="field">
+            <option>NADRA / General Biometric</option>
+            <option>FBR / PSW Verification</option>
+            <option>ETO Islamabad / Punjab / Sindh</option>
+            <option>Lahore High Court Biometric</option>
+            <option>Easypaisa / JazzCash Biometric</option>
+            <option>BISP / KPK Excise</option>
+          </select>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-slate-700">PIN Location (within 1 km) *</label>
+            <button type="button" id="detect-pin-btn" class="text-[11px] font-bold text-emerald-700 hover:underline flex items-center gap-1">
+              <i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Use My GPS Pin
+            </button>
+          </div>
+          <input id="doorstep-pin" type="text" required placeholder="Paste Google Maps pin link or click Use My GPS Pin" class="field" />
+          <p id="doorstep-dist-msg" class="text-[11px] mt-1.5 hidden font-semibold"></p>
+        </div>
+        <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs">
+          <span class="font-bold text-amber-950">Doorstep Charges (within 1 km)</span>
+          <span class="font-display font-extrabold text-base text-amber-950">Rs. 2,000</span>
+        </div>
+        <button type="submit" class="btn w-full py-3.5 text-sm bg-[#25d366] text-ink">
+          <i data-lucide="send" class="w-4 h-4"></i> Book Doorstep via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cart Drawer (Shopify-style Shopping Bag) -->
+  <div id="cart-drawer" class="overlay justify-end">
+    <div class="drawer-panel bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-ink"></i>
+          <h3 class="font-display font-extrabold text-lg text-ink">Your Shopping Bag</h3>
+          <span id="drawer-bag-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">0</span>
+        </div>
+        <button id="close-cart-btn" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center" aria-label="Close cart"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <!-- Free Shipping Banner -->
+      <div id="bag-shipping-banner" class="px-5 py-2.5 bg-emerald-50 border-b border-emerald-100 text-emerald-800 text-xs font-medium flex items-center gap-2">
+        <i data-lucide="truck" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+        <span id="bag-shipping-text">Free delivery on orders over Rs. 3,000!</span>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <div class="p-5 border-t border-slate-200 bg-white space-y-3">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-slate-600">
+            <span>Subtotal</span>
+            <span id="bag-subtotal" class="font-bold text-ink">Rs. 0</span>
+          </div>
+          <div class="flex justify-between text-slate-600 pb-2 border-b border-slate-100">
+            <span>Shipping (Rawalpindi / Islamabad)</span>
+            <span id="bag-shipping-fee" class="font-bold text-emerald-700">FREE</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-1">
+            <span class="font-bold text-ink">Total Due</span>
+            <span id="cart-total" class="font-display text-xl font-extrabold text-ink">Rs. 0</span>
+          </div>
+        </div>
+
+        <button id="proceed-checkout-btn" class="w-full py-3.5 px-4 rounded-xl bg-[#111315] hover:bg-slate-800 text-white font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition">
+          PROCEED TO CHECKOUT <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+        <button id="checkout-btn" class="w-full py-3.5 px-4 rounded-xl bg-[#00a870] hover:bg-[#009160] text-white font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> ORDER DIRECTLY ON WHATSAPP
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secure Checkout Modal (Shopify-style) -->
+  <div id="checkout-modal" class="overlay items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <div class="sticky top-0 z-10 bg-white px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shield-check" class="w-5 h-5 text-ink"></i>
+          <h3 class="font-display font-extrabold text-lg text-ink">Secure Checkout</h3>
+        </div>
+        <button onclick="closeModal('checkout-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center" aria-label="Close checkout"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <form id="modal-checkout-form" class="p-6 space-y-6">
+        <!-- 1. Contact Information -->
+        <div class="space-y-3">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 pb-2 border-b border-slate-200">1. Contact Information</div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+              <input id="mchk-name" type="text" required placeholder="e.g. Ayesha Khan" class="field !bg-white !border-slate-300 !rounded-xl !py-2.5" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+              <input id="mchk-phone" type="tel" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Enter an 11-digit phone number (e.g., 03001234567)" required placeholder="03XXXXXXXXX (11 digits)" class="field !bg-white !border-slate-300 !rounded-xl !py-2.5" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Shipping Address -->
+        <div class="space-y-3">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 pb-2 border-b border-slate-200">2. Shipping Address (Pakistan)</div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Complete Street Address *</label>
+            <textarea id="mchk-address" rows="2" required placeholder="House/Apartment #, Street, Block, Area (or write Shop Pickup)" class="field !bg-white !border-slate-300 !rounded-xl !py-2.5"></textarea>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">City *</label>
+              <select id="mchk-city" class="field !bg-white !border-slate-300 !rounded-xl !py-2.5">
+                <option value="Rawalpindi">Rawalpindi</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Shop Pickup">Shop Pickup (Asghar Mall Rd — Free)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Order Notes (Optional)</label>
+              <input id="mchk-note" type="text" placeholder="Delivery time, color preference..." class="field !bg-white !border-slate-300 !rounded-xl !py-2.5" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Select Payment Method -->
+        <div class="space-y-3">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 pb-2 border-b border-slate-200">3. Select Payment Method</div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="mchk-pay-card flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-900 bg-white cursor-pointer transition" data-mpay="Cash on Delivery (COD)">
+              <input type="radio" name="mchkPayment" value="Cash on Delivery (COD)" checked class="mt-0.5 accent-slate-900" />
+              <div>
+                <div class="text-xs font-bold text-ink flex items-center gap-1.5"><i data-lucide="wallet" class="w-4 h-4"></i> Cash on Delivery (COD)</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Pay safely in cash when the courier arrives.</div>
+              </div>
+            </label>
+            <label class="mchk-pay-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition" data-mpay="Easypaisa / JazzCash">
+              <input type="radio" name="mchkPayment" value="Easypaisa / JazzCash" class="mt-0.5 accent-slate-900" />
+              <div>
+                <div class="text-xs font-bold text-ink flex items-center gap-1.5"><i data-lucide="landmark" class="w-4 h-4"></i> EasyPaisa / JazzCash</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Send to 0336-5202011 &amp; enter TID.</div>
+              </div>
+            </label>
+          </div>
+          <div id="mchk-tid-wrap" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+            <label class="block text-xs font-bold text-emerald-900">Transaction ID (TID) — Account: 0336-5202011</label>
+            <input id="mchk-tid" type="text" placeholder="Enter your Easypaisa / JazzCash TID" class="field !bg-white !border-emerald-300 !rounded-xl !py-2" />
+          </div>
+        </div>
+
+        <!-- Totals Box -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Items Total (<span id="mchk-items-count">0</span> items):</span>
+            <span id="mchk-subtotal" class="font-bold text-ink">Rs. 0</span>
+          </div>
+          <div class="flex justify-between text-slate-600 pb-2 border-b border-slate-200">
+            <span>Shipping Across Rawalpindi / Islamabad:</span>
+            <span id="mchk-shipping" class="font-bold text-emerald-700">FREE</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-1 text-sm">
+            <span class="font-bold text-ink">Total Payable:</span>
+            <span id="mchk-total" class="font-display text-lg font-extrabold text-ink">Rs. 0</span>
+          </div>
+        </div>
+
+        <button id="mchk-submit-btn" type="submit" class="w-full py-3.5 px-5 rounded-xl bg-[#111315] hover:bg-slate-800 text-white font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition">
+          <i data-lucide="truck" class="w-4 h-4"></i> <span id="mchk-submit-label">COMPLETE ORDER</span>
+        </button>
+      </form>
+
+      <!-- Order Success View inside Modal -->
+      <div id="mchk-success" class="hidden p-8 text-center space-y-4">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700" id="mchk-order-id">Order #PMS-0000</div>
+        <h4 class="font-display text-2xl font-extrabold text-ink">Order Confirmed!</h4>
+        <p class="text-xs text-slate-600 max-w-md mx-auto">Thank you! Your order has been recorded in our shop system. Send your receipt on WhatsApp for fastest dispatch.</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button id="mchk-wa-receipt-btn" type="button" class="px-5 py-3 rounded-xl bg-[#00a870] hover:bg-[#009160] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Send Receipt on WhatsApp
+          </button>
+          <button type="button" onclick="closeModal('checkout-modal')" class="px-5 py-3 rounded-xl border border-slate-300 text-xs font-bold text-ink hover:bg-slate-50">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 right-5 z-[80] flex items-center gap-2.5 bg-ink text-white text-xs font-semibold pl-3 pr-4 py-3 rounded-2xl shadow-2xl">
+    <span class="icon-tile w-7 h-7 !rounded-lg bg-[#00c389] text-ink"><i data-lucide="check" class="w-4 h-4"></i></span>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Punjab Mobile Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #f1f2f4; color: #1a1a1a; }
+    .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+    .nav-item.active { background: rgba(255,255,255,0.12); color: #ffffff; }
+    .admin-card { background: #ffffff; border: 1px solid #e3e5e8; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .admin-input { width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 9px 12px; font-size: 13px; background: #fff; }
+    .admin-input:focus { outline: none; border-color: #00a372; box-shadow: 0 0 0 3px rgba(0, 163, 114, 0.14); }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- PIN Lock Screen -->
+  <div id="pin-gate" class="fixed inset-0 z-50 bg-[#0b1623] flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl text-center">
+      <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-14 w-auto mx-auto mb-3 object-contain" />
+      <h1 class="font-display text-xl font-extrabold text-[#0b1623]">Admin Portal</h1>
+      <p class="text-xs text-slate-500 mt-1 mb-5">Enter your 4-digit staff PIN to manage orders, products &amp; requests.</p>
+      <form id="pin-form" class="space-y-3">
+        <input id="pin-input" type="password" maxlength="8" required placeholder="Enter PIN" class="admin-input text-center text-base tracking-widest font-bold" />
+        <p id="pin-error" class="text-xs text-rose-600 hidden font-semibold">Incorrect PIN. Please try again.</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#00a372] hover:bg-[#008b61] text-white font-bold text-sm transition">
+          Unlock Admin
+        </button>
+      </form>
+      <a href="index.html" class="inline-block mt-4 text-xs text-slate-500 hover:text-slate-800">&larr; Back to Storefront</a>
+    </div>
+  </div>
+
+  <!-- Admin Shell -->
+  <div id="admin-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Shopify-style Dark Sidebar -->
+    <aside class="w-full lg:w-64 bg-[#1a1a1a] text-slate-300 flex flex-col shrink-0">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-white/10">
+        <div class="bg-white rounded-lg px-2 py-1 inline-flex items-center">
+          <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-7 w-auto object-contain" />
+        </div>
+        <button id="lock-btn" class="text-xs text-slate-400 hover:text-white" title="Lock Admin">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <nav class="p-2.5 lg:p-3 flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1.5 lg:space-y-1 flex-1 text-xs font-semibold whitespace-nowrap">
+        <button data-tab="overview" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Home
+        </button>
+        <button data-tab="orders" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition">
+          <span class="flex items-center gap-3"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Orders</span>
+          <span id="nav-orders-badge" class="px-2 py-0.5 rounded-full bg-[#00c389]/20 text-[#00c389] text-[10px]">0</span>
+        </button>
+        <button data-tab="products" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition">
+          <i data-lucide="package" class="w-4 h-4"></i> Products
+        </button>
+        <button data-tab="phones" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition">
+          <i data-lucide="smartphone" class="w-4 h-4"></i> Mobile Phones
+        </button>
+        <button data-tab="packages" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition">
+          <i data-lucide="wifi" class="w-4 h-4"></i> Mobile Packages
+        </button>
+        <button data-tab="services" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition">
+          <span class="flex items-center gap-3"><i data-lucide="clipboard-list" class="w-4 h-4"></i> Service Requests</span>
+          <span id="nav-services-badge" class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px]">0</span>
+        </button>
+        <button data-tab="prints" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition">
+          <span class="flex items-center gap-3"><i data-lucide="printer" class="w-4 h-4"></i> Print &amp; Studio</span>
+          <span id="nav-prints-badge" class="px-2 py-0.5 rounded-full bg-purple-400/20 text-purple-300 text-[10px]">0</span>
+        </button>
+        <button data-tab="settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition">
+          <i data-lucide="settings" class="w-4 h-4"></i> Settings
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-white/10">
+        <a href="index.html" target="_blank" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View Live Storefront
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between">
+        <h2 id="page-title" class="font-display text-lg font-extrabold text-[#0b1623]">Home</h2>
+        <div class="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Live Sync Active
+        </div>
+      </header>
+
+      <main class="p-6 max-w-6xl w-full mx-auto space-y-6">
+
+        <!-- TAB: OVERVIEW -->
+        <section id="tab-overview" class="space-y-6">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="admin-card p-5">
+              <div class="text-xs font-semibold text-slate-500">Total Accessory Sales</div>
+              <div id="kpi-revenue" class="font-display text-2xl font-extrabold text-[#0b1623] mt-1">Rs. 0</div>
+              <div class="text-[11px] text-emerald-700 font-semibold mt-1">From checkout orders</div>
+            </div>
+            <div class="admin-card p-5">
+              <div class="text-xs font-semibold text-slate-500">Pending Orders</div>
+              <div id="kpi-pending-orders" class="font-display text-2xl font-extrabold text-[#0b1623] mt-1">0</div>
+              <div class="text-[11px] text-slate-500 mt-1">Awaiting fulfillment</div>
+            </div>
+            <div class="admin-card p-5">
+              <div class="text-xs font-semibold text-slate-500">Service Requests</div>
+              <div id="kpi-services" class="font-display text-2xl font-extrabold text-[#0b1623] mt-1">0</div>
+              <div class="text-[11px] text-slate-500 mt-1">NADRA, Wallets, GCC, NAVTTC</div>
+            </div>
+            <div class="admin-card p-5">
+              <div class="text-xs font-semibold text-slate-500">Print &amp; Studio Jobs</div>
+              <div id="kpi-prints" class="font-display text-2xl font-extrabold text-[#0b1623] mt-1">0</div>
+              <div class="text-[11px] text-slate-500 mt-1">Upload-to-print queue</div>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="admin-card p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-sm text-[#0b1623]">Recent Orders</h3>
+                <button onclick="switchTab('orders')" class="text-xs font-semibold text-emerald-700 hover:underline">View all</button>
+              </div>
+              <div id="overview-orders" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div class="admin-card p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-sm text-[#0b1623]">Recent Service &amp; Print Queue</h3>
+                <button onclick="switchTab('services')" class="text-xs font-semibold text-emerald-700 hover:underline">Manage</button>
+              </div>
+              <div id="overview-requests" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: ORDERS -->
+        <section id="tab-orders" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5" id="order-status-filters">
+              <button data-ostatus="All" class="ostatus-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0b1623] text-white">All</button>
+              <button data-ostatus="Pending" class="ostatus-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">Pending</button>
+              <button data-ostatus="Processing" class="ostatus-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">Processing</button>
+              <button data-ostatus="Completed" class="ostatus-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">Completed</button>
+              <button data-ostatus="Cancelled" class="ostatus-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">Cancelled</button>
+            </div>
+            <input id="order-search" type="text" placeholder="Search order ID, customer, phone..." class="admin-input max-w-xs" />
+          </div>
+
+          <div class="admin-card overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <tr>
+                  <th class="py-3 px-4">Order</th>
+                  <th class="py-3 px-4">Customer</th>
+                  <th class="py-3 px-4">Delivery</th>
+                  <th class="py-3 px-4">Payment</th>
+                  <th class="py-3 px-4">Total</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB: PRODUCTS -->
+        <section id="tab-products" class="hidden space-y-4">
+          <div class="admin-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative flex-1 min-w-[200px] max-w-xs">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="prod-search" type="text" placeholder="Search products, badges, warranty..." class="admin-input !pl-9" />
+              </div>
+              <select id="prod-cat-filter" class="admin-input !w-auto">
+                <option value="All">All Categories</option>
+                <option value="Chargers">Chargers</option>
+                <option value="Cables">Cables</option>
+                <option value="Audio">Audio</option>
+                <option value="Power">Power</option>
+                <option value="Protection">Protection</option>
+              </select>
+              <select id="prod-stock-filter" class="admin-input !w-auto">
+                <option value="All">All Stock</option>
+                <option value="In Stock">In Stock</option>
+                <option value="Low Stock">Low Stock (&le; 5)</option>
+                <option value="Out of Stock">Out of Stock</option>
+              </select>
+            </div>
+            <button onclick="openProductModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00a372] hover:bg-[#008b61] text-white text-xs font-bold transition shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Product
+            </button>
+          </div>
+          <div class="admin-card overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <tr>
+                  <th class="py-3 px-4">Product</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Badge</th>
+                  <th class="py-3 px-4">Price</th>
+                  <th class="py-3 px-4">Inventory</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB: PHONES -->
+        <section id="tab-phones" class="hidden space-y-4">
+          <div class="admin-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative flex-1 min-w-[200px] max-w-xs">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="adm-phone-search" type="text" placeholder="Search phone model, specs..." class="admin-input !pl-9" />
+              </div>
+              <select id="adm-phone-brand" class="admin-input !w-auto">
+                <option value="All">All Brands</option>
+                <option value="Samsung">Samsung</option>
+                <option value="iPhone">iPhone</option>
+                <option value="Xiaomi">Xiaomi</option>
+                <option value="Infinix">Infinix</option>
+                <option value="Tecno">Tecno</option>
+                <option value="Vivo">Vivo</option>
+              </select>
+            </div>
+            <button onclick="openPhoneModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00a372] hover:bg-[#008b61] text-white text-xs font-bold transition shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Phone
+            </button>
+          </div>
+          <div class="admin-card overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <tr>
+                  <th class="py-3 px-4">Phone Model</th>
+                  <th class="py-3 px-4">Brand</th>
+                  <th class="py-3 px-4">Condition</th>
+                  <th class="py-3 px-4">Price</th>
+                  <th class="py-3 px-4">Stock</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="phones-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB: PACKAGES -->
+        <section id="tab-packages" class="hidden space-y-4">
+          <div class="admin-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative flex-1 min-w-[200px] max-w-xs">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="pkg-search" type="text" placeholder="Search package name, GB, price..." class="admin-input !pl-9" />
+              </div>
+              <select id="pkg-net-filter" class="admin-input !w-auto">
+                <option value="All">All Networks</option>
+                <option value="Zong">Zong</option>
+                <option value="Jazz">Jazz</option>
+                <option value="Ufone">Ufone</option>
+                <option value="ONIC">ONIC</option>
+              </select>
+              <select id="pkg-val-filter" class="admin-input !w-auto">
+                <option value="All">All Durations</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Weekly">Weekly</option>
+                <option value="3-Day">3-Day &amp; Less</option>
+              </select>
+            </div>
+            <button onclick="openPackageModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00a372] hover:bg-[#008b61] text-white text-xs font-bold transition shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Package
+            </button>
+          </div>
+          <div class="admin-card overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <tr>
+                  <th class="py-3 px-4">Network</th>
+                  <th class="py-3 px-4">Package</th>
+                  <th class="py-3 px-4">Validity</th>
+                  <th class="py-3 px-4">Resources</th>
+                  <th class="py-3 px-4">Price</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="packages-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB: SERVICES -->
+        <section id="tab-services" class="hidden space-y-4">
+          <div class="admin-card overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <tr>
+                  <th class="py-3 px-4">ID</th>
+                  <th class="py-3 px-4">Service</th>
+                  <th class="py-3 px-4">Customer</th>
+                  <th class="py-3 px-4">Details</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody id="services-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB: PRINTS -->
+        <section id="tab-prints" class="hidden space-y-4">
+          <div class="admin-card overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <tr>
+                  <th class="py-3 px-4">Job ID</th>
+                  <th class="py-3 px-4">File</th>
+                  <th class="py-3 px-4">Specs</th>
+                  <th class="py-3 px-4">Customer</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody id="prints-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB: SETTINGS -->
+        <section id="tab-settings" class="hidden">
+          <form id="settings-form" class="admin-card p-6 max-w-xl space-y-4">
+            <h3 class="font-display font-bold text-base text-[#0b1623]">Store &amp; Checkout Settings</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp Number (92...)</label>
+                <input id="set-whatsapp" type="text" required class="admin-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Admin PIN</label>
+                <input id="set-pin" type="text" required class="admin-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">COD Delivery Fee (Rs.)</label>
+                <input id="set-cod" type="number" required class="admin-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Free Delivery Over (Rs.)</label>
+                <input id="set-free" type="number" required class="admin-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Promo Code</label>
+                <input id="set-promo" type="text" required class="admin-input uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Promo Discount (%)</label>
+                <input id="set-discount" type="number" min="0" max="90" required class="admin-input" />
+              </div>
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#00a372] hover:bg-[#008b61] text-white text-xs font-bold transition">
+              Save Settings
+            </button>
+          </form>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal (Shopify Admin Style) -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-[#f1f2f4] rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-white px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-[#00a372]/15 text-[#00a372] flex items-center justify-center"><i data-lucide="package" class="w-4 h-4"></i></span>
+          <h3 id="product-modal-title" class="font-display font-extrabold text-base text-[#0b1623]">Add Product</h3>
+        </div>
+        <button onclick="closeAdminModal('product-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center text-lg font-bold">&times;</button>
+      </div>
+      <form id="product-form" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="prod-id" />
+
+        <!-- Title & Category Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Title &amp; Organization</div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Product Title *</label>
+            <input id="prod-name" type="text" required placeholder="e.g., 25W Super Fast Type-C Adapter" class="admin-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+            <select id="prod-cat" class="admin-input">
+              <option value="Chargers">Chargers</option>
+              <option value="Cables">Cables</option>
+              <option value="Audio">Audio</option>
+              <option value="Power">Power</option>
+              <option value="Protection">Protection</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pricing & Inventory Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pricing &amp; Inventory</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Price (PKR) *</label>
+              <input id="prod-price" type="number" min="1" required placeholder="2200" class="admin-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Available Stock *</label>
+              <input id="prod-stock" type="number" min="0" value="10" required class="admin-input" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Merchandising Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Badge &amp; Warranty</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Product Badge</label>
+              <select id="prod-badge" class="admin-input">
+                <option value="In Stock">In Stock</option>
+                <option value="Best Seller">Best Seller</option>
+                <option value="Popular">Popular</option>
+                <option value="Durable">Durable</option>
+                <option value="High Capacity">High Capacity</option>
+                <option value="PD + QC 3.0">PD + QC 3.0</option>
+                <option value="New Arrival">New Arrival</option>
+                <option value="Limited Stock">Limited Stock</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Warranty *</label>
+              <input id="prod-warranty" type="text" value="3 Months Warranty" required class="admin-input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAdminModal('product-modal')" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#00a372] hover:bg-[#008b61] text-white text-xs font-bold transition shadow-sm">
+            Save Product
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Phone Modal -->
+  <div id="phone-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-[#f1f2f4] rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-white px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="smartphone" class="w-4 h-4"></i></span>
+          <h3 id="phone-modal-title" class="font-display font-extrabold text-base text-[#0b1623]">Add Mobile Phone</h3>
+        </div>
+        <button onclick="closeAdminModal('phone-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center text-lg font-bold">&times;</button>
+      </div>
+      <form id="phone-form" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="ph-id" />
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Model Name *</label>
+            <input id="ph-name" type="text" required placeholder="e.g., Samsung Galaxy A15 (8GB / 256GB)" class="admin-input" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Brand *</label>
+              <select id="ph-brand" class="admin-input">
+                <option>Samsung</option>
+                <option>iPhone</option>
+                <option>Xiaomi</option>
+                <option>Infinix</option>
+                <option>Tecno</option>
+                <option>Vivo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Condition *</label>
+              <select id="ph-cond" class="admin-input">
+                <option value="Brand New">Brand New</option>
+                <option value="Used · PTA Approved">Used · PTA Approved</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Specs &amp; PTA Status *</label>
+            <input id="ph-specs" type="text" required placeholder="e.g., 8GB RAM · 256GB · Official PTA Approved" class="admin-input" />
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Price (Rs.) *</label>
+            <input id="ph-price" type="number" min="1" required class="admin-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Stock *</label>
+            <input id="ph-stock" type="number" min="0" value="3" required class="admin-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Badge</label>
+            <select id="ph-badge" class="admin-input">
+              <option>Box Packed</option>
+              <option>Best Seller</option>
+              <option>Popular</option>
+              <option>PTA Approved</option>
+              <option>Value Pick</option>
+              <option>In Stock</option>
+            </select>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Warranty *</label>
+          <input id="ph-warranty" type="text" value="1 Year Official Warranty" required class="admin-input" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeAdminModal('phone-modal')" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#00a372] hover:bg-[#008b61] text-white text-xs font-bold">Save Phone</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Package Modal -->
+  <div id="package-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="package-modal-title" class="font-display font-bold text-base text-[#0b1623]">Add Package</h3>
+        <button onclick="closeAdminModal('package-modal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <form id="package-form" class="space-y-3">
+        <input type="hidden" id="pkg-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Network</label>
+            <select id="pkg-network" class="admin-input">
+              <option>Zong</option>
+              <option>Jazz</option>
+              <option>Ufone</option>
+              <option>ONIC</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Validity</label>
+            <select id="pkg-validity" class="admin-input">
+              <option value="Monthly">Monthly (30 Days)</option>
+              <option value="Weekly">Weekly (7 Days)</option>
+              <option value="3-Day">3-Day &amp; Less</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Package Name</label>
+            <input id="pkg-name" type="text" required class="admin-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Price (Rs.)</label>
+            <input id="pkg-price" type="number" min="1" required class="admin-input" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Type</label>
+            <select id="pkg-type" class="admin-input">
+              <option>Hybrid</option>
+              <option>Internet</option>
+              <option>Call</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Duration Label</label>
+            <input id="pkg-duration" type="text" placeholder="e.g., 30 Days" value="30 Days" required class="admin-input" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Internet Data</label>
+            <input id="pkg-data" type="text" placeholder="e.g., 20 GB" required class="admin-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">On-Net Mins</label>
+            <input id="pkg-onnet" type="text" placeholder="e.g., 3,000 Mins" value="—" class="admin-input" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Off-Net Mins</label>
+            <input id="pkg-offnet" type="text" placeholder="e.g., 300 Mins" value="—" class="admin-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">SMS</label>
+            <input id="pkg-sms" type="text" placeholder="e.g., 3,000 SMS" value="—" class="admin-input" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#00a372] hover:bg-[#008b61] text-white text-xs font-bold transition">
+          Save Package
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="om-title" class="font-display font-extrabold text-base text-[#0b1623]">Order #</h3>
+        <button onclick="closeAdminModal('order-modal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <div id="om-body" class="text-xs space-y-3 text-slate-700"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="admin-toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#0b1623] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg"></div>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+// Shared data & localStorage persistence for Storefront, Checkout, and Admin Panel
+
+const PMS_KEYS = {
+  PRODUCTS: "pms_products_v1",
+  PHONES: "pms_phones_v1",
+  CART: "pms_cart_v1",
+  ORDERS: "pms_orders_v2",
+  SERVICES: "pms_services_v2",
+  PRINTS: "pms_prints_v2",
+  PACKAGES: "pms_packages_v2",
+  SETTINGS: "pms_settings_v1"
+};
+
+const DEFAULT_SETTINGS = {
+  shopName: "Punjab Mobile Shop",
+  whatsapp: "923365202011",
+  phone: "051-2754580",
+  codFee: 150,
+  freeShippingThreshold: 3000,
+  promoCode: "PUNJAB10",
+  promoDiscountPercent: 10,
+  adminPin: "1234"
+};
+
+const DEFAULT_PRODUCTS = [
+  { id: 1, name: "25W Super Fast Type-C Adapter", category: "Chargers", price: 2200, stock: 18, warranty: "3 Months Warranty", badge: "Best Seller", icon: "plug-zap", tint: "#fff4d6", color: "#f59e0b" },
+  { id: 2, name: "Braided USB-C to USB-C Cable (1.5m)", category: "Cables", price: 750, stock: 34, warranty: "1 Month Check", badge: "Durable", icon: "cable", tint: "#e0f2fe", color: "#0ea5e9" },
+  { id: 3, name: "TWS Wireless Earbuds Pro", category: "Audio", price: 3400, stock: 12, warranty: "3 Months Warranty", badge: "Popular", icon: "headphones", tint: "#ede9fe", color: "#8b5cf6" },
+  { id: 4, name: "20,000mAh Fast Power Bank", category: "Power", price: 4800, stock: 9, warranty: "6 Months Warranty", badge: "High Capacity", icon: "battery-charging", tint: "#dcfce7", color: "#00a372" },
+  { id: 5, name: "9D Full-Glue Tempered Glass", category: "Protection", price: 450, stock: 50, warranty: "Free Shop Install", badge: "In Stock", icon: "shield-check", tint: "#ffe4e6", color: "#e11d48" },
+  { id: 6, name: "Dual-Port 38W Fast Car Charger", category: "Chargers", price: 1650, stock: 15, warranty: "3 Months Warranty", badge: "PD + QC 3.0", icon: "car", tint: "#fff4d6", color: "#f59e0b" }
+];
+
+const DEFAULT_PHONES = [
+  { id: 501, brand: "Samsung", name: "Samsung Galaxy A15 (8GB / 256GB)", condition: "Brand New", specs: "8GB RAM · 256GB · Official PTA Approved", price: 47500, stock: 5, warranty: "1 Year Official Warranty", badge: "Box Packed" },
+  { id: 502, brand: "Xiaomi", name: "Xiaomi Redmi Note 13 (8GB / 256GB)", condition: "Brand New", specs: "8GB RAM · 256GB · 108MP Camera · PTA", price: 49999, stock: 6, warranty: "1 Year Official Warranty", badge: "Best Seller" },
+  { id: 503, brand: "Infinix", name: "Infinix Hot 40 Pro (8GB / 256GB)", condition: "Brand New", specs: "8GB RAM · 256GB · 120Hz Display · PTA", price: 41500, stock: 8, warranty: "1 Year Official Warranty", badge: "Popular" },
+  { id: 504, brand: "Tecno", name: "Tecno Spark 20 (8GB / 128GB)", condition: "Brand New", specs: "8GB RAM · 128GB · 5000mAh · PTA", price: 29500, stock: 7, warranty: "1 Year Official Warranty", badge: "Value Pick" },
+  { id: 505, brand: "iPhone", name: "Apple iPhone 13 (128GB)", condition: "Used · PTA Approved", specs: "128GB · 88%+ Battery Health · Official PTA", price: 145000, stock: 2, warranty: "7 Days Check Warranty", badge: "PTA Approved" },
+  { id: 506, brand: "Vivo", name: "Vivo Y27s (8GB / 128GB)", condition: "Brand New", specs: "8GB RAM · 128GB · 44W FlashCharge · PTA", price: 39500, stock: 4, warranty: "1 Year Official Warranty", badge: "In Stock" }
+];
+
+const DEFAULT_ORDERS = [];
+
+const DEFAULT_SERVICES = [];
+
+const DEFAULT_PRINTS = [];
+
+const DEFAULT_PACKAGES = [
+  // ZONG
+  { id: 101, network: "Zong", name: "Monthly Digital Max Plus", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 2700, data: "100 GB", onNet: "10,000 Zong Mins", offNet: "1,000 Mins", sms: "10,000 SMS" },
+  { id: 102, network: "Zong", name: "Monthly Super Card", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 1700, data: "10 GB", onNet: "Unlimited Zong", offNet: "300 Mins", sms: "Unlimited SMS" },
+  { id: 103, network: "Zong", name: "Monthly Social & YouTube", validity: "Monthly", durationLabel: "30 Days", type: "Internet", price: 700, data: "20 GB Social", onNet: "500 Zong Mins", offNet: "100 Mins", sms: "—" },
+  { id: 104, network: "Zong", name: "Weekly Digital Max", validity: "Weekly", durationLabel: "7 Days", type: "Hybrid", price: 750, data: "100 GB", onNet: "10,000 Zong Mins", offNet: "1,000 Mins", sms: "10,000 SMS" },
+  { id: 105, network: "Zong", name: "Weekly Pro", validity: "Weekly", durationLabel: "7 Days", type: "Hybrid", price: 670, data: "40 GB", onNet: "5,000 Zong Mins", offNet: "250 Mins", sms: "5,000 SMS" },
+  { id: 106, network: "Zong", name: "Weekly Social", validity: "Weekly", durationLabel: "7 Days", type: "Internet", price: 320, data: "10 GB Social", onNet: "—", offNet: "—", sms: "—" },
+  { id: 107, network: "Zong", name: "3-Day All-in-One Bundle", validity: "3-Day", durationLabel: "3 Days", type: "Hybrid", price: 140, data: "2 GB", onNet: "1,000 Zong Mins", offNet: "10 Mins", sms: "1,000 SMS" },
+
+  // JAZZ (MOBILINK)
+  { id: 201, network: "Jazz", name: "Monthly Freedom", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 2200, data: "100 GB", onNet: "3,000 Jazz Mins", offNet: "300 Mins", sms: "3,000 SMS" },
+  { id: 202, network: "Jazz", name: "Monthly Super Duper", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 1200, data: "50 GB", onNet: "3,000 Jazz Mins", offNet: "300 Mins", sms: "3,000 SMS" },
+  { id: 203, network: "Jazz", name: "Monthly Supreme", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 1100, data: "25 GB", onNet: "3,000 Jazz Mins", offNet: "500 Mins", sms: "3,000 SMS" },
+  { id: 204, network: "Jazz", name: "Weekly Super Max", validity: "Weekly", durationLabel: "7 Days", type: "Hybrid", price: 608, data: "30 GB", onNet: "1,000 Jazz Mins", offNet: "150 Mins", sms: "1,000 SMS" },
+  { id: 205, network: "Jazz", name: "Weekly Super Plus", validity: "Weekly", durationLabel: "7 Days", type: "Hybrid", price: 521, data: "10 GB", onNet: "1,000 Jazz Mins", offNet: "120 Mins", sms: "1,000 SMS" },
+  { id: 206, network: "Jazz", name: "Weekly Mega Data", validity: "Weekly", durationLabel: "7 Days", type: "Internet", price: 210, data: "7 GB", onNet: "—", offNet: "—", sms: "—" },
+  { id: 207, network: "Jazz", name: "3-Day Max Offer", validity: "3-Day", durationLabel: "3 Days", type: "Hybrid", price: 103, data: "1 GB", onNet: "1,000 Jazz Mins", offNet: "10 Mins", sms: "1,000 SMS" },
+
+  // UFONE
+  { id: 301, network: "Ufone", name: "Super Card Premium", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 2050, data: "50 GB", onNet: "6,000 U-U/PTCL", offNet: "600 Mins", sms: "6,000 SMS" },
+  { id: 302, network: "Ufone", name: "Super Card Max", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 1800, data: "20 GB", onNet: "5,500 U-U/PTCL", offNet: "350 Mins", sms: "5,500 SMS" },
+  { id: 303, network: "Ufone", name: "Super Card Plus", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 720, data: "3 GB + Social", onNet: "2,000 U-U/PTCL", offNet: "225 Mins", sms: "4,200 SMS" },
+  { id: 304, network: "Ufone", name: "Super Card Base", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 570, data: "1.2 GB", onNet: "1,000 U-U/PTCL", offNet: "150 Mins", sms: "4,000 SMS" },
+  { id: 305, network: "Ufone", name: "Weekly Mega Digital", validity: "Weekly", durationLabel: "7 Days", type: "Internet", price: 650, data: "40 GB + Social", onNet: "2,000 U-U Mins", offNet: "100 Mins", sms: "2,000 SMS" },
+  { id: 306, network: "Ufone", name: "Weekly Budget Offer", validity: "Weekly", durationLabel: "7 Days", type: "Hybrid", price: 250, data: "2 GB", onNet: "200 U-U Mins", offNet: "20 Mins", sms: "200 SMS" },
+  { id: 307, network: "Ufone", name: "3-Day Internet Bucket", validity: "3-Day", durationLabel: "3 Days", type: "Internet", price: 30, data: "100 MB + 500 MB Social", onNet: "—", offNet: "—", sms: "—" },
+
+  // ONIC
+  { id: 401, network: "ONIC", name: "Onic Xclusive", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 2490, data: "250 GB", onNet: "Unlimited* All-Net", offNet: "Included", sms: "Unlimited* SMS" },
+  { id: 402, network: "ONIC", name: "Limitless Plan", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 1890, data: "200 GB", onNet: "Unlimited* All-Net", offNet: "Included", sms: "Unlimited* SMS" },
+  { id: 403, network: "ONIC", name: "Iconic Plan", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 1690, data: "100 GB", onNet: "Unlimited* All-Net", offNet: "Included", sms: "Unlimited* SMS" },
+  { id: 404, network: "ONIC", name: "Epic Plan", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 1290, data: "30 GB", onNet: "Unlimited* All-Net", offNet: "Included", sms: "Unlimited* SMS" },
+  { id: 405, network: "ONIC", name: "Liberty Plan", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 1150, data: "15 GB", onNet: "Unlimited* All-Net", offNet: "Included", sms: "Unlimited* SMS" },
+  { id: 406, network: "ONIC", name: "Weekly Ultimate", validity: "Weekly", durationLabel: "7 Days", type: "Hybrid", price: 550, data: "80 GB", onNet: "1,000 All-Net", offNet: "Included", sms: "5,000 SMS" },
+  { id: 407, network: "ONIC", name: "Weekly Maverick", validity: "Weekly", durationLabel: "7 Days", type: "Hybrid", price: 500, data: "40 GB", onNet: "500 All-Net", offNet: "Included", sms: "5,000 SMS" }
+];
+
+function readStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) {
+      localStorage.setItem(key, JSON.stringify(fallback));
+      return JSON.parse(JSON.stringify(fallback));
+    }
+    return JSON.parse(raw);
+  } catch (e) {
+    return JSON.parse(JSON.stringify(fallback));
+  }
+}
+
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {
+    console.error("Storage write failed:", e);
+  }
+}
+
+window.PMSStore = {
+  getSettings: () => readStore(PMS_KEYS.SETTINGS, DEFAULT_SETTINGS),
+  saveSettings: (s) => writeStore(PMS_KEYS.SETTINGS, s),
+
+  getProducts: () => readStore(PMS_KEYS.PRODUCTS, DEFAULT_PRODUCTS),
+  saveProducts: (list) => writeStore(PMS_KEYS.PRODUCTS, list),
+
+  getPhones: () => readStore(PMS_KEYS.PHONES, DEFAULT_PHONES),
+  savePhones: (list) => writeStore(PMS_KEYS.PHONES, list),
+
+  getCart: () => readStore(PMS_KEYS.CART, []),
+  saveCart: (c) => writeStore(PMS_KEYS.CART, c),
+
+  getOrders: () => readStore(PMS_KEYS.ORDERS, DEFAULT_ORDERS),
+  saveOrders: (list) => writeStore(PMS_KEYS.ORDERS, list),
+  addOrder: (order) => {
+    const orders = readStore(PMS_KEYS.ORDERS, DEFAULT_ORDERS);
+    orders.unshift(order);
+    writeStore(PMS_KEYS.ORDERS, orders);
+    return order;
+  },
+
+  getServices: () => readStore(PMS_KEYS.SERVICES, DEFAULT_SERVICES),
+  saveServices: (list) => writeStore(PMS_KEYS.SERVICES, list),
+  addService: (srv) => {
+    const list = readStore(PMS_KEYS.SERVICES, DEFAULT_SERVICES);
+    list.unshift(srv);
+    writeStore(PMS_KEYS.SERVICES, list);
+    return srv;
+  },
+
+  getPrints: () => readStore(PMS_KEYS.PRINTS, DEFAULT_PRINTS),
+  savePrints: (list) => writeStore(PMS_KEYS.PRINTS, list),
+  addPrint: (prt) => {
+    const list = readStore(PMS_KEYS.PRINTS, DEFAULT_PRINTS);
+    list.unshift(prt);
+    writeStore(PMS_KEYS.PRINTS, list);
+    return prt;
+  },
+
+  getPackages: () => readStore(PMS_KEYS.PACKAGES, DEFAULT_PACKAGES),
+  savePackages: (list) => writeStore(PMS_KEYS.PACKAGES, list)
+};
