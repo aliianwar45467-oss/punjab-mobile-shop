@@ -830,9 +830,9 @@
       <form id="print-form" class="space-y-4 p-6">
         <label for="print-file" class="flex flex-col items-center justify-center gap-1.5 p-5 rounded-2xl border-2 border-dashed border-violet-200 bg-violet-50/60 hover:bg-violet-50 hover:border-violet-400 cursor-pointer transition text-center">
           <i data-lucide="upload" class="w-6 h-6 text-violet-500"></i>
-          <span id="print-file-label" class="text-xs font-bold text-violet-700">Choose document or photo</span>
+          <span id="print-file-label" class="text-xs font-bold text-violet-700">Choose documents or photos (multiple allowed)</span>
           <span class="text-[11px] text-slate-500">PDF, DOC, JPG or PNG</span>
-          <input id="print-file" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="sr-only" />
+          <input id="print-file" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="sr-only" />
         </label>
         <div class="grid grid-cols-2 gap-3">
           <div>

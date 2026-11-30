@@ -671,7 +671,18 @@ function renderPrints() {
         <td class="py-3 px-4 font-bold">${p.id}</td>
         <td class="py-3 px-4 font-semibold text-[#0b1623]">
           ${p.fileName}
-          ${p.fileUrl ? `<div><a href="${p.fileUrl}" target="_blank" download class="text-[11px] text-emerald-700 hover:underline font-bold">Download File &rarr;</a></div>` : ""}
+          ${
+            Array.isArray(p.fileUrls) && p.fileUrls.length
+              ? `<div class="mt-1 space-y-0.5">${p.fileUrls
+                  .map(
+                    (u, idx) =>
+                      `<div><a href="${u.fileUrl}" target="_blank" download class="text-[11px] text-emerald-700 hover:underline font-bold">Download ${idx + 1}: ${u.fileName} &rarr;</a></div>`
+                  )
+                  .join("")}</div>`
+              : p.fileUrl
+              ? `<div><a href="${p.fileUrl}" target="_blank" download class="text-[11px] text-emerald-700 hover:underline font-bold">Download File &rarr;</a></div>`
+              : ""
+          }
         </td>
         <td class="py-3 px-4 text-slate-600">${p.printType} • ${p.copies} copy(s) • Lam: ${p.lamination ? "Yes" : "No"}</td>
         <td class="py-3 px-4">${p.name}<div class="text-slate-500">${p.phone}</div></td>

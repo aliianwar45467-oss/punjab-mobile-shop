@@ -232,10 +232,17 @@ function bindEvents() {
     }
   });
 
-  // Show chosen file name in the upload box
+  // Show chosen file name(s) in the upload box
   document.getElementById("print-file").addEventListener("change", (e) => {
-    const f = e.target.files[0];
-    document.getElementById("print-file-label").textContent = f ? f.name : "Choose document or photo";
+    const files = Array.from(e.target.files || []);
+    const label = document.getElementById("print-file-label");
+    if (files.length === 0) {
+      label.textContent = "Choose documents or photos (multiple allowed)";
+    } else if (files.length === 1) {
+      label.textContent = files[0].name;
+    } else {
+      label.textContent = `${files.length} files selected (${files.map((f) => f.name).join(", ")})`;
+    }
   });
 
   // Proceed to Shopify-style Secure Checkout Modal
@@ -290,12 +297,14 @@ function bindEvents() {
     openWhatsApp(msg);
   });
 
-  // Print order form (Option A: real file upload + download link)
+  // Print order form (Option A: multiple real file uploads + download links)
   document.getElementById("print-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const fileInput = document.getElementById("print-file");
-    const chosenFile = fileInput.files[0];
-    const fileName = chosenFile ? chosenFile.name : "No file selected";
+    const chosenFiles = Array.from(fileInput.files || []);
+    const fileNameSummary = chosenFiles.length
+      ? chosenFiles.map((f) => f.name).join(", ")
+      : "No file selected";
     const type = document.getElementById("print-type").value;
     const copies = document.getElementById("print-copies").value;
     const lam = document.getElementById("print-lamination").checked;
@@ -303,19 +312,21 @@ function bindEvents() {
     const phone = document.getElementById("print-phone").value.trim();
     const submitBtn = document.getElementById("print-submit-btn");
 
-    let fileUrl = "";
-    if (chosenFile) {
+    const uploaded = [];
+    if (chosenFiles.length > 0) {
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "Uploading file...";
+        submitBtn.textContent = `Uploading ${chosenFiles.length} file${chosenFiles.length > 1 ? "s" : ""}...`;
       }
       try {
-        const fd = new FormData();
-        fd.append("file", chosenFile);
-        const res = await fetch("upload.php", { method: "POST", body: fd });
-        const data = await res.json();
-        if (res.ok && data.ok && data.fileUrl) {
-          fileUrl = data.fileUrl;
+        for (const f of chosenFiles) {
+          const fd = new FormData();
+          fd.append("file", f);
+          const res = await fetch("upload.php", { method: "POST", body: fd });
+          const data = await res.json();
+          if (res.ok && data.ok && data.fileUrl) {
+            uploaded.push({ fileName: f.name, fileUrl: data.fileUrl });
+          }
         }
       } catch (err) {
         console.warn("Upload skipped or failed:", err);
@@ -331,8 +342,9 @@ function bindEvents() {
     if (window.PMSStore) {
       PMSStore.addPrint({
         id: "PRT-" + Math.floor(302 + Math.random() * 690),
-        fileName,
-        fileUrl,
+        fileName: fileNameSummary,
+        fileUrl: uploaded[0] ? uploaded[0].fileUrl : "",
+        fileUrls: uploaded,
         printType: type,
         copies: Number(copies),
         lamination: lam,
@@ -343,16 +355,16 @@ function bindEvents() {
       });
     }
 
-    const fileLine = fileUrl
-      ? `*Download File:* ${fileUrl}`
-      : `*File:* ${fileName} (attach in WhatsApp if needed)`;
+    const filesBlock = uploaded.length
+      ? uploaded.map((u, idx) => `${idx + 1}. ${u.fileName}: ${u.fileUrl}`).join("\n")
+      : `*Files:* ${fileNameSummary} (attach in WhatsApp if needed)`;
 
-    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Photo Studio / Print Order*\n*File Name:* ${fileName}\n${fileLine}\n*Type:* ${type}\n*Copies:* ${copies}\n*Lamination:* ${lam ? "Yes" : "No"}\n*Name:* ${name}\n*Phone:* ${phone}`;
+    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Photo Studio / Print Order*\n*Files (${chosenFiles.length}):*\n${filesBlock}\n*Type:* ${type}\n*Copies:* ${copies}\n*Lamination:* ${lam ? "Yes" : "No"}\n*Name:* ${name}\n*Phone:* ${phone}`;
     closeModal("print-modal");
     e.target.reset();
-    document.getElementById("print-file-label").textContent = "Choose document or photo";
+    document.getElementById("print-file-label").textContent = "Choose documents or photos (multiple allowed)";
     openWhatsApp(msg);
-    showToast(fileUrl ? "File uploaded! Opening WhatsApp with download link..." : "Opening WhatsApp with your print order...");
+    showToast(uploaded.length ? `${uploaded.length} file(s) uploaded! Opening WhatsApp...` : "Opening WhatsApp with your print order...");
   });
 }
 
