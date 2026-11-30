@@ -290,21 +290,49 @@ function bindEvents() {
     openWhatsApp(msg);
   });
 
-  // Print order form
-  document.getElementById("print-form").addEventListener("submit", (e) => {
+  // Print order form (Option A: real file upload + download link)
+  document.getElementById("print-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const fileInput = document.getElementById("print-file");
-    const fileName = fileInput.files[0] ? fileInput.files[0].name : "Will send file on WhatsApp";
+    const chosenFile = fileInput.files[0];
+    const fileName = chosenFile ? chosenFile.name : "No file selected";
     const type = document.getElementById("print-type").value;
     const copies = document.getElementById("print-copies").value;
     const lam = document.getElementById("print-lamination").checked;
     const name = document.getElementById("print-name").value.trim();
     const phone = document.getElementById("print-phone").value.trim();
+    const submitBtn = document.getElementById("print-submit-btn");
+
+    let fileUrl = "";
+    if (chosenFile) {
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Uploading file...";
+      }
+      try {
+        const fd = new FormData();
+        fd.append("file", chosenFile);
+        const res = await fetch("upload.php", { method: "POST", body: fd });
+        const data = await res.json();
+        if (res.ok && data.ok && data.fileUrl) {
+          fileUrl = data.fileUrl;
+        }
+      } catch (err) {
+        console.warn("Upload skipped or failed:", err);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> Submit Print Order`;
+          icons();
+        }
+      }
+    }
 
     if (window.PMSStore) {
       PMSStore.addPrint({
         id: "PRT-" + Math.floor(302 + Math.random() * 690),
         fileName,
+        fileUrl,
         printType: type,
         copies: Number(copies),
         lamination: lam,
@@ -315,12 +343,16 @@ function bindEvents() {
       });
     }
 
-    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Photo Studio / Print Order*\n*File:* ${fileName}\n*Type:* ${type}\n*Copies:* ${copies}\n*Lamination:* ${lam ? "Yes" : "No"}\n*Name:* ${name}\n*Phone:* ${phone}\n\n_(Please attach your file below using the 📎 icon)_`;
+    const fileLine = fileUrl
+      ? `*Download File:* ${fileUrl}`
+      : `*File:* ${fileName} (attach in WhatsApp if needed)`;
+
+    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Photo Studio / Print Order*\n*File Name:* ${fileName}\n${fileLine}\n*Type:* ${type}\n*Copies:* ${copies}\n*Lamination:* ${lam ? "Yes" : "No"}\n*Name:* ${name}\n*Phone:* ${phone}`;
     closeModal("print-modal");
     e.target.reset();
     document.getElementById("print-file-label").textContent = "Choose document or photo";
     openWhatsApp(msg);
-    showToast("WhatsApp opening — tap the 📎 icon in WhatsApp to attach & send your file!");
+    showToast(fileUrl ? "File uploaded! Opening WhatsApp with download link..." : "Opening WhatsApp with your print order...");
   });
 }
 

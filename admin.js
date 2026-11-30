@@ -669,7 +669,10 @@ function renderPrints() {
       (p) => `
       <tr class="hover:bg-slate-50">
         <td class="py-3 px-4 font-bold">${p.id}</td>
-        <td class="py-3 px-4 font-semibold text-[#0b1623]">${p.fileName}</td>
+        <td class="py-3 px-4 font-semibold text-[#0b1623]">
+          ${p.fileName}
+          ${p.fileUrl ? `<div><a href="${p.fileUrl}" target="_blank" download class="text-[11px] text-emerald-700 hover:underline font-bold">Download File &rarr;</a></div>` : ""}
+        </td>
         <td class="py-3 px-4 text-slate-600">${p.printType} • ${p.copies} copy(s) • Lam: ${p.lamination ? "Yes" : "No"}</td>
         <td class="py-3 px-4">${p.name}<div class="text-slate-500">${p.phone}</div></td>
         <td class="py-3 px-4">

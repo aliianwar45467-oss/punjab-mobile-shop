@@ -857,10 +857,7 @@
           <input id="print-name" type="text" required placeholder="Your Name" class="field" />
           <input id="print-phone" type="tel" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Enter an 11-digit phone number (e.g., 03001234567)" required placeholder="03XXXXXXXXX" class="field" />
         </div>
-        <div class="px-3.5 py-2.5 rounded-xl bg-violet-50 border border-violet-200 text-[11px] text-violet-900 leading-relaxed">
-          <strong>Note:</strong> WhatsApp will open with your print details — please tap the <strong>paperclip (&#128206;)</strong> icon in WhatsApp to attach &amp; send your file.
-        </div>
-        <button type="submit" class="btn w-full py-3.5 text-sm bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white">
+        <button id="print-submit-btn" type="submit" class="btn w-full py-3.5 text-sm bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white">
           <i data-lucide="send" class="w-4 h-4"></i> Submit Print Order
         </button>
       </form>
