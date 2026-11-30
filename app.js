@@ -315,11 +315,12 @@ function bindEvents() {
       });
     }
 
-    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Photo Studio / Print Order*\n*File:* ${fileName}\n*Type:* ${type}\n*Copies:* ${copies}\n*Lamination:* ${lam ? "Yes" : "No"}\n*Name:* ${name}\n*Phone:* ${phone}`;
+    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Photo Studio / Print Order*\n*File:* ${fileName}\n*Type:* ${type}\n*Copies:* ${copies}\n*Lamination:* ${lam ? "Yes" : "No"}\n*Name:* ${name}\n*Phone:* ${phone}\n\n_(Please attach your file below using the 📎 icon)_`;
     closeModal("print-modal");
     e.target.reset();
     document.getElementById("print-file-label").textContent = "Choose document or photo";
     openWhatsApp(msg);
+    showToast("WhatsApp opening — tap the 📎 icon in WhatsApp to attach & send your file!");
   });
 }
 
