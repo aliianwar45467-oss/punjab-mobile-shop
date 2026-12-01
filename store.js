@@ -47,10 +47,19 @@ const DEFAULT_SERVICES = [];
 const DEFAULT_PRINTS = [];
 
 const DEFAULT_PACKAGES = [
-  // ZONG
-  { id: 101, network: "Zong", name: "Monthly Digital Max Plus", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 2700, data: "100 GB", onNet: "10,000 Zong Mins", offNet: "1,000 Mins", sms: "10,000 SMS" },
-  { id: 102, network: "Zong", name: "Monthly Super Card", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 1700, data: "10 GB", onNet: "Unlimited Zong", offNet: "300 Mins", sms: "Unlimited SMS" },
-  { id: 103, network: "Zong", name: "Monthly Social & YouTube", validity: "Monthly", durationLabel: "30 Days", type: "Internet", price: 700, data: "20 GB Social", onNet: "500 Zong Mins", offNet: "100 Mins", sms: "—" },
+  // ZONG (Monthly — Client's exact 12 packages + Weekly & 3-Day)
+  { id: 101, network: "Zong", name: "Maheena Bhar Mouj", validity: "Monthly", durationLabel: "30 Days", type: "Call", price: 800, data: "—", onNet: "—", offNet: "3000 All Net Mins", sms: "—" },
+  { id: 102, network: "Zong", name: "Monthly WhatsApp Plus", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 430, data: "7GB (WA+IMO)", onNet: "200 Zong Mins", offNet: "50 Off-net Mins", sms: "—" },
+  { id: 103, network: "Zong", name: "Monthly Social Bundle", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 750, data: "15GB", onNet: "250 Zong Mins", offNet: "50 Off-net Mins", sms: "—" },
+  { id: 108, network: "Zong", name: "Monthly Social Max", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 850, data: "30GB", onNet: "500 Zong Mins", offNet: "100 Off-net Mins", sms: "—" },
+  { id: 109, network: "Zong", name: "Monthly Social Plus", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 800, data: "20 GB", onNet: "500 Zong Mins", offNet: "100 Off-net Mins", sms: "—" },
+  { id: 110, network: "Zong", name: "Monthly Digital Max Basic", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 2600, data: "100 GB", onNet: "10,000 Zong Mins", offNet: "1,000 Off-net Mins", sms: "—" },
+  { id: 111, network: "Zong", name: "Monthly Hatrick Pro Max", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 6000, data: "200 GB", onNet: "20,000 Zong Mins", offNet: "2000 Off-net Mins", sms: "—" },
+  { id: 112, network: "Zong", name: "Monthly Pro Max Plus", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 2800, data: "200 GB", onNet: "20000 Zong Mins", offNet: "2000 Off-net Mins", sms: "—" },
+  { id: 113, network: "Zong", name: "Monthly Supreme Digital", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 2100, data: "30 GB", onNet: "5000 Zong Mins", offNet: "600 Off-net Mins", sms: "—" },
+  { id: 114, network: "Zong", name: "Monthly Digital Max Plus", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 2700, data: "100 GB", onNet: "10,000 Zong Mins", offNet: "1,000 Mins", sms: "10,000 SMS" },
+  { id: 115, network: "Zong", name: "Monthly Super Card", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 1700, data: "15 GB", onNet: "5000", offNet: "300 Mins", sms: "Unlimited SMS" },
+  { id: 116, network: "Zong", name: "Monthly Pro", validity: "Monthly", durationLabel: "30 Days", type: "Hybrid", price: 2300, data: "50 GB Social", onNet: "10000 Zong Mins", offNet: "600 Mins", sms: "—" },
   { id: 104, network: "Zong", name: "Weekly Digital Max", validity: "Weekly", durationLabel: "7 Days", type: "Hybrid", price: 750, data: "100 GB", onNet: "10,000 Zong Mins", offNet: "1,000 Mins", sms: "10,000 SMS" },
   { id: 105, network: "Zong", name: "Weekly Pro", validity: "Weekly", durationLabel: "7 Days", type: "Hybrid", price: 670, data: "40 GB", onNet: "5,000 Zong Mins", offNet: "250 Mins", sms: "5,000 SMS" },
   { id: 106, network: "Zong", name: "Weekly Social", validity: "Weekly", durationLabel: "7 Days", type: "Internet", price: 320, data: "10 GB Social", onNet: "—", offNet: "—", sms: "—" },
