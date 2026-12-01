@@ -47,6 +47,14 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollEffects();
   initOrbitParallax();
   icons();
+
+  window.addEventListener("pms:synced", () => {
+    PRODUCTS = window.PMSStore ? PMSStore.getProducts() : PRODUCTS;
+    renderProducts();
+    renderPhones();
+    renderFeaturedPackages();
+    icons();
+  });
 });
 
 // Hero chips drift gently toward the mouse (desktop only)

@@ -61,6 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderPackages();
   if (window.lucide) lucide.createIcons();
+
+  window.addEventListener("pms:synced", () => {
+    renderPackages();
+  });
 });
 
 function renderPackages() {

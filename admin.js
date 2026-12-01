@@ -70,13 +70,21 @@ function bindAdminEvents() {
     renderOrders();
   });
 
-  // Real-time sync when storefront tabs update localStorage
+  // Real-time sync from server & other tabs
+  window.addEventListener("pms:synced", () => {
+    if (sessionStorage.getItem("pms_admin_unlocked") === "1") renderAll();
+  });
   window.addEventListener("storage", () => {
     if (sessionStorage.getItem("pms_admin_unlocked") === "1") renderAll();
   });
   window.addEventListener("focus", () => {
-    if (sessionStorage.getItem("pms_admin_unlocked") === "1") renderAll();
+    if (window.PMSStore) PMSStore.syncFromServer();
   });
+  setInterval(() => {
+    if (sessionStorage.getItem("pms_admin_unlocked") === "1" && window.PMSStore) {
+      PMSStore.syncFromServer();
+    }
+  }, 30000);
 
   // Product search & filters
   const prodSearchEl = document.getElementById("prod-search");
@@ -629,6 +637,13 @@ function deletePackage(id) {
   PMSStore.savePackages(list);
   renderPackagesAdmin();
   showAdminToast("Package deleted.");
+}
+
+async function syncLocalPackagesToServer() {
+  if (!window.PMSStore) return;
+  const ok = await PMSStore.pushBackupPackagesToServer();
+  renderPackagesAdmin();
+  showAdminToast(ok ? "Local packages synced to live server!" : "Could not sync to server.");
 }
 
 function renderServices() {

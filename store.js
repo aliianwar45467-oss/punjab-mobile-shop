@@ -105,46 +105,148 @@ function writeStore(key, value) {
   }
 }
 
+function apiPost(action, body) {
+  if (location.protocol === "file:") return Promise.resolve(null);
+  return fetch(`api.php?action=${action}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  })
+    .then((r) => r.json())
+    .catch(() => null);
+}
+
+async function syncFromServer() {
+  if (location.protocol === "file:") return;
+  try {
+    // Preserve any local packages created before server sync in case admin wants to push them
+    const existingLocalPkg = localStorage.getItem(PMS_KEYS.PACKAGES);
+    if (existingLocalPkg && !sessionStorage.getItem("pms_local_pkg_backup")) {
+      sessionStorage.setItem("pms_local_pkg_backup", existingLocalPkg);
+    }
+
+    const res = await fetch("api.php?action=all", { cache: "no-store" });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (!json || !json.ok || !json.data) return;
+
+    const srv = json.data;
+    const map = {
+      settings: PMS_KEYS.SETTINGS,
+      products: PMS_KEYS.PRODUCTS,
+      phones: PMS_KEYS.PHONES,
+      packages: PMS_KEYS.PACKAGES,
+      orders: PMS_KEYS.ORDERS,
+      services: PMS_KEYS.SERVICES,
+      prints: PMS_KEYS.PRINTS
+    };
+
+    const missingKeys = Object.keys(map).filter((k) => srv[k] === undefined);
+    if (missingKeys.length > 0) {
+      await apiPost("seed", {
+        data: {
+          settings: readStore(PMS_KEYS.SETTINGS, DEFAULT_SETTINGS),
+          products: readStore(PMS_KEYS.PRODUCTS, DEFAULT_PRODUCTS),
+          phones: readStore(PMS_KEYS.PHONES, DEFAULT_PHONES),
+          packages: readStore(PMS_KEYS.PACKAGES, DEFAULT_PACKAGES),
+          orders: readStore(PMS_KEYS.ORDERS, DEFAULT_ORDERS),
+          services: readStore(PMS_KEYS.SERVICES, DEFAULT_SERVICES),
+          prints: readStore(PMS_KEYS.PRINTS, DEFAULT_PRINTS)
+        }
+      });
+    }
+
+    Object.entries(map).forEach(([col, lsKey]) => {
+      if (srv[col] !== undefined) {
+        writeStore(lsKey, srv[col]);
+      }
+    });
+
+    window.dispatchEvent(new CustomEvent("pms:synced"));
+  } catch (e) {
+    console.warn("Server sync skipped:", e);
+  }
+}
+
 window.PMSStore = {
+  syncFromServer,
+
+  pushBackupPackagesToServer: async () => {
+    const raw = sessionStorage.getItem("pms_local_pkg_backup") || localStorage.getItem(PMS_KEYS.PACKAGES);
+    if (!raw) return false;
+    const list = JSON.parse(raw);
+    if (!Array.isArray(list) || list.length === 0) return false;
+    writeStore(PMS_KEYS.PACKAGES, list);
+    const res = await apiPost("save_collection", { collection: "packages", data: list });
+    window.dispatchEvent(new CustomEvent("pms:synced"));
+    return !!(res && res.ok);
+  },
+
   getSettings: () => readStore(PMS_KEYS.SETTINGS, DEFAULT_SETTINGS),
-  saveSettings: (s) => writeStore(PMS_KEYS.SETTINGS, s),
+  saveSettings: (s) => {
+    writeStore(PMS_KEYS.SETTINGS, s);
+    apiPost("save_collection", { collection: "settings", data: s });
+  },
 
   getProducts: () => readStore(PMS_KEYS.PRODUCTS, DEFAULT_PRODUCTS),
-  saveProducts: (list) => writeStore(PMS_KEYS.PRODUCTS, list),
+  saveProducts: (list) => {
+    writeStore(PMS_KEYS.PRODUCTS, list);
+    apiPost("save_collection", { collection: "products", data: list });
+  },
 
   getPhones: () => readStore(PMS_KEYS.PHONES, DEFAULT_PHONES),
-  savePhones: (list) => writeStore(PMS_KEYS.PHONES, list),
+  savePhones: (list) => {
+    writeStore(PMS_KEYS.PHONES, list);
+    apiPost("save_collection", { collection: "phones", data: list });
+  },
 
   getCart: () => readStore(PMS_KEYS.CART, []),
   saveCart: (c) => writeStore(PMS_KEYS.CART, c),
 
   getOrders: () => readStore(PMS_KEYS.ORDERS, DEFAULT_ORDERS),
-  saveOrders: (list) => writeStore(PMS_KEYS.ORDERS, list),
+  saveOrders: (list) => {
+    writeStore(PMS_KEYS.ORDERS, list);
+    apiPost("save_collection", { collection: "orders", data: list });
+  },
   addOrder: (order) => {
     const orders = readStore(PMS_KEYS.ORDERS, DEFAULT_ORDERS);
     orders.unshift(order);
     writeStore(PMS_KEYS.ORDERS, orders);
+    apiPost("append_item", { collection: "orders", item: order });
     return order;
   },
 
   getServices: () => readStore(PMS_KEYS.SERVICES, DEFAULT_SERVICES),
-  saveServices: (list) => writeStore(PMS_KEYS.SERVICES, list),
+  saveServices: (list) => {
+    writeStore(PMS_KEYS.SERVICES, list);
+    apiPost("save_collection", { collection: "services", data: list });
+  },
   addService: (srv) => {
     const list = readStore(PMS_KEYS.SERVICES, DEFAULT_SERVICES);
     list.unshift(srv);
     writeStore(PMS_KEYS.SERVICES, list);
+    apiPost("append_item", { collection: "services", item: srv });
     return srv;
   },
 
   getPrints: () => readStore(PMS_KEYS.PRINTS, DEFAULT_PRINTS),
-  savePrints: (list) => writeStore(PMS_KEYS.PRINTS, list),
+  savePrints: (list) => {
+    writeStore(PMS_KEYS.PRINTS, list);
+    apiPost("save_collection", { collection: "prints", data: list });
+  },
   addPrint: (prt) => {
     const list = readStore(PMS_KEYS.PRINTS, DEFAULT_PRINTS);
     list.unshift(prt);
     writeStore(PMS_KEYS.PRINTS, list);
+    apiPost("append_item", { collection: "prints", item: prt });
     return prt;
   },
 
   getPackages: () => readStore(PMS_KEYS.PACKAGES, DEFAULT_PACKAGES),
-  savePackages: (list) => writeStore(PMS_KEYS.PACKAGES, list)
+  savePackages: (list) => {
+    writeStore(PMS_KEYS.PACKAGES, list);
+    apiPost("save_collection", { collection: "packages", data: list });
+  }
 };
+
+syncFromServer();
