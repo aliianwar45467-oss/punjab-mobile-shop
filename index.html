@@ -833,8 +833,12 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp / Phone Number</label>
           <input id="srv-phone" type="tel" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Enter an 11-digit phone number (e.g., 03001234567)" required placeholder="03XXXXXXXXX (11 digits)" class="field" />
         </div>
+        <div id="srv-subtype-wrap" class="hidden">
+          <label id="srv-subtype-label" class="block text-xs font-bold text-slate-700 mb-1.5">Select Type</label>
+          <select id="srv-subtype" class="field"></select>
+        </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">Tracking ID / Consumer No. / Details</label>
+          <label id="srv-details-label" class="block text-xs font-bold text-slate-700 mb-1.5">Tracking ID / Consumer No. / Details</label>
           <textarea id="srv-details" rows="3" required placeholder="Enter Tracking ID, Bill Reference, Passport No. (for GCC/NAVTTC), or amount..." class="field"></textarea>
         </div>
         <button type="submit" class="btn w-full py-3.5 text-sm bg-[#25d366] text-ink">
@@ -1156,7 +1160,7 @@
     <span id="toast-text"></span>
   </div>
 
-  <script src="store.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="store.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

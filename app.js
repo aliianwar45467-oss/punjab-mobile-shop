@@ -284,14 +284,19 @@ function bindEvents() {
   document.getElementById("service-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const type = document.getElementById("service-type-input").value;
+    const subtypeWrap = document.getElementById("srv-subtype-wrap");
+    const subtypeSelect = document.getElementById("srv-subtype");
+    const subtypeLabel = document.getElementById("srv-subtype-label").textContent;
+    const subtype = subtypeWrap && !subtypeWrap.classList.contains("hidden") ? subtypeSelect.value : "";
     const name = document.getElementById("srv-name").value.trim();
     const phone = document.getElementById("srv-phone").value.trim();
     const details = document.getElementById("srv-details").value.trim();
+    const savedType = subtype ? `${type} — ${subtype}` : type;
 
     if (window.PMSStore) {
       PMSStore.addService({
         id: "SRV-" + Math.floor(203 + Math.random() * 790),
-        type,
+        type: savedType,
         name,
         phone,
         details,
@@ -300,7 +305,8 @@ function bindEvents() {
       });
     }
 
-    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Service Request:* ${type}\n*Name:* ${name}\n*Phone:* ${phone}\n*Details:* ${details}`;
+    const subtypeLine = subtype ? `\n*${subtypeLabel}:* ${subtype}` : "";
+    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Service Request:* ${type}${subtypeLine}\n*Name:* ${name}\n*Phone:* ${phone}\n*Details:* ${details}`;
     closeModal("service-modal");
     e.target.reset();
     openWhatsApp(msg);
@@ -557,9 +563,156 @@ function closeCart() {
 
 /* ---------------- Modals ---------------- */
 
+const SERVICE_FORM_CONFIGS = [
+  {
+    match: /utility bill|1-bill/i,
+    subtypeLabel: "Bill Type",
+    options: [
+      "Electricity Bill (IESCO / WAPDA)",
+      "Sui Gas Bill (SNGPL)",
+      "Water & Sanitation (WASA)",
+      "Internet / Phone (Nayatel / PTCL / CharJi)",
+      "1-Bill Invoice / Challan",
+      "Other Utility Bill"
+    ],
+    detailsLabel: "Consumer / Reference No. & Amount",
+    detailsPlaceholder: "Enter Consumer / Reference No., billing month, and amount..."
+  },
+  {
+    match: /fee & tax|token tax/i,
+    subtypeLabel: "Tax / Fee Type",
+    options: [
+      "Punjab Token Tax",
+      "Islamabad Token Tax",
+      "Smart Card Conversion",
+      "Property Tax",
+      "FBR Tax",
+      "NADRA Fee",
+      "Arms Licence Fee",
+      "Traffic Violation Challan (E-Challan Punjab)",
+      "Other Government Fee / Tax"
+    ],
+    detailsLabel: "PSID / Challan / Vehicle No. & Amount",
+    detailsPlaceholder: "Enter PSID / Challan No., Vehicle Registration No. (if applicable), and amount..."
+  },
+  {
+    match: /tracking id|pak id|nadra/i,
+    subtypeLabel: "Application / Fee Type",
+    options: [
+      "NADRA ID Card Tracking ID",
+      "Pak ID Mobile App Fee",
+      "FRC (Family Registration Certificate) Fee",
+      "CRC / B-Form Fee",
+      "CNIC / NICOP Renewal Fee",
+      "Other NADRA Fee"
+    ],
+    detailsLabel: "Tracking ID & Amount",
+    detailsPlaceholder: "Enter NADRA / Pak ID Tracking ID and fee amount..."
+  },
+  {
+    match: /easypaisa/i,
+    subtypeLabel: "Easypaisa Service Type",
+    options: [
+      "Cash Deposit",
+      "Cash Withdrawal",
+      "Send Money / Bank Transfer",
+      "Mobile Load / Package",
+      "Bill / Challan Payment",
+      "Account Biometric / Inquiry"
+    ],
+    detailsLabel: "Account No. / Amount & Details",
+    detailsPlaceholder: "Enter Easypaisa account/mobile number, receiver details, and amount..."
+  },
+  {
+    match: /jazzcash/i,
+    subtypeLabel: "JazzCash Service Type",
+    options: [
+      "Cash Deposit",
+      "Cash Withdrawal",
+      "Send Money / Bank Transfer",
+      "Mobile Load / Package",
+      "Bill / Challan Payment",
+      "Account Biometric / Inquiry"
+    ],
+    detailsLabel: "Account No. / Amount & Details",
+    detailsPlaceholder: "Enter JazzCash account/mobile number, receiver details, and amount..."
+  },
+  {
+    match: /\bgcc\b/i,
+    subtypeLabel: "GCC Country",
+    options: [
+      "Saudi Arabia (KSA)",
+      "United Arab Emirates (UAE)",
+      "Qatar",
+      "Oman",
+      "Kuwait",
+      "Bahrain"
+    ],
+    detailsLabel: "Passport No., CNIC & City",
+    detailsPlaceholder: "Enter Passport Number, CNIC, preferred city/medical center, or slip details..."
+  },
+  {
+    match: /navttc/i,
+    subtypeLabel: "NAVTTC Service Type",
+    options: [
+      "Takamol / Skill Verification Test",
+      "NAVTTC Trade Appointment",
+      "Result / Certificate Check",
+      "Other NAVTTC Service"
+    ],
+    detailsLabel: "Passport No., CNIC & Trade",
+    detailsPlaceholder: "Enter Passport Number, CNIC, and trade name..."
+  },
+  {
+    match: /mobile repair/i,
+    subtypeLabel: "Service Mode",
+    options: [
+      "In-Shop Repair",
+      "Doorstep Pickup & Drop-off"
+    ],
+    detailsLabel: "Phone Model & Issue Details",
+    detailsPlaceholder: "Enter phone brand/model, exact fault, and pickup address (if doorstep)..."
+  }
+];
+
+function getServiceFormConfig(serviceTitle) {
+  return (
+    SERVICE_FORM_CONFIGS.find((cfg) => cfg.match.test(serviceTitle || "")) || {
+      subtypeLabel: "",
+      options: null,
+      detailsLabel: "Details / Message",
+      detailsPlaceholder: "Write your question, model/service details, or requirements..."
+    }
+  );
+}
+
 function openServiceModal(serviceTitle) {
   document.getElementById("service-type-input").value = serviceTitle;
   document.getElementById("service-modal-subtitle").textContent = serviceTitle;
+
+  const cfg = getServiceFormConfig(serviceTitle);
+  const subtypeWrap = document.getElementById("srv-subtype-wrap");
+  const subtypeLabelEl = document.getElementById("srv-subtype-label");
+  const subtypeSelect = document.getElementById("srv-subtype");
+  const detailsLabelEl = document.getElementById("srv-details-label");
+  const detailsInput = document.getElementById("srv-details");
+
+  if (cfg.options && cfg.options.length > 0) {
+    subtypeLabelEl.textContent = cfg.subtypeLabel;
+    subtypeSelect.innerHTML =
+      `<option value="">— Select ${cfg.subtypeLabel} —</option>` +
+      cfg.options.map((opt) => `<option value="${opt}">${opt}</option>`).join("");
+    subtypeSelect.required = true;
+    subtypeWrap.classList.remove("hidden");
+  } else {
+    subtypeSelect.innerHTML = "";
+    subtypeSelect.required = false;
+    subtypeWrap.classList.add("hidden");
+  }
+
+  detailsLabelEl.textContent = cfg.detailsLabel;
+  detailsInput.placeholder = cfg.detailsPlaceholder;
+
   document.getElementById("service-modal").classList.add("open");
   document.body.style.overflow = "hidden";
   setTimeout(() => document.getElementById("srv-name").focus(), 300);
