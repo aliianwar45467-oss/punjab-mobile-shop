@@ -367,10 +367,23 @@ function bindEvents() {
     }
 
     const filesBlock = uploaded.length
-      ? uploaded.map((u, idx) => `${idx + 1}. ${u.fileName}: ${u.fileUrl}`).join("\n")
-      : `*Files:* ${fileNameSummary} (attach in WhatsApp if needed)`;
+      ? uploaded.map((u, idx) => `${idx + 1}. *${u.fileName}*\n${u.fileUrl}`).join("\n\n")
+      : `• ${fileNameSummary} _(attach in WhatsApp if needed)_`;
 
-    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Photo Studio / Print Order*\n*Files (${chosenFiles.length}):*\n${filesBlock}\n*Type:* ${type}\n*Copies:* ${copies}\n*Front & Back Print:* ${duplex ? "Yes" : "No"}\n*Lamination:* ${lam ? "Yes" : "No"}\n*Name:* ${name}\n*Phone:* ${phone}`;
+    const msg =
+      `Assalam-o-Alaikum Punjab Mobile Shop,\n\n` +
+      `*PHOTO STUDIO / PRINT ORDER*\n` +
+      `--------------------------------\n` +
+      `*Customer Details:*\n` +
+      `• Name: ${name}\n` +
+      `• Phone: ${phone}\n\n` +
+      `*Print Specifications:*\n` +
+      `• Type: ${type}\n` +
+      `• Copies: ${copies}\n` +
+      `• Front & Back: ${duplex ? "Yes" : "No"}\n` +
+      `• Lamination: ${lam ? "Yes" : "No"}\n\n` +
+      `*Attached Files (${chosenFiles.length}):*\n` +
+      `${filesBlock}`;
     closeModal("print-modal");
     e.target.reset();
     document.getElementById("print-file-label").textContent = "Choose documents or photos (multiple allowed)";

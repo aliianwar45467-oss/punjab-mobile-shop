@@ -49,7 +49,7 @@ if (!move_uploaded_file($file['tmp_name'], $destPath)) {
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $host = $_SERVER['HTTP_HOST'] ?? 'punjabmobileshop.com';
 $basePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
-$fileUrl = $scheme . '://' . $host . ($basePath ? $basePath : '') . '/download.php?f=' . rawurlencode($uniqueName) . '&name=' . rawurlencode($origName);
+$fileUrl = $scheme . '://' . $host . ($basePath ? $basePath : '') . '/download.php?f=' . rawurlencode($uniqueName);
 
 echo json_encode([
     'ok' => true,
