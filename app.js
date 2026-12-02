@@ -320,6 +320,7 @@ function bindEvents() {
     const duplex = document.getElementById("print-duplex").checked;
     const name = document.getElementById("print-name").value.trim();
     const phone = document.getElementById("print-phone").value.trim();
+    const note = document.getElementById("print-note") ? document.getElementById("print-note").value.trim() : "";
     const submitBtn = document.getElementById("print-submit-btn");
 
     const uploaded = [];
@@ -359,6 +360,7 @@ function bindEvents() {
         copies: Number(copies),
         lamination: lam,
         duplex,
+        note,
         name,
         phone,
         status: "Pending",
@@ -381,8 +383,9 @@ function bindEvents() {
       `• Type: ${type}\n` +
       `• Copies: ${copies}\n` +
       `• Front & Back: ${duplex ? "Yes" : "No"}\n` +
-      `• Lamination: ${lam ? "Yes" : "No"}\n\n` +
-      `*Attached Files (${chosenFiles.length}):*\n` +
+      `• Lamination: ${lam ? "Yes" : "No"}\n` +
+      (note ? `• Message: ${note}\n` : "") +
+      `\n*Attached Files (${chosenFiles.length}):*\n` +
       `${filesBlock}`;
     closeModal("print-modal");
     e.target.reset();

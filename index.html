@@ -889,6 +889,10 @@
           <input id="print-name" type="text" required placeholder="Your Name" class="field" />
           <input id="print-phone" type="tel" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Enter an 11-digit phone number (e.g., 03001234567)" required placeholder="03XXXXXXXXX" class="field" />
         </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Message / Instructions (Optional)</label>
+          <textarea id="print-note" rows="2" placeholder="e.g., Print image 1 in color, PDF in B&amp;W, white background for passport photo..." class="field"></textarea>
+        </div>
         <button id="print-submit-btn" type="submit" class="btn w-full py-3.5 text-sm bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white">
           <i data-lucide="send" class="w-4 h-4"></i> Submit Print Order
         </button>
@@ -1152,7 +1156,7 @@
     <span id="toast-text"></span>
   </div>
 
-  <script src="store.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="store.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
