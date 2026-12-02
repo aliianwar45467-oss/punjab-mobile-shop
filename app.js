@@ -740,7 +740,10 @@ function closeModal(id) {
 
 function openWhatsApp(message) {
   const url = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank");
+  const w = window.open(url, "_blank");
+  if (!w || w.closed || typeof w.closed === "undefined") {
+    window.location.href = url;
+  }
   showToast("Opening WhatsApp with your request...");
 }
 
