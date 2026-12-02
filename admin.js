@@ -10,6 +10,7 @@ let admPhoneSearch = "";
 let admPhoneBrand = "All";
 let srvSearch = "";
 let srvCatFilter = "All";
+let srvSubCatFilter = "All";
 let srvStatusFilter = "All";
 
 const CAT_STYLES = {
@@ -163,6 +164,15 @@ function bindAdminEvents() {
   if (srvCatEl) {
     srvCatEl.addEventListener("change", (e) => {
       srvCatFilter = e.target.value;
+      srvSubCatFilter = "All";
+      updateServiceSubCatFilter();
+      renderServices();
+    });
+  }
+  const srvSubCatEl = document.getElementById("srv-subcat-filter");
+  if (srvSubCatEl) {
+    srvSubCatEl.addEventListener("change", (e) => {
+      srvSubCatFilter = e.target.value;
       renderServices();
     });
   }
@@ -687,6 +697,64 @@ function formatServiceTime(iso) {
   }
 }
 
+const SERVICE_SUBCATEGORIES = {
+  NADRA: {
+    allLabel: "All NADRA & Bills",
+    items: [
+      { value: "Biometric", label: "Biometric Verification" },
+      { value: "FeeTax", label: "Fee & Tax Payments" },
+      { value: "TrackingID", label: "Application Fee Deposits (Tracking ID)" },
+      { value: "UtilityBill", label: "Utility Bill / 1-Bill Payment" }
+    ]
+  },
+  Wallets: {
+    allLabel: "All Easypaisa & JazzCash",
+    items: [
+      { value: "Easypaisa", label: "Easypaisa" },
+      { value: "JazzCash", label: "JazzCash" }
+    ]
+  },
+  GCC_NAVTTC: {
+    allLabel: "All GCC & NAVTTC",
+    items: [
+      { value: "GCC", label: "GCC Appointment / Result" },
+      { value: "NAVTTC", label: "NAVTTC Appointment / Result" }
+    ]
+  },
+  Repair: {
+    allLabel: "All Mobile Repair",
+    items: [
+      { value: "Charging", label: "Charging & Power" },
+      { value: "Display", label: "Display & Body" },
+      { value: "Audio", label: "Audio & Camera" },
+      { value: "Hardware", label: "Hardware / Software / Water Damage" }
+    ]
+  },
+  Doorstep: {
+    allLabel: "All Doorstep Services",
+    items: [
+      { value: "DoorstepBiometric", label: "Doorstep Biometric Verification" },
+      { value: "DoorstepRepair", label: "Doorstep Mobile Repair (Pickup & Drop-off)" }
+    ]
+  }
+};
+
+function updateServiceSubCatFilter() {
+  const subEl = document.getElementById("srv-subcat-filter");
+  if (!subEl) return;
+  const cfg = SERVICE_SUBCATEGORIES[srvCatFilter];
+  if (!cfg) {
+    subEl.innerHTML = "";
+    subEl.classList.add("hidden");
+    return;
+  }
+  subEl.innerHTML =
+    `<option value="All">${cfg.allLabel}</option>` +
+    cfg.items.map((item) => `<option value="${item.value}">${item.label}</option>`).join("");
+  subEl.value = "All";
+  subEl.classList.remove("hidden");
+}
+
 function matchesServiceCategory(typeStr, cat) {
   if (cat === "All") return true;
   const t = (typeStr || "").toLowerCase();
@@ -695,6 +763,26 @@ function matchesServiceCategory(typeStr, cat) {
   if (cat === "GCC_NAVTTC") return t.includes("gcc") || t.includes("navttc");
   if (cat === "Repair") return t.includes("repair");
   if (cat === "Doorstep") return t.includes("doorstep");
+  return true;
+}
+
+function matchesServiceSubCategory(typeStr, subCat) {
+  if (subCat === "All") return true;
+  const t = (typeStr || "").toLowerCase();
+  if (subCat === "Biometric") return t.includes("biometric");
+  if (subCat === "FeeTax") return t.includes("fee & tax") || t.includes("token tax") || t.includes("property") || t.includes("fbr") || t.includes("challan");
+  if (subCat === "TrackingID") return t.includes("tracking id") || t.includes("pak id") || t.includes("application fee");
+  if (subCat === "UtilityBill") return t.includes("utility bill") || t.includes("1-bill");
+  if (subCat === "Easypaisa") return t.includes("easypaisa");
+  if (subCat === "JazzCash") return t.includes("jazzcash");
+  if (subCat === "GCC") return t.includes("gcc");
+  if (subCat === "NAVTTC") return t.includes("navttc");
+  if (subCat === "Charging") return t.includes("charging");
+  if (subCat === "Display") return t.includes("display");
+  if (subCat === "Audio") return t.includes("audio");
+  if (subCat === "Hardware") return t.includes("hardware") || t.includes("software") || t.includes("water damage");
+  if (subCat === "DoorstepBiometric") return t.includes("doorstep") && t.includes("biometric");
+  if (subCat === "DoorstepRepair") return t.includes("doorstep") && t.includes("repair");
   return true;
 }
 
@@ -708,8 +796,9 @@ function getFilteredServices() {
       (s.type || "").toLowerCase().includes(srvSearch) ||
       (s.details || "").toLowerCase().includes(srvSearch);
     const matchCat = matchesServiceCategory(s.type, srvCatFilter);
+    const matchSubCat = matchesServiceSubCategory(s.type, srvSubCatFilter);
     const matchStatus = srvStatusFilter === "All" || s.status === srvStatusFilter;
-    return matchSearch && matchCat && matchStatus;
+    return matchSearch && matchCat && matchSubCat && matchStatus;
   });
 }
 
