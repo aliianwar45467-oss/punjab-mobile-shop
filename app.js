@@ -726,6 +726,14 @@ document.addEventListener("DOMContentLoaded", () => {
 function closeModal(id) {
   document.getElementById(id).classList.remove("open");
   document.body.style.overflow = "";
+  if (id === "print-modal") {
+    const form = document.getElementById("print-form");
+    const fileInput = document.getElementById("print-file");
+    const label = document.getElementById("print-file-label");
+    if (form) form.reset();
+    if (fileInput) fileInput.value = "";
+    if (label) label.textContent = "Choose documents or photos (multiple allowed)";
+  }
 }
 
 /* ---------------- WhatsApp + toast ---------------- */
