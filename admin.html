@@ -310,11 +310,36 @@
 
         <!-- TAB: SERVICES -->
         <section id="tab-services" class="hidden space-y-4">
+          <div class="admin-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative flex-1 min-w-[200px] max-w-xs">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="srv-search" type="text" placeholder="Search client name, phone, ID, details..." class="admin-input !pl-9" />
+              </div>
+              <select id="srv-cat-filter" class="admin-input !w-auto">
+                <option value="All">All Services</option>
+                <option value="NADRA">NADRA e-Sahulat &amp; Bills</option>
+                <option value="Wallets">Easypaisa &amp; JazzCash</option>
+                <option value="GCC_NAVTTC">GCC &amp; NAVTTC</option>
+                <option value="Repair">Mobile Repair</option>
+                <option value="Doorstep">Doorstep Services</option>
+              </select>
+              <select id="srv-status-filter" class="admin-input !w-auto">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <button onclick="exportServicesCSV()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0b1623] hover:bg-slate-800 text-white text-xs font-bold transition shrink-0">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Backup (CSV)
+            </button>
+          </div>
           <div class="admin-card overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
                 <tr>
-                  <th class="py-3 px-4">ID</th>
+                  <th class="py-3 px-4">ID &amp; Date/Time</th>
                   <th class="py-3 px-4">Service</th>
                   <th class="py-3 px-4">Customer</th>
                   <th class="py-3 px-4">Details</th>

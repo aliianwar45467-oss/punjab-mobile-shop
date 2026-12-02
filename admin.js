@@ -8,6 +8,9 @@ let pkgNetFilter = "All";
 let pkgValFilter = "All";
 let admPhoneSearch = "";
 let admPhoneBrand = "All";
+let srvSearch = "";
+let srvCatFilter = "All";
+let srvStatusFilter = "All";
 
 const CAT_STYLES = {
   Chargers: { icon: "plug-zap", tint: "#fff4d6", color: "#f59e0b" },
@@ -145,6 +148,29 @@ function bindAdminEvents() {
     admPhBrand.addEventListener("change", (e) => {
       admPhoneBrand = e.target.value;
       renderPhonesAdmin();
+    });
+  }
+
+  // Service Requests search & filters
+  const srvSearchEl = document.getElementById("srv-search");
+  if (srvSearchEl) {
+    srvSearchEl.addEventListener("input", (e) => {
+      srvSearch = e.target.value.trim().toLowerCase();
+      renderServices();
+    });
+  }
+  const srvCatEl = document.getElementById("srv-cat-filter");
+  if (srvCatEl) {
+    srvCatEl.addEventListener("change", (e) => {
+      srvCatFilter = e.target.value;
+      renderServices();
+    });
+  }
+  const srvStatusEl = document.getElementById("srv-status-filter");
+  if (srvStatusEl) {
+    srvStatusEl.addEventListener("change", (e) => {
+      srvStatusFilter = e.target.value;
+      renderServices();
     });
   }
   const phoneForm = document.getElementById("phone-form");
@@ -646,13 +672,58 @@ async function syncLocalPackagesToServer() {
   showAdminToast(ok ? "Local packages synced to live server!" : "Could not sync to server.");
 }
 
+function formatServiceTime(iso) {
+  if (!iso) return "—";
+  try {
+    return new Date(iso).toLocaleString("en-PK", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  } catch (e) {
+    return iso;
+  }
+}
+
+function matchesServiceCategory(typeStr, cat) {
+  if (cat === "All") return true;
+  const t = (typeStr || "").toLowerCase();
+  if (cat === "NADRA") return t.includes("nadra") || t.includes("pak id") || t.includes("tax") || t.includes("bill") || t.includes("biometric");
+  if (cat === "Wallets") return t.includes("easypaisa") || t.includes("jazzcash");
+  if (cat === "GCC_NAVTTC") return t.includes("gcc") || t.includes("navttc");
+  if (cat === "Repair") return t.includes("repair");
+  if (cat === "Doorstep") return t.includes("doorstep");
+  return true;
+}
+
+function getFilteredServices() {
+  return PMSStore.getServices().filter((s) => {
+    const matchSearch =
+      !srvSearch ||
+      (s.id || "").toLowerCase().includes(srvSearch) ||
+      (s.name || "").toLowerCase().includes(srvSearch) ||
+      (s.phone || "").toLowerCase().includes(srvSearch) ||
+      (s.type || "").toLowerCase().includes(srvSearch) ||
+      (s.details || "").toLowerCase().includes(srvSearch);
+    const matchCat = matchesServiceCategory(s.type, srvCatFilter);
+    const matchStatus = srvStatusFilter === "All" || s.status === srvStatusFilter;
+    return matchSearch && matchCat && matchStatus;
+  });
+}
+
 function renderServices() {
-  const list = PMSStore.getServices();
-  document.getElementById("services-tbody").innerHTML = list
-    .map(
-      (s) => `
+  const list = getFilteredServices();
+  document.getElementById("services-tbody").innerHTML =
+    list
+      .map(
+        (s) => `
       <tr class="hover:bg-slate-50">
-        <td class="py-3 px-4 font-bold">${s.id}</td>
+        <td class="py-3 px-4">
+          <div class="font-bold text-[#0b1623]">${s.id}</div>
+          <div class="text-[11px] text-slate-400">${formatServiceTime(s.createdAt)}</div>
+        </td>
         <td class="py-3 px-4 font-semibold text-[#0b1623]">${s.type}</td>
         <td class="py-3 px-4">${s.name}<div class="text-slate-500">${s.phone}</div></td>
         <td class="py-3 px-4 text-slate-600 max-w-xs">${s.details}</td>
@@ -662,8 +733,32 @@ function renderServices() {
           </select>
         </td>
       </tr>`
-    )
-    .join("");
+      )
+      .join("") || `<tr><td colspan="5" class="py-8 text-center text-slate-400">No service records found.</td></tr>`;
+}
+
+function exportServicesCSV() {
+  const list = getFilteredServices();
+  if (list.length === 0) {
+    showAdminToast("No service records to export.");
+    return;
+  }
+  const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [
+    ["ID", "Date & Time", "Service", "Customer Name", "Phone", "Details", "Status"],
+    ...list.map((s) => [s.id, formatServiceTime(s.createdAt), s.type, s.name, s.phone, s.details, s.status])
+  ];
+  const csv = rows.map((r) => r.map(esc).join(",")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `punjab-mobile-services-backup-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showAdminToast(`Exported ${list.length} service record(s) to CSV.`);
 }
 
 function updateServiceStatus(id, status) {
