@@ -875,10 +875,16 @@
             <input id="print-copies" type="number" min="1" value="1" class="field" />
           </div>
         </div>
-        <label class="flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
-          <input id="print-lamination" type="checkbox" class="w-4 h-4 rounded accent-violet-600" />
-          Add Lamination
-        </label>
+        <div class="flex flex-wrap items-center gap-5">
+          <label class="flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="print-lamination" type="checkbox" class="w-4 h-4 rounded accent-violet-600" />
+            Add Lamination
+          </label>
+          <label class="flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="print-duplex" type="checkbox" class="w-4 h-4 rounded accent-violet-600" />
+            Front and Back Print
+          </label>
+        </div>
         <div class="grid grid-cols-2 gap-3">
           <input id="print-name" type="text" required placeholder="Your Name" class="field" />
           <input id="print-phone" type="tel" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Enter an 11-digit phone number (e.g., 03001234567)" required placeholder="03XXXXXXXXX" class="field" />

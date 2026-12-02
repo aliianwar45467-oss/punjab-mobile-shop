@@ -699,7 +699,7 @@ function renderPrints() {
               : ""
           }
         </td>
-        <td class="py-3 px-4 text-slate-600">${p.printType} • ${p.copies} copy(s) • Lam: ${p.lamination ? "Yes" : "No"}</td>
+        <td class="py-3 px-4 text-slate-600">${p.printType} • ${p.copies} copy(s) • ${p.duplex ? "Front & Back" : "Single Side"} • Lam: ${p.lamination ? "Yes" : "No"}</td>
         <td class="py-3 px-4">${p.name}<div class="text-slate-500">${p.phone}</div></td>
         <td class="py-3 px-4">
           <select onchange="updatePrintStatus('${p.id}', this.value)" class="admin-input !py-1 !px-2 !w-auto">

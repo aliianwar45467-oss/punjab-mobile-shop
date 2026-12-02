@@ -317,6 +317,7 @@ function bindEvents() {
     const type = document.getElementById("print-type").value;
     const copies = document.getElementById("print-copies").value;
     const lam = document.getElementById("print-lamination").checked;
+    const duplex = document.getElementById("print-duplex").checked;
     const name = document.getElementById("print-name").value.trim();
     const phone = document.getElementById("print-phone").value.trim();
     const submitBtn = document.getElementById("print-submit-btn");
@@ -357,6 +358,7 @@ function bindEvents() {
         printType: type,
         copies: Number(copies),
         lamination: lam,
+        duplex,
         name,
         phone,
         status: "Pending",
@@ -368,7 +370,7 @@ function bindEvents() {
       ? uploaded.map((u, idx) => `${idx + 1}. ${u.fileName}: ${u.fileUrl}`).join("\n")
       : `*Files:* ${fileNameSummary} (attach in WhatsApp if needed)`;
 
-    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Photo Studio / Print Order*\n*Files (${chosenFiles.length}):*\n${filesBlock}\n*Type:* ${type}\n*Copies:* ${copies}\n*Lamination:* ${lam ? "Yes" : "No"}\n*Name:* ${name}\n*Phone:* ${phone}`;
+    const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Photo Studio / Print Order*\n*Files (${chosenFiles.length}):*\n${filesBlock}\n*Type:* ${type}\n*Copies:* ${copies}\n*Front & Back Print:* ${duplex ? "Yes" : "No"}\n*Lamination:* ${lam ? "Yes" : "No"}\n*Name:* ${name}\n*Phone:* ${phone}`;
     closeModal("print-modal");
     e.target.reset();
     document.getElementById("print-file-label").textContent = "Choose documents or photos (multiple allowed)";
