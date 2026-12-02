@@ -585,7 +585,7 @@
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
       <div class="sec-head">
         <div class="reveal">
-          <span class="sec-tag"><span class="sec-num">06</span>All Smartphone Repairs</span>
+          <span class="sec-tag"><span class="sec-num">07</span>All Smartphone Repairs</span>
           <h2 class="sec-h2">Complete Mobile Repair Services</h2>
           <p class="sec-sub">Fast, reliable &amp; professional solutions for all mobile brands — 100% customer satisfaction.</p>
         </div>
@@ -667,6 +667,28 @@
           </div>
           <button onclick="openServiceModal('Mobile Repair — Hardware / Software / Water Damage')" class="btn btn-acc mt-6 w-full h-11 text-sm">Book Repair Checkup <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
         </div>
+      </div>
+
+      <!-- Doorstep Pickup & Drop-off Repair Banner -->
+      <div class="card reveal mt-6 p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-2 border-rose-200 bg-white">
+        <div class="flex items-start gap-4">
+          <span class="icon-tile tile-acc w-14 h-14 shrink-0"><i data-lucide="bike" class="w-7 h-7"></i></span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="pill-acc">Doorstep Pickup &amp; Drop-off</span>
+            </div>
+            <h3 class="font-display text-xl font-extrabold text-ink">Doorstep Mobile Repair Service</h3>
+            <p class="text-sm text-slate-600 mt-1 max-w-2xl">Can't visit the shop? Our representative will pick up your phone from your doorstep, repair it at our technical lab, and drop it back off safely.</p>
+            <div class="flex flex-wrap gap-4 mt-3 text-xs font-bold text-slate-700">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-600"></i>1. Doorstep Pickup</span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="wrench" class="w-3.5 h-3.5 text-rose-600"></i>2. Lab Repair</span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="package-check" class="w-3.5 h-3.5 text-rose-600"></i>3. Safe Drop-off</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="openRepairDoorstepModal()" class="btn btn-acc px-6 py-3.5 text-sm shrink-0">
+          Book Doorstep Pickup <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
       </div>
     </div>
   </section>
@@ -913,6 +935,44 @@
         </div>
         <button type="submit" class="btn w-full py-3.5 text-sm bg-[#25d366] text-ink">
           <i data-lucide="send" class="w-4 h-4"></i> Book Doorstep via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Doorstep Mobile Repair Pickup & Drop-off Modal -->
+  <div id="repair-doorstep-modal" class="overlay items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <div class="bg-gradient-to-br from-rose-600 to-rose-700 text-white px-6 pt-6 pb-5">
+        <button onclick="closeModal('repair-doorstep-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <span class="icon-tile w-11 h-11 bg-white text-rose-600 mb-3"><i data-lucide="bike" class="w-5 h-5"></i></span>
+        <h3 class="font-display text-xl font-extrabold">Doorstep Repair Pickup &amp; Drop-off</h3>
+        <p class="text-xs text-rose-100 mt-1">Our rider picks up your phone, gets it repaired, and drops it back at your doorstep.</p>
+      </div>
+      <form id="repair-doorstep-form" class="space-y-4 p-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Your Name *</label>
+          <input id="rep-name" type="text" required placeholder="e.g., Ali Raza" class="field" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp / Phone Number *</label>
+          <input id="rep-phone" type="tel" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Enter an 11-digit phone number (e.g., 03001234567)" required placeholder="03XXXXXXXXX (11 digits)" class="field" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Phone Model &amp; Repair Issue *</label>
+          <input id="rep-device" type="text" required placeholder="e.g., Samsung A54 — Broken Screen / Charging Port" class="field" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-slate-700">Pickup &amp; Drop-off Location / GPS Pin *</label>
+            <button type="button" id="rep-gps-btn" class="text-[11px] font-bold text-rose-600 hover:underline flex items-center gap-1">
+              <i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Use My GPS Pin
+            </button>
+          </div>
+          <textarea id="rep-address" rows="2" required placeholder="Enter street address or click Use My GPS Pin" class="field"></textarea>
+        </div>
+        <button type="submit" class="btn w-full py-3.5 text-sm bg-rose-600 hover:bg-rose-700 text-white">
+          <i data-lucide="send" class="w-4 h-4"></i> Request Doorstep Pickup
         </button>
       </form>
     </div>

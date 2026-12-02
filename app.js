@@ -212,7 +212,7 @@ function bindEvents() {
   });
 
   // Close modals by clicking the backdrop or pressing Esc
-  ["service-modal", "print-modal", "doorstep-modal", "checkout-modal"].forEach((id) => {
+  ["service-modal", "print-modal", "doorstep-modal", "repair-doorstep-modal", "checkout-modal"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener("click", (e) => {
@@ -225,13 +225,14 @@ function bindEvents() {
       closeModal("service-modal");
       closeModal("print-modal");
       closeModal("doorstep-modal");
+      closeModal("repair-doorstep-modal");
       closeModal("checkout-modal");
       closeCart();
     }
   });
 
   // Enforce max 11 digits on customer phone inputs
-  ["srv-phone", "print-phone", "doorstep-phone", "mchk-phone"].forEach((id) => {
+  ["srv-phone", "print-phone", "doorstep-phone", "rep-phone", "mchk-phone"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener("input", () => {
@@ -556,6 +557,76 @@ function openDoorstepModal() {
   document.body.style.overflow = "hidden";
   setTimeout(() => document.getElementById("doorstep-name").focus(), 300);
 }
+
+function openRepairDoorstepModal() {
+  document.getElementById("repair-doorstep-modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => document.getElementById("rep-name").focus(), 300);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const repGpsBtn = document.getElementById("rep-gps-btn");
+  const repAddr = document.getElementById("rep-address");
+  const repForm = document.getElementById("repair-doorstep-form");
+
+  if (repGpsBtn && repAddr) {
+    repGpsBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        showToast("GPS not supported. Please type your pickup address.");
+        return;
+      }
+      repGpsBtn.textContent = "Locating...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          repAddr.value = `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+          repGpsBtn.innerHTML = `<i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Use My GPS Pin`;
+          icons();
+        },
+        () => {
+          repGpsBtn.innerHTML = `<i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Use My GPS Pin`;
+          icons();
+          showToast("Location permission denied. Please enter your address.");
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+  }
+
+  if (repForm) {
+    repForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("rep-name").value.trim();
+      const phone = document.getElementById("rep-phone").value.trim();
+      const device = document.getElementById("rep-device").value.trim();
+      const address = repAddr.value.trim();
+
+      if (window.PMSStore) {
+        PMSStore.addService({
+          id: "SRV-" + Math.floor(203 + Math.random() * 790),
+          type: `Doorstep Mobile Repair (Pickup & Drop-off) — ${device}`,
+          name,
+          phone,
+          details: `Pickup/Drop-off Location: ${address}`,
+          status: "Pending",
+          createdAt: new Date().toISOString()
+        });
+      }
+
+      const msg =
+        `Assalam-o-Alaikum Punjab Mobile Shop,\n` +
+        `*Doorstep Mobile Repair (Pickup & Drop-off)*\n` +
+        `*Name:* ${name}\n` +
+        `*Phone:* ${phone}\n` +
+        `*Phone & Issue:* ${device}\n` +
+        `*Pickup/Drop-off Location:* ${address}`;
+
+      closeModal("repair-doorstep-modal");
+      repForm.reset();
+      openWhatsApp(msg);
+    });
+  }
+});
 
 // Doorstep GPS Pin & Form Handler
 (function initDoorstep() {
