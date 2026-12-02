@@ -744,15 +744,30 @@ function updateServiceSubCatFilter() {
   if (!subEl) return;
   const cfg = SERVICE_SUBCATEGORIES[srvCatFilter];
   if (!cfg) {
-    subEl.innerHTML = "";
-    subEl.classList.add("hidden");
+    const groups = [
+      { key: "NADRA", title: "NADRA e-Sahulat & Bills" },
+      { key: "Wallets", title: "Easypaisa & JazzCash" },
+      { key: "GCC_NAVTTC", title: "GCC & NAVTTC" },
+      { key: "Repair", title: "Mobile Repair" },
+      { key: "Doorstep", title: "Doorstep Services" }
+    ];
+    subEl.innerHTML =
+      `<option value="All">All Sub-Services</option>` +
+      groups
+        .map(
+          (g) =>
+            `<optgroup label="${g.title}">${SERVICE_SUBCATEGORIES[g.key].items
+              .map((item) => `<option value="${item.value}">${item.label}</option>`)
+              .join("")}</optgroup>`
+        )
+        .join("");
+    subEl.value = srvSubCatFilter || "All";
     return;
   }
   subEl.innerHTML =
     `<option value="All">${cfg.allLabel}</option>` +
     cfg.items.map((item) => `<option value="${item.value}">${item.label}</option>`).join("");
   subEl.value = "All";
-  subEl.classList.remove("hidden");
 }
 
 function matchesServiceCategory(typeStr, cat) {
@@ -803,6 +818,8 @@ function getFilteredServices() {
 }
 
 function renderServices() {
+  const subEl = document.getElementById("srv-subcat-filter");
+  if (subEl && !subEl.options.length) updateServiceSubCatFilter();
   const list = getFilteredServices();
   document.getElementById("services-tbody").innerHTML =
     list
