@@ -58,6 +58,10 @@
         <button data-tab="overview" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Home
         </button>
+        <button data-tab="traffic" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition">
+          <span class="flex items-center gap-3"><i data-lucide="activity" class="w-4 h-4"></i> Live Traffic</span>
+          <span id="nav-traffic-badge" class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 text-[10px]">0 live</span>
+        </button>
         <button data-tab="orders" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition">
           <span class="flex items-center gap-3"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Orders</span>
           <span id="nav-orders-badge" class="px-2 py-0.5 rounded-full bg-[#00c389]/20 text-[#00c389] text-[10px]">0</span>
@@ -367,6 +371,75 @@
           </div>
         </section>
 
+        <!-- TAB: LIVE TRAFFIC -->
+        <section id="tab-traffic" class="hidden space-y-5">
+          <div class="admin-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Real-Time Visitor Monitor
+              </span>
+              <span id="traffic-updated-at" class="text-xs text-slate-500">Auto-refreshes every 5s</span>
+            </div>
+            <button onclick="fetchTraffic(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0b1623] text-xs font-bold transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Now
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="admin-card p-5">
+              <div class="text-xs font-semibold text-slate-500">Live Visitors Now</div>
+              <div id="tr-live" class="font-display text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Active in last 90 seconds</div>
+            </div>
+            <div class="admin-card p-5">
+              <div class="text-xs font-semibold text-slate-500">Today's Unique Visitors</div>
+              <div id="tr-today-visitors" class="font-display text-2xl font-extrabold text-[#0b1623] mt-1">0</div>
+            </div>
+            <div class="admin-card p-5">
+              <div class="text-xs font-semibold text-slate-500">Today's Page Views</div>
+              <div id="tr-today-views" class="font-display text-2xl font-extrabold text-[#0b1623] mt-1">0</div>
+            </div>
+            <div class="admin-card p-5">
+              <div class="text-xs font-semibold text-slate-500">All-Time Tracked Views</div>
+              <div id="tr-total-views" class="font-display text-2xl font-extrabold text-[#0b1623] mt-1">0</div>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-5">
+            <div class="admin-card p-5">
+              <h3 class="font-display font-bold text-sm text-[#0b1623] mb-3">Visitors by City / Location</h3>
+              <div id="tr-cities-list" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div class="admin-card p-5">
+              <h3 class="font-display font-bold text-sm text-[#0b1623] mb-3">Most Visited Pages</h3>
+              <div id="tr-pages-list" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div class="admin-card p-5">
+              <h3 class="font-display font-bold text-sm text-[#0b1623] mb-3">Traffic Sources</h3>
+              <div id="tr-sources-list" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="admin-card overflow-x-auto">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-display font-bold text-sm text-[#0b1623]">Live &amp; Recent Visitors</h3>
+              <span class="text-[11px] text-slate-500">Sorted by most recent activity</span>
+            </div>
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <tr>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Location (City / ISP)</th>
+                  <th class="py-3 px-4">Page</th>
+                  <th class="py-3 px-4">Device &amp; Source</th>
+                  <th class="py-3 px-4">Views / Last Active</th>
+                </tr>
+              </thead>
+              <tbody id="traffic-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
         <!-- TAB: SETTINGS -->
         <section id="tab-settings" class="hidden">
           <form id="settings-form" class="admin-card p-6 max-w-xl space-y-4">
@@ -658,7 +731,7 @@
   <!-- Toast -->
   <div id="admin-toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#0b1623] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg"></div>
 
-  <script src="store.js?v=3"></script>
-  <script src="admin.js?v=3"></script>
+  <script src="store.js?v=9"></script>
+  <script src="admin.js?v=4"></script>
 </body>
 </html>

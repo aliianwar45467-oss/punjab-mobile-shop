@@ -463,3 +463,82 @@ window.initSearchableCityPicker = function ({ inputId, containerId, defaultValue
     });
   }
 };
+
+/* ---------------- Live Visitor Traffic Tracker ---------------- */
+(function initTrafficTracker() {
+  if (typeof window === "undefined") return;
+  const path = (window.location.pathname || "/").toLowerCase();
+  if (path.includes("admin.html")) return;
+
+  let vid = "";
+  try {
+    vid = localStorage.getItem("pms_vid") || "";
+    if (!vid) {
+      vid = "v_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem("pms_vid", vid);
+    }
+  } catch (e) {
+    vid = "v_" + Math.random().toString(36).slice(2, 10);
+  }
+
+  const getPageLabel = () => {
+    if (path.includes("packages.html")) return "Mobile Packages";
+    if (path.includes("checkout.html")) return "Checkout";
+    if (path === "/" || path.includes("index.html")) return "Home";
+    return path.replace(/^\//, "") || "Home";
+  };
+
+  const getReferrerLabel = () => {
+    const ref = document.referrer || "";
+    if (!ref) return "Direct";
+    try {
+      const host = new URL(ref).hostname.toLowerCase();
+      if (host.includes("punjabmobileshop.com")) return "Internal";
+      if (host.includes("google.")) return "Google";
+      if (host.includes("facebook.") || host.includes("fb.")) return "Facebook";
+      if (host.includes("instagram.")) return "Instagram";
+      if (host.includes("wa.me") || host.includes("whatsapp.")) return "WhatsApp";
+      if (host.includes("tiktok.")) return "TikTok";
+      return host.replace(/^www\./, "");
+    } catch (e) {
+      return "Direct";
+    }
+  };
+
+  const getDeviceLabel = () => {
+    const ua = navigator.userAgent || "";
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    let os = "Other";
+    if (/Android/i.test(ua)) os = "Android";
+    else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+    else if (/Windows/i.test(ua)) os = "Windows";
+    else if (/Mac/i.test(ua)) os = "Mac";
+    else if (/Linux/i.test(ua)) os = "Linux";
+    return `${isMobile ? "Mobile" : "Desktop"} · ${os}`;
+  };
+
+  const sendPing = (isNewView) => {
+    try {
+      fetch("api.php?action=track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          visitorId: vid,
+          page: getPageLabel(),
+          referrer: getReferrerLabel(),
+          device: getDeviceLabel(),
+          isNewView: !!isNewView
+        }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) {}
+  };
+
+  sendPing(true);
+  setInterval(() => {
+    if (document.visibilityState === "visible") sendPing(false);
+  }, 25000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") sendPing(false);
+  });
+})();

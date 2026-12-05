@@ -49,8 +49,128 @@ function updateDb($dbFile, $callback) {
     return $db;
 }
 
+function getVisitorIp() {
+    $candidates = [
+        $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '',
+        explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')[0] ?? '',
+        $_SERVER['HTTP_X_REAL_IP'] ?? '',
+        $_SERVER['REMOTE_ADDR'] ?? ''
+    ];
+    foreach ($candidates as $ip) {
+        $ip = trim($ip);
+        if (filter_var($ip, FILTER_VALIDATE_IP)) {
+            return $ip;
+        }
+    }
+    return '0.0.0.0';
+}
+
+function lookupGeo($ip, $geoCacheFile) {
+    if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+        return ['city' => 'Local Network', 'region' => '', 'country' => 'Local', 'isp' => 'Localhost'];
+    }
+    $cache = loadDb($geoCacheFile);
+    if (isset($cache[$ip]) && is_array($cache[$ip])) {
+        return $cache[$ip];
+    }
+
+    $geo = ['city' => 'Unknown', 'region' => '', 'country' => 'Unknown', 'isp' => ''];
+    $url = 'http://ip-api.com/json/' . urlencode($ip) . '?fields=status,country,regionName,city,isp';
+    $raw = false;
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 2);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 2);
+        $raw = curl_exec($ch);
+        curl_close($ch);
+    } else {
+        $ctx = stream_context_create(['http' => ['timeout' => 2]]);
+        $raw = @file_get_contents($url, false, $ctx);
+    }
+    if ($raw) {
+        $data = json_decode($raw, true);
+        if (is_array($data) && ($data['status'] ?? '') === 'success') {
+            $geo = [
+                'city' => $data['city'] ?: 'Unknown',
+                'region' => $data['regionName'] ?: '',
+                'country' => $data['country'] ?: 'Unknown',
+                'isp' => $data['isp'] ?: ''
+            ];
+            updateDb($geoCacheFile, function ($db) use ($ip, $geo) {
+                if (count($db) > 2000) {
+                    $db = array_slice($db, -1000, null, true);
+                }
+                $db[$ip] = $geo;
+                return $db;
+            });
+        }
+    }
+    return $geo;
+}
+
+$trafficFile = $dataDir . '/traffic.json';
+$geoCacheFile = $dataDir . '/geo_cache.json';
+
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'all') {
     echo json_encode(['ok' => true, 'data' => loadDb($dbFile)]);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
+    $t = loadDb($trafficFile);
+    $now = time();
+    $liveCutoff = $now - 90;
+    $todayKey = gmdate('Y-m-d', $now + 5 * 3600); // PKT (UTC+5)
+    $visitors = isset($t['visitors']) && is_array($t['visitors']) ? $t['visitors'] : [];
+
+    $liveList = [];
+    $recentList = [];
+    foreach ($visitors as $v) {
+        $isLive = ($v['lastSeen'] ?? 0) >= $liveCutoff;
+        $v['isLive'] = $isLive;
+        $v['secondsAgo'] = max(0, $now - ($v['lastSeen'] ?? $now));
+        $recentList[] = $v;
+        if ($isLive) {
+            $liveList[] = $v;
+        }
+    }
+
+    usort($recentList, function ($a, $b) {
+        return ($b['lastSeen'] ?? 0) <=> ($a['lastSeen'] ?? 0);
+    });
+    usort($liveList, function ($a, $b) {
+        return ($b['lastSeen'] ?? 0) <=> ($a['lastSeen'] ?? 0);
+    });
+
+    $cityCounts = [];
+    $pageCounts = [];
+    $sourceCounts = [];
+    foreach ($recentList as $v) {
+        $cityLabel = trim(($v['city'] ?? 'Unknown') . (!empty($v['country']) && $v['country'] !== 'Pakistan' ? ', ' . $v['country'] : ''));
+        $cityCounts[$cityLabel] = ($cityCounts[$cityLabel] ?? 0) + 1;
+        $pg = $v['page'] ?? 'Home';
+        $pageCounts[$pg] = ($pageCounts[$pg] ?? 0) + ($v['hits'] ?? 1);
+        $src = $v['referrer'] ?? 'Direct';
+        $sourceCounts[$src] = ($sourceCounts[$src] ?? 0) + 1;
+    }
+    arsort($cityCounts);
+    arsort($pageCounts);
+    arsort($sourceCounts);
+
+    $todayStats = $t['daily'][$todayKey] ?? ['views' => 0, 'uniqueIds' => []];
+    echo json_encode([
+        'ok' => true,
+        'serverTime' => $now,
+        'liveCount' => count($liveList),
+        'todayViews' => (int)($todayStats['views'] ?? 0),
+        'todayVisitors' => is_array($todayStats['uniqueIds'] ?? null) ? count($todayStats['uniqueIds']) : 0,
+        'totalViews' => (int)($t['totalViews'] ?? 0),
+        'visitors' => array_slice($recentList, 0, 80),
+        'topCities' => array_slice($cityCounts, 0, 8, true),
+        'topPages' => array_slice($pageCounts, 0, 6, true),
+        'topSources' => array_slice($sourceCounts, 0, 6, true)
+    ]);
     exit;
 }
 
@@ -59,6 +179,83 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!is_array($input)) {
         http_response_code(400);
         echo json_encode(['ok' => false, 'error' => 'Invalid JSON']);
+        exit;
+    }
+
+    if ($action === 'track') {
+        $vid = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', $input['visitorId'] ?? ''), 0, 48);
+        if (!$vid) {
+            echo json_encode(['ok' => false, 'error' => 'Missing visitorId']);
+            exit;
+        }
+        $page = substr(strip_tags($input['page'] ?? 'Home'), 0, 60);
+        $referrer = substr(strip_tags($input['referrer'] ?? 'Direct'), 0, 60);
+        $device = substr(strip_tags($input['device'] ?? 'Desktop'), 0, 40);
+        $isNewView = !empty($input['isNewView']);
+        $ip = getVisitorIp();
+        $geo = lookupGeo($ip, $geoCacheFile);
+        $now = time();
+        $todayKey = gmdate('Y-m-d', $now + 5 * 3600);
+
+        updateDb($trafficFile, function ($t) use ($vid, $page, $referrer, $device, $isNewView, $ip, $geo, $now, $todayKey) {
+            if (!isset($t['visitors']) || !is_array($t['visitors'])) $t['visitors'] = [];
+            if (!isset($t['daily']) || !is_array($t['daily'])) $t['daily'] = [];
+            if (!isset($t['totalViews'])) $t['totalViews'] = 0;
+
+            $existing = $t['visitors'][$vid] ?? null;
+            $hits = $existing ? (int)($existing['hits'] ?? 1) : 0;
+            if ($isNewView || !$existing) {
+                $hits += 1;
+                $t['totalViews'] += 1;
+                if (!isset($t['daily'][$todayKey])) {
+                    $t['daily'][$todayKey] = ['views' => 0, 'uniqueIds' => []];
+                }
+                $t['daily'][$todayKey]['views'] += 1;
+            }
+            if (!isset($t['daily'][$todayKey])) {
+                $t['daily'][$todayKey] = ['views' => 0, 'uniqueIds' => []];
+            }
+            if (!in_array($vid, $t['daily'][$todayKey]['uniqueIds'], true)) {
+                $t['daily'][$todayKey]['uniqueIds'][] = $vid;
+            }
+
+            $t['visitors'][$vid] = [
+                'visitorId' => $vid,
+                'ip' => $ip,
+                'city' => $geo['city'] ?: 'Unknown',
+                'region' => $geo['region'] ?: '',
+                'country' => $geo['country'] ?: 'Unknown',
+                'isp' => $geo['isp'] ?: '',
+                'page' => $page,
+                'referrer' => $referrer ?: 'Direct',
+                'device' => $device,
+                'firstSeen' => $existing['firstSeen'] ?? $now,
+                'lastSeen' => $now,
+                'hits' => max(1, $hits)
+            ];
+
+            // Keep visitors from the last 48 hours (max 150 entries)
+            $cutoff = $now - 48 * 3600;
+            foreach ($t['visitors'] as $k => $v) {
+                if (($v['lastSeen'] ?? 0) < $cutoff) {
+                    unset($t['visitors'][$k]);
+                }
+            }
+            if (count($t['visitors']) > 150) {
+                uasort($t['visitors'], function ($a, $b) {
+                    return ($b['lastSeen'] ?? 0) <=> ($a['lastSeen'] ?? 0);
+                });
+                $t['visitors'] = array_slice($t['visitors'], 0, 150, true);
+            }
+            // Keep last 14 days of daily stats
+            if (count($t['daily']) > 14) {
+                ksort($t['daily']);
+                $t['daily'] = array_slice($t['daily'], -14, null, true);
+            }
+            return $t;
+        });
+
+        echo json_encode(['ok' => true]);
         exit;
     }
 

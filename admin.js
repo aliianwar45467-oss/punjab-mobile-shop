@@ -294,6 +294,7 @@ function bindAdminEvents() {
 function switchTab(tab) {
   const titles = {
     overview: "Home",
+    traffic: "Live Traffic",
     orders: "Orders",
     products: "Products",
     phones: "Mobile Phones",
@@ -306,9 +307,13 @@ function switchTab(tab) {
   document.querySelectorAll("[data-tab]").forEach((b) => {
     b.classList.toggle("active", b.dataset.tab === tab);
   });
-  ["overview", "orders", "products", "phones", "packages", "services", "prints", "settings"].forEach((t) => {
+  ["overview", "traffic", "orders", "products", "phones", "packages", "services", "prints", "settings"].forEach((t) => {
     document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
   });
+  window.__activeAdminTab = tab;
+  if (tab === "traffic") {
+    fetchTraffic(false);
+  }
   renderAll();
 }
 
@@ -949,3 +954,116 @@ function showAdminToast(text) {
   clearTimeout(window.__admToast);
   window.__admToast = setTimeout(() => t.classList.add("hidden"), 2500);
 }
+
+/* ---------------- Live Traffic Analytics ---------------- */
+
+function formatAgo(sec) {
+  if (sec < 60) return `${sec}s ago`;
+  const min = Math.floor(sec / 60);
+  if (min < 60) return `${min}m ago`;
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return `${hr}h ago`;
+  return `${Math.floor(hr / 24)}d ago`;
+}
+
+function renderTrafficBars(elId, mapObj, emptyText) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const entries = Object.entries(mapObj || {});
+  if (entries.length === 0) {
+    el.innerHTML = `<div class="text-slate-400">${emptyText}</div>`;
+    return;
+  }
+  const maxVal = Math.max(1, ...entries.map(([, v]) => v));
+  el.innerHTML = entries
+    .map(([label, count]) => {
+      const pct = Math.max(6, Math.round((count / maxVal) * 100));
+      return `
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-semibold text-[#0b1623] truncate pr-2">${label}</span>
+            <span class="font-bold text-slate-600 shrink-0">${count}</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full rounded-full bg-[#00a372]" style="width:${pct}%"></div>
+          </div>
+        </div>`;
+    })
+    .join("");
+}
+
+function renderTraffic(data) {
+  const liveBadge = document.getElementById("nav-traffic-badge");
+  if (liveBadge) liveBadge.textContent = `${data.liveCount || 0} live`;
+
+  const liveEl = document.getElementById("tr-live");
+  if (!liveEl) return;
+  liveEl.textContent = data.liveCount || 0;
+  document.getElementById("tr-today-visitors").textContent = data.todayVisitors || 0;
+  document.getElementById("tr-today-views").textContent = data.todayViews || 0;
+  document.getElementById("tr-total-views").textContent = data.totalViews || 0;
+
+  const updEl = document.getElementById("traffic-updated-at");
+  if (updEl) {
+    updEl.textContent = `Last updated: ${new Date().toLocaleTimeString()} · Auto-refreshes every 5s`;
+  }
+
+  renderTrafficBars("tr-cities-list", data.topCities, "No location data yet.");
+  renderTrafficBars("tr-pages-list", data.topPages, "No page views yet.");
+  renderTrafficBars("tr-sources-list", data.topSources, "No source data yet.");
+
+  const tbody = document.getElementById("traffic-tbody");
+  const visitors = data.visitors || [];
+  tbody.innerHTML =
+    visitors
+      .map((v) => {
+        const statusHtml = v.isLive
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>Live Now</span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">${formatAgo(v.secondsAgo || 0)}</span>`;
+        const loc = [v.city, v.region, v.country].filter((x) => x && x !== "Unknown").join(", ") || "Unknown";
+        const isp = v.isp ? `<div class="text-[11px] text-slate-400">${v.isp}</div>` : "";
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4">${statusHtml}</td>
+            <td class="py-3 px-4">
+              <div class="font-semibold text-[#0b1623]">${loc}</div>
+              ${isp}
+            </td>
+            <td class="py-3 px-4 font-semibold text-emerald-700">${v.page || "Home"}</td>
+            <td class="py-3 px-4">
+              <div class="text-[#0b1623]">${v.device || "Desktop"}</div>
+              <div class="text-[11px] text-slate-400">Source: ${v.referrer || "Direct"}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-[#0b1623]">${v.hits || 1} view${(v.hits || 1) > 1 ? "s" : ""}</div>
+              <div class="text-[11px] text-slate-400">${formatAgo(v.secondsAgo || 0)}</div>
+            </td>
+          </tr>`;
+      })
+      .join("") || `<tr><td colspan="5" class="py-8 text-center text-slate-400">No visitors recorded yet. Open your storefront to see live traffic appear here.</td></tr>`;
+}
+
+async function fetchTraffic(showToastOnDone) {
+  try {
+    const res = await fetch(`api.php?action=traffic&_=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json && json.ok) {
+      renderTraffic(json);
+      if (showToastOnDone) showAdminToast("Live traffic refreshed.");
+    }
+  } catch (e) {}
+}
+
+setInterval(() => {
+  if (sessionStorage.getItem("pms_admin_unlocked") !== "1") return;
+  if (window.__activeAdminTab === "traffic") {
+    fetchTraffic(false);
+  }
+}, 5000);
+
+setInterval(() => {
+  if (sessionStorage.getItem("pms_admin_unlocked") === "1" && window.__activeAdminTab !== "traffic") {
+    fetchTraffic(false);
+  }
+}, 20000);
