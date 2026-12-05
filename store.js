@@ -259,3 +259,207 @@ window.PMSStore = {
 };
 
 syncFromServer();
+
+window.PMS_PAKISTAN_CITIES = [
+  "Rawalpindi",
+  "Islamabad",
+  "Wah Cantt",
+  "Taxila",
+  "Gujar Khan",
+  "Murree",
+  "Chakwal",
+  "Attock",
+  "Jhelum",
+  "Lahore",
+  "Karachi",
+  "Faisalabad",
+  "Multan",
+  "Peshawar",
+  "Quetta",
+  "Sialkot",
+  "Gujranwala",
+  "Abbottabad",
+  "Bahawalpur",
+  "Bannu",
+  "Chiniot",
+  "Dera Ghazi Khan",
+  "Dera Ismail Khan",
+  "Gilgit",
+  "Gujrat",
+  "Gwadar",
+  "Haripur",
+  "Hyderabad",
+  "Jacobabad",
+  "Jhang",
+  "Kamoke",
+  "Kasur",
+  "Khanewal",
+  "Kohat",
+  "Larkana",
+  "Mandi Bahauddin",
+  "Mansehra",
+  "Mardan",
+  "Mingora (Swat)",
+  "Mirpur (AJK)",
+  "Muzaffarabad",
+  "Nawabshah",
+  "Nowshera",
+  "Okara",
+  "Pakpattan",
+  "Rahim Yar Khan",
+  "Sadiqabad",
+  "Sahiwal",
+  "Sargodha",
+  "Sheikhupura",
+  "Shikarpur",
+  "Skardu",
+  "Sukkur",
+  "Swabi",
+  "Tando Adam",
+  "Vehari"
+];
+
+window.initSearchableCityPicker = function ({ inputId, containerId, defaultValue = "Rawalpindi", includeShopPickup = false, buttonClass = "" }) {
+  const hiddenInput = document.getElementById(inputId);
+  const container = document.getElementById(containerId);
+  if (!hiddenInput || !container) return;
+
+  const options = [];
+  if (includeShopPickup) {
+    options.push({ value: "Shop Pickup", label: "Shop Pickup (Asghar Mall Rd — Free)", badge: "FREE" });
+  }
+  window.PMS_PAKISTAN_CITIES.forEach((city) => {
+    options.push({ value: city, label: city });
+  });
+
+  const getLabel = (val) => {
+    const found = options.find((o) => o.value === val);
+    return found ? found.label : val;
+  };
+
+  hiddenInput.value = defaultValue;
+
+  container.classList.add("relative");
+  container.innerHTML = `
+    <button type="button" class="city-picker-btn w-full flex items-center justify-between gap-2 text-left bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600 transition ${buttonClass}">
+      <span class="city-picker-label truncate">${getLabel(defaultValue)}</span>
+      <svg class="w-4 h-4 text-slate-500 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="city-picker-menu hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-xl shadow-2xl z-50 overflow-hidden">
+      <div class="p-2 border-b border-slate-100 bg-slate-50/70">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" class="city-picker-search w-full pl-8 pr-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600" placeholder="Search city or type yours..." />
+        </div>
+      </div>
+      <div class="city-picker-list max-h-56 overflow-y-auto py-1 text-xs"></div>
+    </div>
+  `;
+
+  const btn = container.querySelector(".city-picker-btn");
+  const labelEl = container.querySelector(".city-picker-label");
+  const chevronEl = btn.querySelector("svg");
+  const menu = container.querySelector(".city-picker-menu");
+  const searchInput = container.querySelector(".city-picker-search");
+  const listEl = container.querySelector(".city-picker-list");
+
+  const escapeHtml = (str) =>
+    String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  const selectCity = (val, displayLabel) => {
+    hiddenInput.value = val;
+    labelEl.textContent = displayLabel || getLabel(val);
+    menu.classList.add("hidden");
+    chevronEl.classList.remove("rotate-180");
+    hiddenInput.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+
+  const renderList = (query = "") => {
+    const q = query.trim().toLowerCase();
+    const filtered = q
+      ? options.filter((o) => o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q))
+      : options;
+
+    const current = hiddenInput.value;
+    let html = filtered
+      .map((o) => {
+        const active = o.value === current;
+        return `
+          <button type="button" data-val="${escapeHtml(o.value)}" data-label="${escapeHtml(o.label)}"
+            class="city-opt w-full flex items-center justify-between gap-2 px-3 py-2 text-left hover:bg-emerald-50 transition ${active ? "bg-emerald-50/80 font-bold text-emerald-800" : "text-slate-700"}">
+            <span class="truncate">${escapeHtml(o.label)}</span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              ${o.badge ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">${o.badge}</span>` : ""}
+              ${active ? `<svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>` : ""}
+            </span>
+          </button>`;
+      })
+      .join("");
+
+    const trimmed = query.trim();
+    const hasExact = options.some((o) => o.value.toLowerCase() === q);
+    if (trimmed && !hasExact) {
+      html += `
+        <button type="button" data-val="${escapeHtml(trimmed)}" data-label="${escapeHtml(trimmed)}"
+          class="city-opt w-full flex items-center justify-between gap-2 px-3 py-2 text-left text-emerald-700 font-semibold hover:bg-emerald-50 border-t border-slate-100">
+          <span>Use &ldquo;${escapeHtml(trimmed)}&rdquo;</span>
+          <span class="text-[10px] text-slate-400">Custom</span>
+        </button>`;
+    }
+
+    if (!html) {
+      html = `<div class="px-3 py-3 text-slate-400 text-center">Type your city name to use it</div>`;
+    }
+
+    listEl.innerHTML = html;
+    listEl.querySelectorAll(".city-opt").forEach((optBtn) => {
+      optBtn.addEventListener("click", () => {
+        selectCity(optBtn.dataset.val, optBtn.dataset.label);
+      });
+    });
+  };
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isHidden = menu.classList.contains("hidden");
+    if (isHidden) {
+      searchInput.value = "";
+      renderList("");
+      menu.classList.remove("hidden");
+      chevronEl.classList.add("rotate-180");
+      setTimeout(() => searchInput.focus(), 20);
+    } else {
+      menu.classList.add("hidden");
+      chevronEl.classList.remove("rotate-180");
+    }
+  });
+
+  searchInput.addEventListener("input", () => renderList(searchInput.value));
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const first = listEl.querySelector(".city-opt");
+      if (first) first.click();
+    } else if (e.key === "Escape") {
+      menu.classList.add("hidden");
+      chevronEl.classList.remove("rotate-180");
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!container.contains(e.target)) {
+      menu.classList.add("hidden");
+      chevronEl.classList.remove("rotate-180");
+    }
+  });
+
+  const form = hiddenInput.closest("form");
+  if (form) {
+    form.addEventListener("reset", () => {
+      setTimeout(() => {
+        hiddenInput.value = defaultValue;
+        labelEl.textContent = getLabel(defaultValue);
+      }, 0);
+    });
+  }
+};

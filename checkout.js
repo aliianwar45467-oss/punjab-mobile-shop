@@ -4,6 +4,14 @@ let appliedPromo = null;
 let lastPlacedOrder = null;
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (window.initSearchableCityPicker) {
+    window.initSearchableCityPicker({
+      inputId: "chk-city",
+      containerId: "chk-city-picker",
+      defaultValue: "Rawalpindi",
+      includeShopPickup: false
+    });
+  }
   checkoutCart = PMSStore.getCart();
   settings = PMSStore.getSettings();
 

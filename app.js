@@ -958,6 +958,14 @@ function updateModalCheckoutTotals() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (window.initSearchableCityPicker) {
+    window.initSearchableCityPicker({
+      inputId: "mchk-city",
+      containerId: "mchk-city-picker",
+      defaultValue: "Rawalpindi",
+      includeShopPickup: true
+    });
+  }
   const cityEl = document.getElementById("mchk-city");
   if (cityEl) cityEl.addEventListener("change", updateModalCheckoutTotals);
 

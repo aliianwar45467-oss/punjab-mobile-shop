@@ -137,10 +137,8 @@
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">City *</label>
-                <select id="chk-city" class="shopify-input">
-                  <option value="Rawalpindi">Rawalpindi</option>
-                  <option value="Islamabad">Islamabad</option>
-                </select>
+                <input type="hidden" id="chk-city" value="Rawalpindi" />
+                <div id="chk-city-picker"></div>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Area / Sector *</label>
@@ -299,7 +297,7 @@
 
   </main>
 
-  <script src="store.js"></script>
-  <script src="checkout.js"></script>
+  <script src="store.js?v=8"></script>
+  <script src="checkout.js?v=2"></script>
 </body>
 </html>
