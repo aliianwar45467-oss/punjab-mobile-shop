@@ -133,28 +133,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
     $t = loadDb($trafficFile);
     $now = time();
     $liveCutoff = $now - 90;
-    $todayKey = gmdate('Y-m-d', $now + 5 * 3600); // PKT (UTC+5)
-    $visitors = isset($t['visitors']) && is_array($t['visitors']) ? $t['visitors'] : [];
+    $pktNow = $now + 5 * 3600;
+    $todayKey = gmdate('Y-m-d', $pktNow);
+    $range = $_GET['range'] ?? '7d';
+    $daysMap = ['today' => 1, '7d' => 7, '15d' => 15, '30d' => 30];
+    $days = $daysMap[$range] ?? 7;
 
+    if ($days === 1) {
+        $todayMidnightUtc = strtotime($todayKey . ' 00:00:00 UTC') - 5 * 3600;
+        $rangeCutoff = $todayMidnightUtc;
+    } else {
+        $rangeCutoff = $now - ($days * 86400);
+    }
+
+    $visitors = isset($t['visitors']) && is_array($t['visitors']) ? $t['visitors'] : [];
     $liveList = [];
     $recentList = [];
     foreach ($visitors as $v) {
         if (isBotOrHostingCheck('', $v['isp'] ?? '')) {
             continue;
         }
-        $isLive = ($v['lastSeen'] ?? 0) >= $liveCutoff;
-        $v['isLive'] = $isLive;
-        $v['secondsAgo'] = max(0, $now - ($v['lastSeen'] ?? $now));
-        $recentList[] = $v;
+        $lastSeen = (int)($v['lastSeen'] ?? 0);
+        $isLive = $lastSeen >= $liveCutoff;
         if ($isLive) {
             $liveList[] = $v;
+        }
+        if ($lastSeen >= $rangeCutoff) {
+            $v['isLive'] = $isLive;
+            $v['secondsAgo'] = max(0, $now - $lastSeen);
+            $recentList[] = $v;
         }
     }
 
     usort($recentList, function ($a, $b) {
-        return ($b['lastSeen'] ?? 0) <=> ($a['lastSeen'] ?? 0);
-    });
-    usort($liveList, function ($a, $b) {
         return ($b['lastSeen'] ?? 0) <=> ($a['lastSeen'] ?? 0);
     });
 
@@ -180,38 +191,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
     arsort($pageCounts);
     arsort($sourceCounts);
 
-    $actions = isset($t['actions']) && is_array($t['actions']) ? $t['actions'] : [];
-    arsort($actions);
-
-    $dailyTrend = [];
-    for ($i = 6; $i >= 0; $i--) {
-        $ts = $now + 5 * 3600 - ($i * 86400);
-        $dKey = gmdate('Y-m-d', $ts);
-        $dLabel = gmdate('d M', $ts);
-        $dEntry = $t['daily'][$dKey] ?? ['views' => 0, 'uniqueIds' => []];
-        $dailyTrend[] = [
-            'date' => $dKey,
-            'label' => $dLabel,
-            'views' => (int)($dEntry['views'] ?? 0),
-            'visitors' => is_array($dEntry['uniqueIds'] ?? null) ? count($dEntry['uniqueIds']) : 0
-        ];
+    $rangeViews = 0;
+    $rangeUniqueSet = [];
+    for ($i = $days - 1; $i >= 0; $i--) {
+        $dKey = gmdate('Y-m-d', $pktNow - ($i * 86400));
+        $dEntry = $t['daily'][$dKey] ?? null;
+        if (is_array($dEntry)) {
+            $rangeViews += (int)($dEntry['views'] ?? 0);
+            if (is_array($dEntry['uniqueIds'] ?? null)) {
+                foreach ($dEntry['uniqueIds'] as $uid) {
+                    $rangeUniqueSet[$uid] = true;
+                }
+            }
+        }
     }
 
-    $todayStats = $t['daily'][$todayKey] ?? ['views' => 0, 'uniqueIds' => []];
     echo json_encode([
         'ok' => true,
         'serverTime' => $now,
+        'range' => $range,
         'liveCount' => count($liveList),
-        'todayViews' => (int)($todayStats['views'] ?? 0),
-        'todayVisitors' => is_array($todayStats['uniqueIds'] ?? null) ? count($todayStats['uniqueIds']) : 0,
+        'rangeViews' => $rangeViews,
+        'rangeVisitors' => count($rangeUniqueSet),
         'totalViews' => (int)($t['totalViews'] ?? 0),
-        'visitors' => array_slice($recentList, 0, 80),
+        'visitors' => array_slice($recentList, 0, 100),
         'topCities' => array_slice($cityCounts, 0, 8, true),
         'topPages' => array_slice($pageCounts, 0, 6, true),
         'topSources' => array_slice($sourceCounts, 0, 6, true),
-        'topActions' => array_slice($actions, 0, 8, true),
-        'deviceSplit' => $deviceCounts,
-        'dailyTrend' => $dailyTrend
+        'deviceSplit' => $deviceCounts
     ]);
     exit;
 }
@@ -285,23 +292,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'hits' => max(1, $hits)
             ];
 
-            // Keep visitors from the last 48 hours (max 150 entries)
-            $cutoff = $now - 48 * 3600;
+            // Keep visitors from the last 30 days (max 300 entries)
+            $cutoff = $now - 30 * 86400;
             foreach ($t['visitors'] as $k => $v) {
                 if (($v['lastSeen'] ?? 0) < $cutoff) {
                     unset($t['visitors'][$k]);
                 }
             }
-            if (count($t['visitors']) > 150) {
+            if (count($t['visitors']) > 300) {
                 uasort($t['visitors'], function ($a, $b) {
                     return ($b['lastSeen'] ?? 0) <=> ($a['lastSeen'] ?? 0);
                 });
-                $t['visitors'] = array_slice($t['visitors'], 0, 150, true);
+                $t['visitors'] = array_slice($t['visitors'], 0, 300, true);
             }
-            // Keep last 14 days of daily stats
-            if (count($t['daily']) > 14) {
+            // Keep last 30 days of daily stats
+            if (count($t['daily']) > 30) {
                 ksort($t['daily']);
-                $t['daily'] = array_slice($t['daily'], -14, null, true);
+                $t['daily'] = array_slice($t['daily'], -30, null, true);
             }
             return $t;
         });
