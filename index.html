@@ -275,7 +275,7 @@
               <li><i data-lucide="circle-check"></i>KPK Excise Biometric</li>
               <li><i data-lucide="circle-check"></i>BISP &amp; General Purpose</li>
               <li><i data-lucide="circle-check"></i>Lahore High Court Biometric</li>
-              <li><i data-lucide="navigation"></i>Doorstep (within 1 km) — Rs. 2,000</li>
+              <li><i data-lucide="navigation"></i>Doorstep (within 3 km) — Rs. 2,000</li>
             </ul>
           </div>
           <div class="mt-6 space-y-2.5">
@@ -598,10 +598,10 @@
           <span class="icon-tile tile-acc w-14 h-14 shrink-0"><i data-lucide="bike" class="w-7 h-7"></i></span>
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="pill-acc">Doorstep Pickup &amp; Drop-off</span>
+              <span class="pill-acc">Doorstep Pickup &amp; Drop-off (Within 3 km)</span>
             </div>
             <h3 class="font-display text-xl font-extrabold text-ink">Doorstep Mobile Repair Service</h3>
-            <p class="text-sm text-slate-600 mt-1 max-w-2xl">Can't visit the shop? Our representative will pick up your phone from your doorstep, repair it at our technical lab, and drop it back off safely.</p>
+            <p class="text-sm text-slate-600 mt-1 max-w-2xl">Can't visit the shop? Within a 3 km radius of Asghar Mall Road, our representative will pick up your phone from your doorstep, repair it at our technical lab, and drop it back off safely.</p>
             <div class="flex flex-wrap gap-4 mt-3 text-xs font-bold text-slate-700">
               <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-600"></i>1. Doorstep Pickup</span>
               <span class="inline-flex items-center gap-1.5"><i data-lucide="wrench" class="w-3.5 h-3.5 text-rose-600"></i>2. Lab Repair</span>
@@ -894,7 +894,7 @@
         <button onclick="closeModal('doorstep-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
         <span class="icon-tile w-11 h-11 bg-[#ffb703] text-ink mb-3"><i data-lucide="navigation" class="w-5 h-5"></i></span>
         <h3 class="font-display text-xl font-extrabold">Doorstep Biometric Verification</h3>
-        <p class="text-xs text-[#ffb703] font-semibold mt-1">Available within 1 km radius of Asghar Mall Rd • Charges: Rs. 2,000</p>
+        <p class="text-xs text-[#ffb703] font-semibold mt-1">Available within 3 km radius of Asghar Mall Rd • Charges: Rs. 2,000</p>
       </div>
       <form id="doorstep-form" class="space-y-4 p-6">
         <div>
@@ -918,7 +918,7 @@
         </div>
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label class="block text-xs font-bold text-slate-700">PIN Location (within 1 km) *</label>
+            <label class="block text-xs font-bold text-slate-700">PIN Location (within 3 km) *</label>
             <button type="button" id="detect-pin-btn" class="text-[11px] font-bold text-emerald-700 hover:underline flex items-center gap-1">
               <i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Use My GPS Pin
             </button>
@@ -927,7 +927,7 @@
           <p id="doorstep-dist-msg" class="text-[11px] mt-1.5 hidden font-semibold"></p>
         </div>
         <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs">
-          <span class="font-bold text-amber-950">Doorstep Charges (within 1 km)</span>
+          <span class="font-bold text-amber-950">Doorstep Charges (within 3 km)</span>
           <span class="font-display font-extrabold text-base text-amber-950">Rs. 2,000</span>
         </div>
         <button type="submit" class="btn w-full py-3.5 text-sm bg-[#25d366] text-ink">
@@ -944,7 +944,7 @@
         <button onclick="closeModal('repair-doorstep-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
         <span class="icon-tile w-11 h-11 bg-white text-rose-600 mb-3"><i data-lucide="bike" class="w-5 h-5"></i></span>
         <h3 class="font-display text-xl font-extrabold">Doorstep Repair Pickup &amp; Drop-off</h3>
-        <p class="text-xs text-rose-100 mt-1">Our rider picks up your phone, gets it repaired, and drops it back at your doorstep.</p>
+        <p class="text-xs text-rose-100 mt-1">Available within 3 km radius of Asghar Mall Rd • Pickup, lab repair &amp; drop-off.</p>
       </div>
       <form id="repair-doorstep-form" class="space-y-4 p-6">
         <div>
@@ -961,12 +961,13 @@
         </div>
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label class="block text-xs font-bold text-slate-700">Pickup &amp; Drop-off Location / GPS Pin *</label>
+            <label class="block text-xs font-bold text-slate-700">Pickup &amp; Drop-off Location / GPS Pin (within 3 km) *</label>
             <button type="button" id="rep-gps-btn" class="text-[11px] font-bold text-rose-600 hover:underline flex items-center gap-1">
               <i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Use My GPS Pin
             </button>
           </div>
           <textarea id="rep-address" rows="2" required placeholder="Enter street address or click Use My GPS Pin" class="field"></textarea>
+          <p id="rep-dist-msg" class="text-[11px] font-semibold mt-1 hidden"></p>
         </div>
         <button type="submit" class="btn w-full py-3.5 text-sm bg-rose-600 hover:bg-rose-700 text-white">
           <i data-lucide="send" class="w-4 h-4"></i> Request Doorstep Pickup
@@ -1144,6 +1145,6 @@
   </div>
 
   <script src="store.js?v=8"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

@@ -740,9 +740,38 @@ function openRepairDoorstepModal() {
   setTimeout(() => document.getElementById("rep-name").focus(), 300);
 }
 
+const SHOP_LAT = 33.62605;
+const SHOP_LNG = 73.06790;
+const DOORSTEP_RADIUS_KM = 3.0;
+
+function distanceKm(lat1, lon1, lat2, lon2) {
+  const toRad = (v) => (v * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function showDoorstepDistance(distMsg, latitude, longitude) {
+  if (!distMsg) return;
+  const km = distanceKm(SHOP_LAT, SHOP_LNG, latitude, longitude);
+  distMsg.classList.remove("hidden", "text-emerald-700", "text-amber-700");
+  if (km <= DOORSTEP_RADIUS_KM) {
+    distMsg.textContent = `✓ Within ${DOORSTEP_RADIUS_KM} km radius (${km.toFixed(2)} km from shop)`;
+    distMsg.classList.add("text-emerald-700");
+  } else {
+    distMsg.textContent = `⚠ ~${km.toFixed(2)} km from shop (Doorstep service is for within ${DOORSTEP_RADIUS_KM} km of Asghar Mall Rd)`;
+    distMsg.classList.add("text-amber-700");
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const repGpsBtn = document.getElementById("rep-gps-btn");
   const repAddr = document.getElementById("rep-address");
+  const repDistMsg = document.getElementById("rep-dist-msg");
   const repForm = document.getElementById("repair-doorstep-form");
 
   if (repGpsBtn && repAddr) {
@@ -756,6 +785,7 @@ document.addEventListener("DOMContentLoaded", () => {
         (pos) => {
           const { latitude, longitude } = pos.coords;
           repAddr.value = `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+          showDoorstepDistance(repDistMsg, latitude, longitude);
           repGpsBtn.innerHTML = `<i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Use My GPS Pin`;
           icons();
         },
@@ -791,7 +821,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const msg =
         `Assalam-o-Alaikum Punjab Mobile Shop,\n` +
-        `*Doorstep Mobile Repair (Pickup & Drop-off)*\n` +
+        `*Doorstep Mobile Repair (Pickup & Drop-off — Within 3 km)*\n` +
         `*Name:* ${name}\n` +
         `*Phone:* ${phone}\n` +
         `*Phone & Issue:* ${device}\n` +
@@ -799,6 +829,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       closeModal("repair-doorstep-modal");
       repForm.reset();
+      if (repDistMsg) repDistMsg.classList.add("hidden");
       openWhatsApp(msg);
     });
   }
@@ -806,20 +837,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Doorstep GPS Pin & Form Handler
 (function initDoorstep() {
-  const SHOP_LAT = 33.62605;
-  const SHOP_LNG = 73.06790;
-
-  function distanceKm(lat1, lon1, lat2, lon2) {
-    const toRad = (v) => (v * Math.PI) / 180;
-    const R = 6371;
-    const dLat = toRad(lat2 - lat1);
-    const dLon = toRad(lon2 - lon1);
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     const pinBtn = document.getElementById("detect-pin-btn");
     const pinInput = document.getElementById("doorstep-pin");
@@ -836,16 +853,8 @@ document.addEventListener("DOMContentLoaded", () => {
         navigator.geolocation.getCurrentPosition(
           (pos) => {
             const { latitude, longitude } = pos.coords;
-            const km = distanceKm(SHOP_LAT, SHOP_LNG, latitude, longitude);
             pinInput.value = `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
-            distMsg.classList.remove("hidden", "text-emerald-700", "text-amber-700");
-            if (km <= 1.0) {
-              distMsg.textContent = `✓ Within 1 km radius (${km.toFixed(2)} km from shop)`;
-              distMsg.classList.add("text-emerald-700");
-            } else {
-              distMsg.textContent = `⚠ ~${km.toFixed(2)} km from shop (Doorstep service is for within 1 km of Asghar Mall Rd)`;
-              distMsg.classList.add("text-amber-700");
-            }
+            showDoorstepDistance(distMsg, latitude, longitude);
             pinBtn.innerHTML = `<i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Use My GPS Pin`;
             icons();
           },
@@ -881,7 +890,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const msg =
           `Assalam-o-Alaikum Punjab Mobile Shop,\n` +
-          `*Doorstep Biometric Verification (Within 1 km)*\n` +
+          `*Doorstep Biometric Verification (Within 3 km)*\n` +
           `*Name:* ${name}\n` +
           `*Phone:* ${phone}\n` +
           `*Purpose:* ${purpose}\n` +
