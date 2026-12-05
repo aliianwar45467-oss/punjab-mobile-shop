@@ -981,7 +981,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const tidWrap = document.getElementById("mchk-tid-wrap");
       const tidInput = document.getElementById("mchk-tid");
-      if (radio.value === "Easypaisa / JazzCash") {
+      if (radio.value === "JazzCash / Raast") {
         tidWrap.classList.remove("hidden");
         tidInput.required = true;
       } else {

@@ -1096,17 +1096,20 @@
                 <div class="text-[11px] text-slate-500 mt-0.5">Pay safely in cash when the courier arrives.</div>
               </div>
             </label>
-            <label class="mchk-pay-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition" data-mpay="Easypaisa / JazzCash">
-              <input type="radio" name="mchkPayment" value="Easypaisa / JazzCash" class="mt-0.5 accent-slate-900" />
-              <div>
-                <div class="text-xs font-bold text-ink flex items-center gap-1.5"><i data-lucide="landmark" class="w-4 h-4"></i> EasyPaisa / JazzCash</div>
+            <label class="mchk-pay-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition" data-mpay="JazzCash / Raast">
+              <input type="radio" name="mchkPayment" value="JazzCash / Raast" class="mt-0.5 accent-slate-900" />
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-ink flex items-center justify-between gap-2">
+                  <span>JazzCash / Raast</span>
+                  <img src="assets/jazzcash-raast.png" alt="JazzCash &amp; Raast" class="h-5 w-auto object-contain shrink-0" />
+                </div>
                 <div class="text-[11px] text-slate-500 mt-0.5">JazzCash Till ID: 983881199 &amp; enter TID.</div>
               </div>
             </label>
           </div>
           <div id="mchk-tid-wrap" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">
             <label class="block text-xs font-bold text-emerald-900">Transaction ID (TID) — JazzCash Till ID: 983881199 <span class="font-normal text-emerald-800">(Dial *786*10# &amp; enter Till ID)</span></label>
-            <input id="mchk-tid" type="text" placeholder="Enter your JazzCash / Easypaisa TID" class="field !bg-white !border-emerald-300 !rounded-xl !py-2" />
+            <input id="mchk-tid" type="text" placeholder="Enter your JazzCash / Raast TID" class="field !bg-white !border-emerald-300 !rounded-xl !py-2" />
           </div>
         </div>
 
@@ -1158,6 +1161,6 @@
   </div>
 
   <script src="store.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

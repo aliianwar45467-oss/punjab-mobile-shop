@@ -140,7 +140,7 @@ function bindCheckoutEvents() {
 
       const tidBox = document.getElementById("tid-box");
       const tidInput = document.getElementById("chk-tid");
-      if (radio.value === "Easypaisa" || radio.value === "JazzCash") {
+      if (radio.value === "JazzCash / Raast") {
         tidBox.classList.remove("hidden");
         tidInput.required = true;
       } else {

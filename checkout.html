@@ -155,7 +155,7 @@
         <!-- 3. Payment -->
         <div>
           <h2 class="font-display text-lg font-extrabold text-[#0b1623] mb-1">Payment</h2>
-          <p class="text-xs text-slate-500 mb-3">Choose Cash or instant Easypaisa / JazzCash transfer.</p>
+          <p class="text-xs text-slate-500 mb-3">Choose Cash on Delivery or instant JazzCash / Raast transfer.</p>
 
           <div class="space-y-2.5">
             <label class="option-box selected flex items-center justify-between p-4 cursor-pointer" data-pay-box="Cash">
@@ -169,26 +169,15 @@
               <i data-lucide="banknote" class="w-5 h-5 text-slate-500"></i>
             </label>
 
-            <label class="option-box flex items-center justify-between p-4 cursor-pointer" data-pay-box="Easypaisa">
+            <label class="option-box flex items-center justify-between p-4 cursor-pointer" data-pay-box="JazzCash / Raast">
               <div class="flex items-center gap-3">
-                <input type="radio" name="paymentMethod" value="Easypaisa" class="accent-emerald-600 w-4 h-4" />
+                <input type="radio" name="paymentMethod" value="JazzCash / Raast" class="accent-emerald-600 w-4 h-4" />
                 <div>
-                  <div class="text-sm font-bold text-[#0b1623]">Easypaisa / Raast Transfer</div>
-                  <div class="text-xs text-slate-500">Pay to JazzCash Till ID <strong>983881199</strong> &amp; enter TID below</div>
-                </div>
-              </div>
-              <img src="assets/easypaisa.png" alt="Easypaisa" class="h-5 object-contain" />
-            </label>
-
-            <label class="option-box flex items-center justify-between p-4 cursor-pointer" data-pay-box="JazzCash">
-              <div class="flex items-center gap-3">
-                <input type="radio" name="paymentMethod" value="JazzCash" class="accent-emerald-600 w-4 h-4" />
-                <div>
-                  <div class="text-sm font-bold text-[#0b1623]">JazzCash Transfer (Till ID)</div>
+                  <div class="text-sm font-bold text-[#0b1623]">JazzCash / Raast (Till ID)</div>
                   <div class="text-xs text-slate-500">Till ID: <strong>983881199</strong> (Dial *786*10#) &amp; enter TID</div>
                 </div>
               </div>
-              <img src="assets/jazzcash.png" alt="JazzCash" class="h-6 object-contain" />
+              <img src="assets/jazzcash-raast.png" alt="JazzCash &amp; Raast" class="h-7 object-contain" />
             </label>
           </div>
 
@@ -298,6 +287,6 @@
   </main>
 
   <script src="store.js?v=8"></script>
-  <script src="checkout.js?v=2"></script>
+  <script src="checkout.js?v=3"></script>
 </body>
 </html>
