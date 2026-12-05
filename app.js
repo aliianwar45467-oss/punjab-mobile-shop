@@ -310,9 +310,10 @@ function bindEvents() {
 
     const subtypeLine = subtype ? `\n*${subtypeLabel}:* ${subtype}` : "";
     const msg = `Assalam-o-Alaikum Punjab Mobile Shop,\n*Service Request:* ${type}${subtypeLine}\n*Name:* ${name}\n*Phone:* ${phone}\n*Details:* ${details}`;
+    const isNadraOrGccNavttc = /nadra|pak id|tax|utility bill|1-bill|biometric|\bgcc\b|navttc/i.test(type);
     closeModal("service-modal");
     e.target.reset();
-    openWhatsApp(msg);
+    openWhatsApp(msg, isNadraOrGccNavttc ? SERVICES_WHATSAPP : SHOP_WHATSAPP);
   });
 
   // Print order form (Option A: multiple real file uploads + download links)
@@ -890,7 +891,7 @@ document.addEventListener("DOMContentLoaded", () => {
         closeModal("doorstep-modal");
         form.reset();
         if (distMsg) distMsg.classList.add("hidden");
-        openWhatsApp(msg);
+        openWhatsApp(msg, SERVICES_WHATSAPP);
       });
     }
   });
@@ -911,8 +912,10 @@ function closeModal(id) {
 
 /* ---------------- WhatsApp + toast ---------------- */
 
-function openWhatsApp(message) {
-  const url = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
+const SERVICES_WHATSAPP = "923030504064";
+
+function openWhatsApp(message, targetPhone = SHOP_WHATSAPP) {
+  const url = `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
   const w = window.open(url, "_blank");
   if (!w || w.closed || typeof w.closed === "undefined") {
     window.location.href = url;
