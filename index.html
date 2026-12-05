@@ -75,10 +75,10 @@
         <a href="#wallets" class="nav-link">Easypaisa &amp; JazzCash</a>
         <a href="#bookings" class="nav-link">GCC &amp; NAVTTC</a>
         <a href="#studio" class="nav-link">Photo Studio</a>
-        <a href="#accessories" class="nav-link">Mobile Accessories</a>
-        <a href="#phones" class="nav-link">Mobile Phones</a>
         <a href="#repair" class="nav-link">Mobile Repair</a>
         <a href="packages.html" class="nav-link">Mobile Packages</a>
+        <a href="#accessories" class="nav-link">Accessories <span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Soon</span></a>
+        <a href="#phones" class="nav-link">Phones <span class="ml-1 px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">Soon</span></a>
         <a href="#location" class="nav-link">Location</a>
       </nav>
 
@@ -102,10 +102,10 @@
       <a href="#wallets" class="m-link"><i data-lucide="wallet" class="w-4 h-4 text-red-600"></i>Easypaisa &amp; JazzCash</a>
       <a href="#bookings" class="m-link"><i data-lucide="plane" class="w-4 h-4 text-sky-600"></i>GCC &amp; NAVTTC</a>
       <a href="#studio" class="m-link"><i data-lucide="camera" class="w-4 h-4 text-violet-600"></i>Photo Studio</a>
-      <a href="#accessories" class="m-link"><i data-lucide="headphones" class="w-4 h-4 text-amber-600"></i>Mobile Accessories</a>
-      <a href="#phones" class="m-link"><i data-lucide="smartphone" class="w-4 h-4 text-blue-600"></i>Mobile Phones</a>
       <a href="#repair" class="m-link"><i data-lucide="wrench" class="w-4 h-4 text-rose-600"></i>Mobile Repair</a>
       <a href="packages.html" class="m-link"><i data-lucide="smartphone" class="w-4 h-4 text-green-600"></i>Mobile Packages</a>
+      <a href="#accessories" class="m-link"><i data-lucide="headphones" class="w-4 h-4 text-amber-600"></i>Accessories (Soon)</a>
+      <a href="#phones" class="m-link"><i data-lucide="smartphone" class="w-4 h-4 text-blue-600"></i>Phones (Soon)</a>
       <a href="#location" class="m-link"><i data-lucide="map-pin" class="w-4 h-4 text-teal-600"></i>Location</a>
       <button onclick="openServiceModal('General Inquiry')" class="btn btn-wa col-span-2 h-11 text-sm sm:hidden">Request Service <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
     </div>
@@ -508,84 +508,13 @@
     </div>
   </section>
 
-  <!-- ================= 05 · Mobile Accessories ================= -->
-  <section id="accessories" class="sec sec-acc">
-    <div class="sec-glow"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="sec-head">
-        <div class="reveal">
-          <span class="sec-tag"><span class="sec-num">05</span>Accessories Store</span>
-          <h2 class="sec-h2">Mobile Accessories</h2>
-          <p class="sec-sub">Original chargers, cables, earbuds, power banks &amp; protection. Shop Pickup or Rawalpindi COD.</p>
-        </div>
-        <div class="sec-aside reveal !p-2.5">
-          <div class="relative w-full">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-            <input id="product-search" type="text" placeholder="Search chargers, earbuds, cables..." class="field !rounded-xl !pl-11 !bg-white !border-transparent" />
-          </div>
-        </div>
-      </div>
-
-      <div id="category-filters" class="reveal flex flex-wrap gap-2.5 mb-10">
-        <button data-cat="All" class="cat-btn active"><i data-lucide="layout-grid" class="w-4 h-4"></i>All</button>
-        <button data-cat="Chargers" class="cat-btn"><i data-lucide="plug-zap" class="w-4 h-4"></i>Chargers</button>
-        <button data-cat="Cables" class="cat-btn"><i data-lucide="cable" class="w-4 h-4"></i>Cables</button>
-        <button data-cat="Audio" class="cat-btn"><i data-lucide="headphones" class="w-4 h-4"></i>Earbuds &amp; Audio</button>
-        <button data-cat="Power" class="cat-btn"><i data-lucide="battery-charging" class="w-4 h-4"></i>Power Banks</button>
-        <button data-cat="Protection" class="cat-btn"><i data-lucide="shield-check" class="w-4 h-4"></i>Cases &amp; Glass</button>
-      </div>
-
-      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- ================= 06 · Mobile Phones Store ================= -->
-  <section id="phones" class="sec sec-phones">
-    <div class="sec-glow"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="sec-head">
-        <div class="reveal">
-          <span class="sec-tag"><span class="sec-num">06</span>New &amp; PTA Approved Phones</span>
-          <h2 class="sec-h2">Mobile Phones for Sale</h2>
-          <p class="sec-sub">Box-packed new smartphones and verified PTA-approved used phones with shop warranty.</p>
-        </div>
-        <div class="sec-aside reveal !p-2.5">
-          <div class="relative w-full">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-            <input id="phone-search" type="text" placeholder="Search Samsung, iPhone, Redmi..." class="field !rounded-xl !pl-11 !bg-white !border-transparent" />
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-10">
-        <div id="phone-brand-filters" class="flex flex-wrap gap-2">
-          <button data-brand="All" class="phone-brand-btn cat-btn active">All Brands</button>
-          <button data-brand="Samsung" class="phone-brand-btn cat-btn">Samsung</button>
-          <button data-brand="iPhone" class="phone-brand-btn cat-btn">iPhone</button>
-          <button data-brand="Xiaomi" class="phone-brand-btn cat-btn">Xiaomi</button>
-          <button data-brand="Infinix" class="phone-brand-btn cat-btn">Infinix</button>
-          <button data-brand="Tecno" class="phone-brand-btn cat-btn">Tecno</button>
-          <button data-brand="Vivo" class="phone-brand-btn cat-btn">Vivo</button>
-        </div>
-
-        <div id="phone-cond-filters" class="flex flex-wrap gap-2">
-          <button data-cond="All" class="phone-cond-btn cat-btn active">All Conditions</button>
-          <button data-cond="Brand New" class="phone-cond-btn cat-btn">Brand New</button>
-          <button data-cond="Used · PTA Approved" class="phone-cond-btn cat-btn">Used · PTA</button>
-        </div>
-      </div>
-
-      <div id="phones-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- ================= 07 · Mobile Repair Services ================= -->
+  <!-- ================= 05 · Mobile Repair Services ================= -->
   <section id="repair" class="sec sec-repair">
     <div class="sec-glow"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
       <div class="sec-head">
         <div class="reveal">
-          <span class="sec-tag"><span class="sec-num">07</span>All Smartphone Repairs</span>
+          <span class="sec-tag"><span class="sec-num">05</span>All Smartphone Repairs</span>
           <h2 class="sec-h2">Complete Mobile Repair Services</h2>
           <p class="sec-sub">Fast, reliable &amp; professional solutions for all mobile brands — 100% customer satisfaction.</p>
         </div>
@@ -693,13 +622,13 @@
     </div>
   </section>
 
-  <!-- ================= 07 · Mobile Packages Preview ================= -->
+  <!-- ================= 06 · Mobile Packages Preview ================= -->
   <section id="packages" class="sec sec-packages !py-16">
     <div class="sec-glow"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
       <div class="sec-head !mb-10">
         <div class="reveal">
-          <span class="sec-tag"><span class="sec-num">07</span>Zong · Jazz · Ufone · ONIC</span>
+          <span class="sec-tag"><span class="sec-num">06</span>Zong · Jazz · Ufone · ONIC</span>
           <h2 class="sec-h2">Popular Mobile Packages</h2>
           <p class="sec-sub">Preview top monthly &amp; weekly bundles below, or open the full menu to browse all durations and prices.</p>
         </div>
@@ -719,13 +648,73 @@
     </div>
   </section>
 
-  <!-- ================= 08 · Location & Contact ================= -->
+  <!-- ================= 07 · Mobile Accessories (Coming Soon) ================= -->
+  <section id="accessories" class="sec sec-acc">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head !mb-8">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">07</span>Accessories Store</span>
+          <h2 class="sec-h2">Mobile Accessories</h2>
+          <p class="sec-sub">Original chargers, cables, earbuds, power banks &amp; protection accessories.</p>
+        </div>
+      </div>
+
+      <div class="reveal rounded-3xl border border-amber-200/80 bg-white/90 p-8 sm:p-10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-start gap-4 text-left">
+          <span class="icon-tile w-14 h-14 bg-amber-100 text-amber-700 shrink-0"><i data-lucide="headphones" class="w-6 h-6"></i></span>
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase tracking-wider mb-2">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> Coming Soon Online
+            </span>
+            <h3 class="font-display text-xl font-extrabold text-ink">Online Accessories Catalog Launching Soon</h3>
+            <p class="text-sm text-slate-600 mt-1 max-w-xl">We are finalizing our online accessories catalog with updated prices and warranty details. Visit our shop on Main Asghar Mall Road or message us on WhatsApp for available items.</p>
+          </div>
+        </div>
+        <button onclick="openServiceModal('Mobile Accessories Inquiry')" class="btn btn-acc px-6 py-3.5 text-sm shrink-0">
+          Inquire on WhatsApp <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 08 · Mobile Phones Store (Coming Soon) ================= -->
+  <section id="phones" class="sec sec-phones">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head !mb-8">
+        <div class="reveal">
+          <span class="sec-tag"><span class="sec-num">08</span>New &amp; PTA Approved Phones</span>
+          <h2 class="sec-h2">Mobile Phones for Sale</h2>
+          <p class="sec-sub">Box-packed new smartphones and verified PTA-approved used phones with shop warranty.</p>
+        </div>
+      </div>
+
+      <div class="reveal rounded-3xl border border-blue-200/80 bg-white/90 p-8 sm:p-10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-start gap-4 text-left">
+          <span class="icon-tile w-14 h-14 bg-blue-100 text-blue-700 shrink-0"><i data-lucide="smartphone" class="w-6 h-6"></i></span>
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold uppercase tracking-wider mb-2">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> Coming Soon Online
+            </span>
+            <h3 class="font-display text-xl font-extrabold text-ink">Mobile Phones Catalog Launching Soon</h3>
+            <p class="text-sm text-slate-600 mt-1 max-w-xl">Our latest box-packed and PTA-approved smartphone listings are being finalized. Visit our shop or ask on WhatsApp for today&rsquo;s available models and rates.</p>
+          </div>
+        </div>
+        <button onclick="openServiceModal('Mobile Phone Inquiry')" class="btn btn-acc px-6 py-3.5 text-sm shrink-0">
+          Inquire on WhatsApp <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 09 · Location & Contact ================= -->
   <section id="location" class="sec sec-loc">
     <div class="sec-glow"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
       <div class="sec-head">
         <div class="reveal">
-          <span class="sec-tag"><span class="sec-num">08</span>Visit Us</span>
+          <span class="sec-tag"><span class="sec-num">09</span>Visit Us</span>
           <h2 class="sec-h2">Visit Our Shop</h2>
           <p class="sec-sub">Main Asghar Mall Road, Opp. HBL Bank, Rawalpindi. Walk in for biometrics, or message us on WhatsApp first.</p>
         </div>
@@ -1161,6 +1150,6 @@
   </div>
 
   <script src="store.js?v=8"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

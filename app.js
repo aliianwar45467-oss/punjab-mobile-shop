@@ -199,10 +199,13 @@ function bindEvents() {
   });
 
   // Search input
-  document.getElementById("product-search").addEventListener("input", (e) => {
-    searchQuery = e.target.value.trim().toLowerCase();
-    renderProducts();
-  });
+  const productSearchEl = document.getElementById("product-search");
+  if (productSearchEl) {
+    productSearchEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+  }
 
   // Cart drawer controls
   document.getElementById("open-cart-btn").addEventListener("click", openCart);
@@ -405,6 +408,7 @@ function bindEvents() {
 
 function renderProducts() {
   const grid = document.getElementById("products-grid");
+  if (!grid) return;
   const filtered = PRODUCTS.filter((p) => {
     const matchesCat = activeCategory === "All" || p.category === activeCategory;
     const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
