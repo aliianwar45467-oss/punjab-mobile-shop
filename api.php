@@ -123,7 +123,7 @@ function isBotOrHostingCheck($ua, $isp = '') {
     if ($ua && preg_match('/bot|crawl|spider|headless|slurp|bingpreview|lighthouse|pagespeed|curl|wget|python|uptime|monitor|pingdom|ahrefs|semrush|mj12bot|yandex|baiduspider/i', $ua)) {
         return true;
     }
-    if ($isp && preg_match('/hostinger|amazon|google\s*cloud|microsoft|digitalocean|linode|vultr|hetzner|ovh/i', $isp)) {
+    if ($isp && preg_match('/hostinger|amazon|aws|google\s*(llc|cloud)|microsoft|azure|digitalocean|linode|vultr|hetzner|ovh|oracle|alibaba|tencent|contabo|fastly|akamai/i', $isp)) {
         return true;
     }
     return false;
