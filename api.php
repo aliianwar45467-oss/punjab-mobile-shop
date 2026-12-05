@@ -117,6 +117,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'all') {
     exit;
 }
 
+function isBotOrHostingCheck($ua, $isp = '') {
+    $ua = (string)$ua;
+    $isp = (string)$isp;
+    if ($ua && preg_match('/bot|crawl|spider|headless|slurp|bingpreview|lighthouse|pagespeed|curl|wget|python|uptime|monitor|pingdom|ahrefs|semrush|mj12bot|yandex|baiduspider/i', $ua)) {
+        return true;
+    }
+    if ($isp && preg_match('/hostinger|amazon|google\s*cloud|microsoft|digitalocean|linode|vultr|hetzner|ovh/i', $isp)) {
+        return true;
+    }
+    return false;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
     $t = loadDb($trafficFile);
     $now = time();
@@ -127,6 +139,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
     $liveList = [];
     $recentList = [];
     foreach ($visitors as $v) {
+        if (isBotOrHostingCheck('', $v['isp'] ?? '')) {
+            continue;
+        }
         $isLive = ($v['lastSeen'] ?? 0) >= $liveCutoff;
         $v['isLive'] = $isLive;
         $v['secondsAgo'] = max(0, $now - ($v['lastSeen'] ?? $now));
@@ -146,6 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
     $cityCounts = [];
     $pageCounts = [];
     $sourceCounts = [];
+    $deviceCounts = ['Mobile' => 0, 'Desktop' => 0];
     foreach ($recentList as $v) {
         $cityLabel = trim(($v['city'] ?? 'Unknown') . (!empty($v['country']) && $v['country'] !== 'Pakistan' ? ', ' . $v['country'] : ''));
         $cityCounts[$cityLabel] = ($cityCounts[$cityLabel] ?? 0) + 1;
@@ -153,10 +169,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
         $pageCounts[$pg] = ($pageCounts[$pg] ?? 0) + ($v['hits'] ?? 1);
         $src = $v['referrer'] ?? 'Direct';
         $sourceCounts[$src] = ($sourceCounts[$src] ?? 0) + 1;
+        $dev = $v['device'] ?? 'Desktop';
+        if (stripos($dev, 'Mobile') !== false) {
+            $deviceCounts['Mobile']++;
+        } else {
+            $deviceCounts['Desktop']++;
+        }
     }
     arsort($cityCounts);
     arsort($pageCounts);
     arsort($sourceCounts);
+
+    $actions = isset($t['actions']) && is_array($t['actions']) ? $t['actions'] : [];
+    arsort($actions);
+
+    $dailyTrend = [];
+    for ($i = 6; $i >= 0; $i--) {
+        $ts = $now + 5 * 3600 - ($i * 86400);
+        $dKey = gmdate('Y-m-d', $ts);
+        $dLabel = gmdate('d M', $ts);
+        $dEntry = $t['daily'][$dKey] ?? ['views' => 0, 'uniqueIds' => []];
+        $dailyTrend[] = [
+            'date' => $dKey,
+            'label' => $dLabel,
+            'views' => (int)($dEntry['views'] ?? 0),
+            'visitors' => is_array($dEntry['uniqueIds'] ?? null) ? count($dEntry['uniqueIds']) : 0
+        ];
+    }
 
     $todayStats = $t['daily'][$todayKey] ?? ['views' => 0, 'uniqueIds' => []];
     echo json_encode([
@@ -169,7 +208,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
         'visitors' => array_slice($recentList, 0, 80),
         'topCities' => array_slice($cityCounts, 0, 8, true),
         'topPages' => array_slice($pageCounts, 0, 6, true),
-        'topSources' => array_slice($sourceCounts, 0, 6, true)
+        'topSources' => array_slice($sourceCounts, 0, 6, true),
+        'topActions' => array_slice($actions, 0, 8, true),
+        'deviceSplit' => $deviceCounts,
+        'dailyTrend' => $dailyTrend
     ]);
     exit;
 }
@@ -183,6 +225,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($action === 'track') {
+        $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+        if (isBotOrHostingCheck($ua, '')) {
+            echo json_encode(['ok' => true, 'ignored' => 'bot']);
+            exit;
+        }
         $vid = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', $input['visitorId'] ?? ''), 0, 48);
         if (!$vid) {
             echo json_encode(['ok' => false, 'error' => 'Missing visitorId']);
@@ -194,6 +241,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $isNewView = !empty($input['isNewView']);
         $ip = getVisitorIp();
         $geo = lookupGeo($ip, $geoCacheFile);
+        if (isBotOrHostingCheck($ua, $geo['isp'] ?? '')) {
+            echo json_encode(['ok' => true, 'ignored' => 'host_check']);
+            exit;
+        }
         $now = time();
         $todayKey = gmdate('Y-m-d', $now + 5 * 3600);
 
@@ -255,6 +306,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             return $t;
         });
 
+        echo json_encode(['ok' => true]);
+        exit;
+    }
+
+    if ($action === 'track_action') {
+        $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+        if (isBotOrHostingCheck($ua, '')) {
+            echo json_encode(['ok' => true, 'ignored' => 'bot']);
+            exit;
+        }
+        $actName = trim(substr(strip_tags($input['action'] ?? ''), 0, 80));
+        if (!$actName) {
+            echo json_encode(['ok' => false, 'error' => 'Missing action']);
+            exit;
+        }
+        updateDb($trafficFile, function ($t) use ($actName) {
+            if (!isset($t['actions']) || !is_array($t['actions'])) $t['actions'] = [];
+            $t['actions'][$actName] = (int)($t['actions'][$actName] ?? 0) + 1;
+            return $t;
+        });
+        echo json_encode(['ok' => true]);
+        exit;
+    }
+
+    if ($action === 'clear_traffic') {
+        updateDb($trafficFile, function () {
+            return ['visitors' => [], 'daily' => [], 'actions' => [], 'totalViews' => 0];
+        });
         echo json_encode(['ok' => true]);
         exit;
     }

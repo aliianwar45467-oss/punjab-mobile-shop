@@ -469,6 +469,10 @@ window.initSearchableCityPicker = function ({ inputId, containerId, defaultValue
   if (typeof window === "undefined") return;
   const path = (window.location.pathname || "/").toLowerCase();
   if (path.includes("admin.html")) return;
+  const ua = navigator.userAgent || "";
+  if (navigator.webdriver || /bot|crawl|spider|headless|slurp|bingpreview|lighthouse|pagespeed|curl|wget|python/i.test(ua)) {
+    return;
+  }
 
   let vid = "";
   try {
@@ -540,5 +544,38 @@ window.initSearchableCityPicker = function ({ inputId, containerId, defaultValue
   }, 25000);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") sendPing(false);
+  });
+
+  window.trackSiteAction = (actionName) => {
+    if (!actionName) return;
+    try {
+      fetch("api.php?action=track_action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: actionName }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) {}
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, a");
+    if (!btn) return;
+    const onclickAttr = btn.getAttribute("onclick") || "";
+    const hrefAttr = btn.getAttribute("href") || "";
+    if (onclickAttr.includes("openServiceModal")) {
+      const m = onclickAttr.match(/openServiceModal\(['"]([^'"]+)['"]\)/);
+      if (m && m[1]) window.trackSiteAction(m[1]);
+    } else if (onclickAttr.includes("openDoorstepModal")) {
+      window.trackSiteAction("Doorstep Biometric Verification");
+    } else if (onclickAttr.includes("openRepairDoorstepModal")) {
+      window.trackSiteAction("Doorstep Mobile Repair");
+    } else if (onclickAttr.includes("openPrintModal")) {
+      window.trackSiteAction("Photo Studio / Print Order");
+    } else if (hrefAttr.includes("wa.me")) {
+      window.trackSiteAction("WhatsApp Direct Chat");
+    } else if (hrefAttr.includes("packages.html")) {
+      window.trackSiteAction("Mobile Packages");
+    }
   });
 })();

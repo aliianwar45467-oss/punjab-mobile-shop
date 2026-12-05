@@ -380,9 +380,14 @@
               </span>
               <span id="traffic-updated-at" class="text-xs text-slate-500">Auto-refreshes every 5s</span>
             </div>
-            <button onclick="fetchTraffic(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0b1623] text-xs font-bold transition">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Now
-            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="fetchTraffic(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0b1623] text-xs font-bold transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Now
+              </button>
+              <button onclick="clearTrafficData()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear Logs
+              </button>
+            </div>
           </div>
 
           <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -417,6 +422,21 @@
             <div class="admin-card p-5">
               <h3 class="font-display font-bold text-sm text-[#0b1623] mb-3">Traffic Sources</h3>
               <div id="tr-sources-list" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-5">
+            <div class="admin-card p-5">
+              <h3 class="font-display font-bold text-sm text-[#0b1623] mb-3">Last 7 Days Trend</h3>
+              <div id="tr-daily-chart" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div class="admin-card p-5">
+              <h3 class="font-display font-bold text-sm text-[#0b1623] mb-3">Most Clicked Services &amp; Actions</h3>
+              <div id="tr-actions-list" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div class="admin-card p-5">
+              <h3 class="font-display font-bold text-sm text-[#0b1623] mb-3">Device Breakdown</h3>
+              <div id="tr-devices-list" class="space-y-2.5 text-xs"></div>
             </div>
           </div>
 
@@ -731,7 +751,7 @@
   <!-- Toast -->
   <div id="admin-toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#0b1623] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg"></div>
 
-  <script src="store.js?v=9"></script>
-  <script src="admin.js?v=4"></script>
+  <script src="store.js?v=10"></script>
+  <script src="admin.js?v=5"></script>
 </body>
 </html>

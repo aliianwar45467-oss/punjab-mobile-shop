@@ -1011,6 +1011,29 @@ function renderTraffic(data) {
   renderTrafficBars("tr-cities-list", data.topCities, "No location data yet.");
   renderTrafficBars("tr-pages-list", data.topPages, "No page views yet.");
   renderTrafficBars("tr-sources-list", data.topSources, "No source data yet.");
+  renderTrafficBars("tr-actions-list", data.topActions, "No service clicks recorded yet.");
+  renderTrafficBars("tr-devices-list", data.deviceSplit, "No device data yet.");
+
+  const dailyEl = document.getElementById("tr-daily-chart");
+  if (dailyEl) {
+    const trend = data.dailyTrend || [];
+    const maxViews = Math.max(1, ...trend.map((d) => d.views || 0));
+    dailyEl.innerHTML = trend
+      .map((d) => {
+        const pct = d.views ? Math.max(8, Math.round((d.views / maxViews) * 100)) : 0;
+        return `
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-semibold text-[#0b1623]">${d.label}</span>
+              <span class="text-slate-600"><strong class="text-[#0b1623]">${d.views}</strong> views · ${d.visitors} visitors</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full bg-emerald-600" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      })
+      .join("");
+  }
 
   const tbody = document.getElementById("traffic-tbody");
   const visitors = data.visitors || [];
@@ -1053,6 +1076,24 @@ async function fetchTraffic(showToastOnDone) {
       if (showToastOnDone) showAdminToast("Live traffic refreshed.");
     }
   } catch (e) {}
+}
+
+async function clearTrafficData() {
+  if (!confirm("Clear all recorded traffic logs and start fresh?")) return;
+  try {
+    const res = await fetch("api.php?action=clear_traffic", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}"
+    });
+    const json = await res.json();
+    if (json && json.ok) {
+      showAdminToast("Traffic logs cleared.");
+      fetchTraffic(false);
+    }
+  } catch (e) {
+    showAdminToast("Could not clear traffic logs.");
+  }
 }
 
 setInterval(() => {
