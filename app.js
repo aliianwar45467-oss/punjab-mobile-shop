@@ -623,6 +623,7 @@ const SERVICE_FORM_CONFIGS = [
       "Send Money / Bank Transfer",
       "Mobile Load / Package",
       "Bill / Challan Payment",
+      "Dormancy Removal",
       "Account Biometric / Inquiry"
     ],
     detailsLabel: "Account No. / Amount & Details",
@@ -637,6 +638,7 @@ const SERVICE_FORM_CONFIGS = [
       "Send Money / Bank Transfer",
       "Mobile Load / Package",
       "Bill / Challan Payment",
+      "Dormancy Removal",
       "Account Biometric / Inquiry"
     ],
     detailsLabel: "Account No. / Amount & Details",
