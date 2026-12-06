@@ -542,23 +542,43 @@ function initWordToPdf() {
       const result = await window.mammoth.convertToHtml({ arrayBuffer: buf });
       sandbox = document.createElement("div");
       sandbox.style.cssText =
-        "position:fixed;left:-9999px;top:0;width:720px;padding:36px;background:#fff;color:#111;font-family:Arial,sans-serif;font-size:13px;line-height:1.6;";
-      sandbox.innerHTML = result.value || "<p>Empty document</p>";
+        "position:fixed;left:0;top:0;width:794px;padding:48px;background:#ffffff;color:#111827;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;z-index:-9999;pointer-events:none;";
+      sandbox.innerHTML = `<style>h1,h2,h3{font-weight:700;margin:12px 0 6px}p{margin:0 0 8px}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #cbd5e1;padding:6px;text-align:left}ul,ol{margin:6px 0 8px 20px}</style>${result.value || "<p>Empty document</p>"}`;
       document.body.appendChild(sandbox);
 
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ orientation: "p", unit: "pt", format: "a4" });
-      await pdf.html(sandbox, {
-        margin: [24, 24, 24, 24],
-        autoPaging: "text",
-        width: 547,
-        windowWidth: 720
+      const canvas = await window.html2canvas(sandbox, {
+        scale: 2,
+        backgroundColor: "#ffffff",
+        useCORS: true,
+        logging: false
       });
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4" });
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const imgW = pageW;
+      const imgH = (canvas.height * imgW) / canvas.width;
+      const imgData = canvas.toDataURL("image/jpeg", 0.94);
+
+      let heightLeft = imgH;
+      let position = 0;
+      pdf.addImage(imgData, "JPEG", 0, position, imgW, imgH);
+      heightLeft -= pageH;
+
+      while (heightLeft > 1) {
+        position = heightLeft - imgH;
+        pdf.addPage("a4", "p");
+        pdf.addImage(imgData, "JPEG", 0, position, imgW, imgH);
+        heightLeft -= pageH;
+      }
+
       const baseName = f.name.replace(/\.docx$/i, "");
       pdf.save(`${baseName}.pdf`);
       showToolsToast("Word converted to PDF!");
     } catch (err) {
-      showToolsToast("Could not convert this .docx file.");
+      console.error("Word to PDF error:", err);
+      showToolsToast("Could not convert this .docx file. Make sure it is a .docx (not .doc).");
     } finally {
       if (sandbox && sandbox.parentNode) sandbox.parentNode.removeChild(sandbox);
       btn.disabled = false;
@@ -587,23 +607,26 @@ function initPdfToWord() {
       return;
     }
     btn.disabled = true;
-    btn.textContent = "Extracting to Word...";
+    btn.textContent = "Converting to Word...";
     try {
       const buf = await f.arrayBuffer();
       const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
-      const { Document, Packer, Paragraph, TextRun } = window.docx;
+      const { Document, Packer, Paragraph, TextRun, ImageRun } = window.docx;
       const paragraphs = [];
 
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const content = await page.getTextContent();
+        let pageTextAdded = false;
         let currentLine = "";
         let lastY = null;
+
         for (const item of content.items) {
           const y = item.transform ? Math.round(item.transform[5]) : null;
           if (lastY !== null && y !== null && Math.abs(y - lastY) > 6) {
             if (currentLine.trim()) {
               paragraphs.push(new Paragraph({ children: [new TextRun(currentLine.trim())] }));
+              pageTextAdded = true;
             }
             currentLine = item.str;
           } else {
@@ -613,12 +636,35 @@ function initPdfToWord() {
         }
         if (currentLine.trim()) {
           paragraphs.push(new Paragraph({ children: [new TextRun(currentLine.trim())] }));
+          pageTextAdded = true;
         }
-      }
 
-      if (paragraphs.length === 0) {
-        showToolsToast("No selectable text found (this PDF may be a scanned image).");
-        return;
+        // Fallback for scanned/image-only PDFs: embed rendered page image into .docx
+        if (!pageTextAdded) {
+          const viewport = page.getViewport({ scale: 1.6 });
+          const canvas = document.createElement("canvas");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.9));
+          const imgBuf = await blob.arrayBuffer();
+          const targetW = 580;
+          const targetH = Math.round((canvas.height / canvas.width) * targetW);
+          paragraphs.push(
+            new Paragraph({
+              children: [
+                new ImageRun({
+                  data: imgBuf,
+                  transformation: { width: targetW, height: targetH },
+                  type: "jpg"
+                })
+              ]
+            })
+          );
+        }
       }
 
       const doc = new Document({ sections: [{ children: paragraphs }] });
@@ -627,7 +673,8 @@ function initPdfToWord() {
       downloadBlob(blob, `${baseName}.docx`);
       showToolsToast("Word (.docx) downloaded!");
     } catch (err) {
-      showToolsToast("Could not convert PDF to Word.");
+      console.error("PDF to Word error:", err);
+      showToolsToast("Could not convert PDF to Word. If it is password-locked, unlock it first.");
     } finally {
       btn.disabled = false;
       btn.innerHTML = `<i data-lucide="file-down" class="w-4 h-4"></i> Convert PDF to Word (.docx)`;
