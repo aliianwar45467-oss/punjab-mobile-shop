@@ -165,17 +165,17 @@ function initScrollEffects() {
   onScroll();
 }
 
-// Live open/closed status using Pakistan time (Mon–Sat, 9:00 AM – 9:30 PM)
+// Live open/closed status using Pakistan time (7 days a week, 9:00 AM – 9:30 PM)
 function setOpenStatus() {
   const pk = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Karachi" }));
   const mins = pk.getHours() * 60 + pk.getMinutes();
-  const open = pk.getDay() !== 0 && mins >= 540 && mins < 1290;
+  const open = mins >= 540 && mins < 1290;
   const dot = `<span class="live-dot inline-block w-2 h-2 rounded-full ${open ? "bg-[#00c389]" : "bg-rose-500"}"></span>`;
-  const text = open ? "Open now" : "Closed now";
+  const text = open ? "Open now" : "Closed";
   document.getElementById("open-status").innerHTML = `${dot}<span class="${open ? "text-[#7cf5c8]" : "text-rose-300"}">${text}</span>`;
   const pill = document.getElementById("hero-open-pill");
   if (!pill) return;
-  pill.innerHTML = `${dot}${open ? "Open now" : "Opens 9:00 AM"}`;
+  pill.innerHTML = `${dot}${open ? "Open now" : "Closed · Opens 9:00 AM"}`;
   if (!open) pill.classList.replace("text-[#7cf5c8]", "text-rose-300");
 }
 
