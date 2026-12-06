@@ -64,8 +64,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initMergePdf();
   initCompressImg();
   initUnlockPdf();
-  initWordToPdf();
-  initPdfToWord();
 });
 
 /* ---------------- 1. JPEG / Image to PDF ---------------- */
