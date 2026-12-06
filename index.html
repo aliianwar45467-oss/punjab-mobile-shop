@@ -64,24 +64,11 @@
   </div>
 
   <!-- Navbar -->
-  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/70 transition-shadow">
-    <div class="max-w-[1520px] mx-auto px-6 sm:px-8 h-[84px] flex items-center justify-between gap-2">
+  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[74px] flex items-center justify-between gap-4">
       <a href="#top" class="brand flex items-center shrink-0" aria-label="Punjab Mobile Shop home">
-        <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-14 sm:h-16 w-auto object-contain" />
+        <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-12 sm:h-14 w-auto object-contain" />
       </a>
-
-      <nav class="hidden min-[1480px]:flex items-center gap-0.5 p-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 whitespace-nowrap" aria-label="Main">
-        <a href="#nadra" class="nav-link">e-Sahulat</a>
-        <a href="#wallets" class="nav-link">Easypaisa &amp; JazzCash</a>
-        <a href="#bookings" class="nav-link">GCC &amp; NAVTTC</a>
-        <a href="#studio" class="nav-link">Photo Studio</a>
-        <a href="tools.html" class="nav-link">PDF Tools</a>
-        <a href="#repair" class="nav-link">Mobile Repair</a>
-        <a href="packages.html" class="nav-link">Mobile Packages</a>
-        <a href="#accessories" class="nav-link">Accessories <span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Soon</span></a>
-        <a href="#phones" class="nav-link">Phones <span class="ml-1 px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">Soon</span></a>
-        <a href="#location" class="nav-link">Location</a>
-      </nav>
 
       <div class="flex items-center gap-2.5 shrink-0">
         <button id="open-cart-btn" class="relative h-11 min-w-[44px] px-4 inline-flex items-center justify-center gap-2 rounded-full bg-slate-100 hover:bg-slate-200 text-ink text-sm font-bold transition" aria-label="Open cart">
@@ -91,14 +78,30 @@
         <button onclick="openServiceModal('General Inquiry')" class="btn btn-wa hidden sm:inline-flex h-11 px-5 text-sm whitespace-nowrap">
           Request Service <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
-        <button id="mobile-menu-btn" class="min-[1480px]:hidden w-11 h-11 inline-flex items-center justify-center rounded-full text-ink hover:bg-slate-100" aria-label="Toggle menu">
+        <button id="mobile-menu-btn" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full text-ink hover:bg-slate-100" aria-label="Toggle menu">
           <i data-lucide="menu" class="w-6 h-6"></i>
         </button>
       </div>
     </div>
 
+    <!-- Desktop Quick-Access Service Strip (Two-Row Color-Coded Pills) -->
+    <div class="hidden lg:block border-t border-slate-100 bg-slate-50/80">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-center gap-2" aria-label="Main">
+        <a href="#nadra" class="nav-link nav-pill"><i data-lucide="fingerprint" class="w-3.5 h-3.5 text-emerald-600"></i>e-Sahulat</a>
+        <a href="#wallets" class="nav-link nav-pill"><i data-lucide="wallet" class="w-3.5 h-3.5 text-red-600"></i>Easypaisa &amp; JazzCash</a>
+        <a href="#bookings" class="nav-link nav-pill"><i data-lucide="plane" class="w-3.5 h-3.5 text-sky-600"></i>GCC &amp; NAVTTC</a>
+        <a href="#studio" class="nav-link nav-pill"><i data-lucide="camera" class="w-3.5 h-3.5 text-violet-600"></i>Photo Studio</a>
+        <a href="tools.html" class="nav-link nav-pill"><i data-lucide="file-text" class="w-3.5 h-3.5 text-indigo-600"></i>PDF Tools</a>
+        <a href="#repair" class="nav-link nav-pill"><i data-lucide="wrench" class="w-3.5 h-3.5 text-rose-600"></i>Mobile Repair</a>
+        <a href="packages.html" class="nav-link nav-pill"><i data-lucide="smartphone" class="w-3.5 h-3.5 text-green-600"></i>Mobile Packages</a>
+        <a href="#accessories" class="nav-link nav-pill"><i data-lucide="headphones" class="w-3.5 h-3.5 text-amber-600"></i>Accessories <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Soon</span></a>
+        <a href="#phones" class="nav-link nav-pill"><i data-lucide="smartphone" class="w-3.5 h-3.5 text-blue-600"></i>Phones <span class="px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">Soon</span></a>
+        <a href="#location" class="nav-link nav-pill"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-600"></i>Location</a>
+      </nav>
+    </div>
+
     <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden min-[1480px]:hidden border-t border-slate-200 bg-white px-4 py-4 grid grid-cols-2 gap-2 text-sm font-semibold">
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 grid grid-cols-2 gap-2 text-sm font-semibold">
       <a href="#nadra" class="m-link"><i data-lucide="fingerprint" class="w-4 h-4 text-emerald-600"></i>e-Sahulat</a>
       <a href="#wallets" class="m-link"><i data-lucide="wallet" class="w-4 h-4 text-red-600"></i>Easypaisa &amp; JazzCash</a>
       <a href="#bookings" class="m-link"><i data-lucide="plane" class="w-4 h-4 text-sky-600"></i>GCC &amp; NAVTTC</a>
