@@ -181,6 +181,55 @@ function setOpenStatus() {
 
 /* ---------------- Events ---------------- */
 
+let selectedPrintFiles = [];
+const MAX_PRINT_FILES = 10;
+
+function formatFileSize(bytes) {
+  if (!bytes) return "0 KB";
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function escapePrintHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function renderPrintFilesList() {
+  const label = document.getElementById("print-file-label");
+  const listEl = document.getElementById("print-files-list");
+  if (label) {
+    label.textContent =
+      selectedPrintFiles.length === 0
+        ? "Choose documents or photos (multiple allowed)"
+        : `+ Add more files (${selectedPrintFiles.length}/${MAX_PRINT_FILES} selected)`;
+  }
+  if (!listEl) return;
+  if (selectedPrintFiles.length === 0) {
+    listEl.innerHTML = "";
+    listEl.classList.add("hidden");
+    return;
+  }
+  listEl.classList.remove("hidden");
+  listEl.innerHTML = selectedPrintFiles
+    .map(
+      (f, idx) => `
+      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+        <div class="min-w-0 flex items-center gap-2">
+          <span class="font-bold text-violet-600 shrink-0">${idx + 1}.</span>
+          <span class="font-semibold text-slate-800 truncate">${escapePrintHtml(f.name)}</span>
+          <span class="text-[11px] text-slate-400 shrink-0">(${formatFileSize(f.size)})</span>
+        </div>
+        <button type="button" onclick="removePrintFile(${idx})" class="w-6 h-6 rounded-full hover:bg-rose-100 text-slate-400 hover:text-rose-600 flex items-center justify-center shrink-0 font-bold" aria-label="Remove file">&times;</button>
+      </div>`
+    )
+    .join("");
+}
+
+function removePrintFile(index) {
+  selectedPrintFiles.splice(index, 1);
+  renderPrintFilesList();
+}
+
 function bindEvents() {
   // Mobile nav toggle
   const mobileBtn = document.getElementById("mobile-menu-btn");
@@ -244,16 +293,28 @@ function bindEvents() {
     }
   });
 
-  // Show chosen file name(s) in the upload box
+  // Append chosen file(s) from any folder without overwriting previous picks
   document.getElementById("print-file").addEventListener("change", (e) => {
-    const files = Array.from(e.target.files || []);
-    const label = document.getElementById("print-file-label");
-    if (files.length === 0) {
-      label.textContent = "Choose documents or photos (multiple allowed)";
-    } else if (files.length === 1) {
-      label.textContent = files[0].name;
-    } else {
-      label.textContent = `${files.length} files selected (${files.map((f) => f.name).join(", ")})`;
+    const incoming = Array.from(e.target.files || []);
+    let skippedLimit = false;
+    for (const file of incoming) {
+      const isDuplicate = selectedPrintFiles.some(
+        (existing) =>
+          existing.name === file.name &&
+          existing.size === file.size &&
+          existing.lastModified === file.lastModified
+      );
+      if (isDuplicate) continue;
+      if (selectedPrintFiles.length >= MAX_PRINT_FILES) {
+        skippedLimit = true;
+        break;
+      }
+      selectedPrintFiles.push(file);
+    }
+    e.target.value = "";
+    renderPrintFilesList();
+    if (skippedLimit) {
+      showToast(`Maximum ${MAX_PRINT_FILES} files allowed per order.`);
     }
   });
 
@@ -319,8 +380,7 @@ function bindEvents() {
   // Print order form (Option A: multiple real file uploads + download links)
   document.getElementById("print-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const fileInput = document.getElementById("print-file");
-    const chosenFiles = Array.from(fileInput.files || []);
+    const chosenFiles = [...selectedPrintFiles];
     const fileNameSummary = chosenFiles.length
       ? chosenFiles.map((f) => f.name).join(", ")
       : "No file selected";
@@ -914,10 +974,10 @@ function closeModal(id) {
   if (id === "print-modal") {
     const form = document.getElementById("print-form");
     const fileInput = document.getElementById("print-file");
-    const label = document.getElementById("print-file-label");
+    selectedPrintFiles = [];
     if (form) form.reset();
     if (fileInput) fileInput.value = "";
-    if (label) label.textContent = "Choose documents or photos (multiple allowed)";
+    renderPrintFilesList();
   }
 }
 
