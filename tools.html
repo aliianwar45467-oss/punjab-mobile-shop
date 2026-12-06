@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free PDF &amp; Photo Tools — Punjab Mobile Shop</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <meta name="description" content="Free online PDF & Image tools by Punjab Mobile Shop: JPEG to PDF, PDF to JPEG, Merge PDF, Unlock PDF, Compress Picture in KB/MB, Word to PDF, and PDF to Word." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#070d1a",
+            paper: "#f5f4ef",
+            saffron: "#ffb703"
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            display: ['"Sora"', '"Plus Jakarta Sans"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="text-slate-800 antialiased bg-[#f7f6fb]">
+
+  <!-- Top Info Bar -->
+  <div class="bg-ink text-slate-300 text-xs py-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#00c389]"></i>Main Asghar Mall Road, Opp. HBL Bank, Rawalpindi</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/923365202011" target="_blank" rel="noopener" class="hover:text-[#00c389] transition font-semibold flex items-center gap-1.5">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-[#25d366]"></i>+92 336 520 2011
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+      <a href="index.html" class="brand flex items-center shrink-0" aria-label="Punjab Mobile Shop home">
+        <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-12 sm:h-14 w-auto object-contain" />
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <a href="index.html#studio" class="btn btn-acc h-10 px-4 text-xs sm:text-sm">
+          <i data-lucide="printer" class="w-4 h-4"></i> Print at Our Shop
+        </a>
+        <a href="index.html" class="h-10 px-4 rounded-full bg-slate-100 hover:bg-slate-200 text-ink text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-ink via-[#121936] to-[#23144a] text-white py-12 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/20 border border-violet-400/30 text-violet-200 text-xs font-bold mb-4">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 100% Free &amp; Private — Runs Directly in Your Browser
+      </span>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Free PDF &amp; Photo Converter Tools</h1>
+      <p class="text-slate-300 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+        Convert images to PDF, extract pages from PDF to JPEG, merge PDFs, unlock password-protected PDFs, compress photos in KB/MB, and convert Word documents. No sign-up, no limits.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tools Tabs + Workspace -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <!-- Tool Selector Grid -->
+    <div id="tool-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+      <button data-tool="img2pdf" class="tool-tab active flex flex-col items-center gap-1.5 p-3.5 rounded-2xl border-2 border-violet-600 bg-violet-50 text-violet-900 text-xs font-bold text-center transition">
+        <i data-lucide="image" class="w-5 h-5 text-violet-600"></i>
+        <span>JPEG to PDF</span>
+      </button>
+      <button data-tool="pdf2img" class="tool-tab flex flex-col items-center gap-1.5 p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-violet-300 text-slate-700 text-xs font-bold text-center transition">
+        <i data-lucide="file-image" class="w-5 h-5 text-sky-600"></i>
+        <span>PDF to JPEG</span>
+      </button>
+      <button data-tool="merge" class="tool-tab flex flex-col items-center gap-1.5 p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-violet-300 text-slate-700 text-xs font-bold text-center transition">
+        <i data-lucide="files" class="w-5 h-5 text-emerald-600"></i>
+        <span>Merge PDF</span>
+      </button>
+      <button data-tool="compress" class="tool-tab flex flex-col items-center gap-1.5 p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-violet-300 text-slate-700 text-xs font-bold text-center transition">
+        <i data-lucide="minimize-2" class="w-5 h-5 text-amber-600"></i>
+        <span>Reduce Pic Size</span>
+      </button>
+      <button data-tool="unlock" class="tool-tab flex flex-col items-center gap-1.5 p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-violet-300 text-slate-700 text-xs font-bold text-center transition">
+        <i data-lucide="unlock" class="w-5 h-5 text-rose-600"></i>
+        <span>Unlock PDF</span>
+      </button>
+      <button data-tool="word2pdf" class="tool-tab flex flex-col items-center gap-1.5 p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-violet-300 text-slate-700 text-xs font-bold text-center transition">
+        <i data-lucide="file-text" class="w-5 h-5 text-indigo-600"></i>
+        <span>Word to PDF</span>
+      </button>
+      <button data-tool="pdf2word" class="tool-tab flex flex-col items-center gap-1.5 p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-violet-300 text-slate-700 text-xs font-bold text-center transition">
+        <i data-lucide="file-type" class="w-5 h-5 text-blue-600"></i>
+        <span>PDF to Word</span>
+      </button>
+    </div>
+
+    <!-- Panel 1: JPEG / Image to PDF -->
+    <section id="panel-img2pdf" class="tool-panel bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+      <div>
+        <h2 class="font-display text-xl font-extrabold text-ink">JPEG / Image to PDF Converter</h2>
+        <p class="text-xs text-slate-500 mt-1">Select one or more JPG, PNG, or WebP images (even from different folders) and combine them into one PDF.</p>
+      </div>
+      <label class="flex flex-col items-center justify-center gap-2 p-7 rounded-2xl border-2 border-dashed border-violet-200 bg-violet-50/50 hover:bg-violet-50 hover:border-violet-400 cursor-pointer transition text-center">
+        <i data-lucide="upload" class="w-7 h-7 text-violet-600"></i>
+        <span class="text-sm font-bold text-violet-800">Click to add images (JPG, PNG, WebP)</span>
+        <span class="text-xs text-slate-500">You can add more images multiple times before converting</span>
+        <input id="i2p-input" type="file" multiple accept="image/jpeg,image/png,image/webp" class="sr-only" />
+      </label>
+      <div id="i2p-list" class="hidden space-y-2 max-h-52 overflow-y-auto"></div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Page Size</label>
+          <select id="i2p-size" class="field">
+            <option value="a4">A4 (Standard Print)</option>
+            <option value="fit">Fit to Image Size</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Orientation (for A4)</label>
+          <select id="i2p-orient" class="field">
+            <option value="auto">Auto (Match each image)</option>
+            <option value="p">Portrait</option>
+            <option value="l">Landscape</option>
+          </select>
+        </div>
+      </div>
+      <button id="i2p-btn" class="btn w-full py-3.5 text-sm bg-violet-600 hover:bg-violet-700 text-white justify-center">
+        <i data-lucide="file-down" class="w-4 h-4"></i> Convert &amp; Download PDF
+      </button>
+    </section>
+
+    <!-- Panel 2: PDF to JPEG -->
+    <section id="panel-pdf2img" class="tool-panel hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+      <div>
+        <h2 class="font-display text-xl font-extrabold text-ink">PDF to JPEG Converter</h2>
+        <p class="text-xs text-slate-500 mt-1">Convert every page of your PDF into high-quality JPEG images. Download individual pages or all pages in a ZIP file.</p>
+      </div>
+      <label class="flex flex-col items-center justify-center gap-2 p-7 rounded-2xl border-2 border-dashed border-sky-200 bg-sky-50/50 hover:bg-sky-50 hover:border-sky-400 cursor-pointer transition text-center">
+        <i data-lucide="file-up" class="w-7 h-7 text-sky-600"></i>
+        <span id="p2i-label" class="text-sm font-bold text-sky-900">Choose a PDF file</span>
+        <input id="p2i-input" type="file" accept="application/pdf,.pdf" class="sr-only" />
+      </label>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="p2i-btn" class="btn px-6 py-3 text-sm bg-sky-600 hover:bg-sky-700 text-white">
+          <i data-lucide="image" class="w-4 h-4"></i> Convert Pages to JPEG
+        </button>
+        <button id="p2i-zip-btn" class="hidden btn px-6 py-3 text-sm bg-ink hover:bg-slate-800 text-white">
+          <i data-lucide="archive" class="w-4 h-4"></i> Download All (ZIP)
+        </button>
+      </div>
+      <div id="p2i-results" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Panel 3: Merge PDF -->
+    <section id="panel-merge" class="tool-panel hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+      <div>
+        <h2 class="font-display text-xl font-extrabold text-ink">Merge Multiple PDFs</h2>
+        <p class="text-xs text-slate-500 mt-1">Select 2 or more PDF files, arrange their order, and combine them into a single PDF document.</p>
+      </div>
+      <label class="flex flex-col items-center justify-center gap-2 p-7 rounded-2xl border-2 border-dashed border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50 hover:border-emerald-400 cursor-pointer transition text-center">
+        <i data-lucide="files" class="w-7 h-7 text-emerald-600"></i>
+        <span class="text-sm font-bold text-emerald-900">Click to add PDF files</span>
+        <span class="text-xs text-slate-500">You can add PDFs from multiple folders</span>
+        <input id="merge-input" type="file" multiple accept="application/pdf,.pdf" class="sr-only" />
+      </label>
+      <div id="merge-list" class="hidden space-y-2 max-h-56 overflow-y-auto"></div>
+      <button id="merge-btn" class="btn w-full py-3.5 text-sm bg-emerald-600 hover:bg-emerald-700 text-white justify-center">
+        <i data-lucide="merge" class="w-4 h-4"></i> Merge &amp; Download PDF
+      </button>
+    </section>
+
+    <!-- Panel 4: Reduce Picture Size (KB / MB) -->
+    <section id="panel-compress" class="tool-panel hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+      <div>
+        <h2 class="font-display text-xl font-extrabold text-ink">Picture Size Reducer (KB / MB)</h2>
+        <p class="text-xs text-slate-500 mt-1">Compress JPG, PNG, or WebP photos to an exact target size (ideal for online job, NADRA, visa &amp; university forms).</p>
+      </div>
+      <label class="flex flex-col items-center justify-center gap-2 p-7 rounded-2xl border-2 border-dashed border-amber-200 bg-amber-50/50 hover:bg-amber-50 hover:border-amber-400 cursor-pointer transition text-center">
+        <i data-lucide="image" class="w-7 h-7 text-amber-600"></i>
+        <span id="cmp-label" class="text-sm font-bold text-amber-900">Choose a picture to compress</span>
+        <input id="cmp-input" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" />
+      </label>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Target File Size</label>
+          <select id="cmp-target" class="field">
+            <option value="50">Under 50 KB</option>
+            <option value="100" selected>Under 100 KB</option>
+            <option value="200">Under 200 KB</option>
+            <option value="500">Under 500 KB</option>
+            <option value="1024">Under 1 MB (1024 KB)</option>
+            <option value="custom">Custom KB</option>
+          </select>
+        </div>
+        <div id="cmp-custom-wrap" class="hidden">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Custom Max Size (KB)</label>
+          <input id="cmp-custom-kb" type="number" min="10" max="10240" value="150" class="field" />
+        </div>
+      </div>
+      <button id="cmp-btn" class="btn w-full py-3.5 text-sm bg-amber-500 hover:bg-amber-600 text-ink justify-center">
+        <i data-lucide="minimize-2" class="w-4 h-4"></i> Compress &amp; Preview
+      </button>
+      <div id="cmp-result" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-xs space-y-1">
+          <div class="font-bold text-emerald-900">Compressed Ready!</div>
+          <div id="cmp-stats" class="text-emerald-800"></div>
+        </div>
+        <a id="cmp-download" download="compressed.jpg" class="btn px-5 py-2.5 text-xs bg-emerald-600 hover:bg-emerald-700 text-white shrink-0">
+          <i data-lucide="download" class="w-4 h-4"></i> Download Image
+        </a>
+      </div>
+    </section>
+
+    <!-- Panel 5: Unlock PDF -->
+    <section id="panel-unlock" class="tool-panel hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+      <div>
+        <h2 class="font-display text-xl font-extrabold text-ink">Unlock Password-Protected PDF</h2>
+        <p class="text-xs text-slate-500 mt-1">Enter the current password of your PDF (e.g., bank statement or NADRA document) to save an unlocked copy without a password.</p>
+      </div>
+      <label class="flex flex-col items-center justify-center gap-2 p-7 rounded-2xl border-2 border-dashed border-rose-200 bg-rose-50/50 hover:bg-rose-50 hover:border-rose-400 cursor-pointer transition text-center">
+        <i data-lucide="lock" class="w-7 h-7 text-rose-600"></i>
+        <span id="ulk-label" class="text-sm font-bold text-rose-900">Choose a password-protected PDF</span>
+        <input id="ulk-input" type="file" accept="application/pdf,.pdf" class="sr-only" />
+      </label>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Current PDF Password *</label>
+        <input id="ulk-pass" type="password" placeholder="Enter the PDF's current password" class="field" />
+      </div>
+      <button id="ulk-btn" class="btn w-full py-3.5 text-sm bg-rose-600 hover:bg-rose-700 text-white justify-center">
+        <i data-lucide="unlock" class="w-4 h-4"></i> Unlock &amp; Download PDF
+      </button>
+    </section>
+
+    <!-- Panel 6: Word to PDF -->
+    <section id="panel-word2pdf" class="tool-panel hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+      <div>
+        <h2 class="font-display text-xl font-extrabold text-ink">Word (.docx) to PDF Converter</h2>
+        <p class="text-xs text-slate-500 mt-1">Convert standard Word (<code>.docx</code>) documents to PDF directly in your browser. <em>Best for standard text documents, letters &amp; CVs.</em></p>
+      </div>
+      <label class="flex flex-col items-center justify-center gap-2 p-7 rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50/50 hover:bg-indigo-50 hover:border-indigo-400 cursor-pointer transition text-center">
+        <i data-lucide="file-text" class="w-7 h-7 text-indigo-600"></i>
+        <span id="w2p-label" class="text-sm font-bold text-indigo-900">Choose a Word (.docx) file</span>
+        <input id="w2p-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr-only" />
+      </label>
+      <button id="w2p-btn" class="btn w-full py-3.5 text-sm bg-indigo-600 hover:bg-indigo-700 text-white justify-center">
+        <i data-lucide="file-down" class="w-4 h-4"></i> Convert Word to PDF
+      </button>
+    </section>
+
+    <!-- Panel 7: PDF to Word -->
+    <section id="panel-pdf2word" class="tool-panel hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+      <div>
+        <h2 class="font-display text-xl font-extrabold text-ink">PDF to Word (.docx) Converter</h2>
+        <p class="text-xs text-slate-500 mt-1">Extract text from a text-based PDF into an editable Word (<code>.docx</code>) file. <em>Note: Scanned image PDFs cannot be extracted as editable text without OCR.</em></p>
+      </div>
+      <label class="flex flex-col items-center justify-center gap-2 p-7 rounded-2xl border-2 border-dashed border-blue-200 bg-blue-50/50 hover:bg-blue-50 hover:border-blue-400 cursor-pointer transition text-center">
+        <i data-lucide="file-type" class="w-7 h-7 text-blue-600"></i>
+        <span id="p2w-label" class="text-sm font-bold text-blue-900">Choose a PDF file</span>
+        <input id="p2w-input" type="file" accept="application/pdf,.pdf" class="sr-only" />
+      </label>
+      <button id="p2w-btn" class="btn w-full py-3.5 text-sm bg-blue-600 hover:bg-blue-700 text-white justify-center">
+        <i data-lucide="file-down" class="w-4 h-4"></i> Convert PDF to Word (.docx)
+      </button>
+    </section>
+
+    <!-- Shop Print CTA -->
+    <div class="rounded-3xl bg-gradient-to-r from-violet-600 to-indigo-700 text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+      <div>
+        <h3 class="font-display text-lg sm:text-xl font-extrabold">Need This Printed or Laminated?</h3>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">Upload your converted file to Punjab Mobile Shop and pick up ready B&amp;W, Color, or Photo prints at the counter.</p>
+      </div>
+      <a href="index.html#studio" class="btn px-6 py-3.5 text-sm bg-white text-ink hover:bg-slate-100 shrink-0">
+        <i data-lucide="printer" class="w-4 h-4"></i> Go to Print Studio
+      </a>
+    </div>
+  </main>
+
+  <div id="tools-toast" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg"></div>
+
+  <!-- Client-side Open-Source Libraries (100% Free) -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
+  <script src="store.js?v=10"></script>
+  <script src="tools.js?v=1"></script>
+</body>
+</html>
