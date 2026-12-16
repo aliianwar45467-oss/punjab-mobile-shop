@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Accessories Store — Chargers, Earbuds &amp; Cables | Punjab Mobile Shop</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <meta name="description" content="Shop original mobile chargers, fast cables, wireless earbuds, power banks, and tempered glass at Punjab Mobile Shop, Rawalpindi." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#070d1a",
+            paper: "#f5f4ef",
+            saffron: "#ffb703"
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            display: ['"Sora"', '"Plus Jakarta Sans"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="text-slate-800 antialiased bg-[#fffdf7]">
+
+  <!-- Top Info Bar -->
+  <div class="bg-ink text-slate-300 text-xs py-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#00c389]"></i>Main Asghar Mall Road, Opp. HBL Bank, Rawalpindi</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/923365202011" target="_blank" rel="noopener" class="hover:text-[#00c389] transition font-semibold flex items-center gap-1.5">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-[#25d366]"></i>+92 336 520 2011
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+      <a href="index.html" class="brand flex items-center shrink-0" aria-label="Punjab Mobile Shop home">
+        <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-12 sm:h-14 w-auto object-contain" />
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <a href="checkout.html" class="relative h-10 px-4 inline-flex items-center gap-2 rounded-full bg-[#00c389] hover:bg-[#00b07b] text-ink text-xs sm:text-sm font-extrabold transition">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Checkout</span>
+          <span id="acc-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-ink text-white text-[11px] font-bold">0</span>
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-ink text-xs sm:text-sm font-bold transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Accessories Catalog -->
+  <main class="sec sec-acc !py-10 min-h-[calc(100vh-120px)]">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head !mb-8">
+        <div>
+          <span class="sec-tag"><span class="sec-num">STORE</span>Genuine Accessories</span>
+          <h1 class="sec-h2">Mobile Accessories Store</h1>
+          <p class="sec-sub">Original fast chargers, braided cables, wireless earbuds, power banks &amp; tempered glass. Shop Pickup or Cash on Delivery across Pakistan.</p>
+        </div>
+        <div class="sec-aside !p-2.5">
+          <div class="relative w-full">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input id="acc-search" type="text" placeholder="Search chargers, earbuds, cables..." class="field !rounded-xl !pl-11 !bg-white !border-transparent" />
+          </div>
+        </div>
+      </div>
+
+      <div id="acc-category-filters" class="flex flex-wrap gap-2.5 mb-8">
+        <button data-cat="All" class="acc-cat-btn cat-btn active"><i data-lucide="layout-grid" class="w-4 h-4"></i>All</button>
+        <button data-cat="Chargers" class="acc-cat-btn cat-btn"><i data-lucide="plug-zap" class="w-4 h-4"></i>Chargers</button>
+        <button data-cat="Cables" class="acc-cat-btn cat-btn"><i data-lucide="cable" class="w-4 h-4"></i>Cables</button>
+        <button data-cat="Audio" class="acc-cat-btn cat-btn"><i data-lucide="headphones" class="w-4 h-4"></i>Earbuds &amp; Audio</button>
+        <button data-cat="Power" class="acc-cat-btn cat-btn"><i data-lucide="battery-charging" class="w-4 h-4"></i>Power Banks</button>
+        <button data-cat="Protection" class="acc-cat-btn cat-btn"><i data-lucide="shield-check" class="w-4 h-4"></i>Cases &amp; Glass</button>
+      </div>
+
+      <div id="accessories-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </main>
+
+  <footer class="bg-ink text-slate-400 text-xs py-6 px-4 text-center">
+    © <span id="year"></span> Punjab Mobile Shop — Main Asghar Mall Road, Rawalpindi.
+  </footer>
+
+  <div id="acc-toast" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg"></div>
+
+  <script src="store.js?v=11"></script>
+  <script src="accessories.js?v=1"></script>
+</body>
+</html>

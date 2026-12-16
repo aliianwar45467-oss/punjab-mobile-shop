@@ -296,7 +296,7 @@ function switchTab(tab) {
     overview: "Home",
     traffic: "Live Traffic",
     orders: "Orders",
-    products: "Products",
+    products: "Mobile Accessories",
     phones: "Mobile Phones",
     packages: "Mobile Packages",
     services: "Service Requests",

@@ -487,6 +487,9 @@ window.initSearchableCityPicker = function ({ inputId, containerId, defaultValue
 
   const getPageLabel = () => {
     if (path.includes("packages.html")) return "Mobile Packages";
+    if (path.includes("accessories.html")) return "Mobile Accessories";
+    if (path.includes("phones.html")) return "Mobile Phones";
+    if (path.includes("tools.html")) return "PDF Tools";
     if (path.includes("checkout.html")) return "Checkout";
     if (path === "/" || path.includes("index.html")) return "Home";
     return path.replace(/^\//, "") || "Home";

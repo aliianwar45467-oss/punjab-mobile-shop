@@ -38,6 +38,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProducts();
   renderPhones();
   renderFeaturedPackages();
+  renderFeaturedAccessories();
+  renderFeaturedPhones();
   if (window.PMSStore) PMSStore.saveCart(cart);
   updateCartUI();
   bindEvents();
@@ -53,6 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
     renderProducts();
     renderPhones();
     renderFeaturedPackages();
+    renderFeaturedAccessories();
+    renderFeaturedPhones();
     icons();
   });
 });
@@ -1176,6 +1180,64 @@ function renderFeaturedPackages() {
       </div>`;
     })
     .join("");
+}
+
+/* ---------------- Featured Accessories & Phones Preview (Homepage) ---------------- */
+
+function renderFeaturedAccessories() {
+  const grid = document.getElementById("featured-accessories-grid");
+  if (!grid || !window.PMSStore) return;
+  const items = PMSStore.getProducts().slice(0, 3);
+  grid.innerHTML = items
+    .map(
+      (p) => `
+      <a href="accessories.html" class="card p-5 flex flex-col justify-between hover:border-amber-300 transition">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="icon-tile w-10 h-10" style="background:${p.tint || "#fff4d6"};color:${p.color || "#f59e0b"}">
+              <i data-lucide="${p.icon || "package"}" class="w-5 h-5"></i>
+            </span>
+            ${p.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold">${p.badge}</span>` : ""}
+          </div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1">${p.category}</div>
+          <h3 class="font-display font-bold text-base text-ink leading-snug">${p.name}</h3>
+          <div class="text-xs text-slate-500 mt-2">${p.warranty || "Shop Warranty"}</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] font-semibold text-slate-400">View &amp; Order</span>
+          <span class="font-display text-xl font-extrabold text-ink">Rs. ${Number(p.price).toLocaleString()}</span>
+        </div>
+      </a>`
+    )
+    .join("");
+  icons();
+}
+
+function renderFeaturedPhones() {
+  const grid = document.getElementById("featured-phones-grid");
+  if (!grid || !window.PMSStore) return;
+  const items = PMSStore.getPhones().slice(0, 3);
+  grid.innerHTML = items
+    .map(
+      (ph) => `
+      <a href="phones.html" class="card p-5 flex flex-col justify-between hover:border-blue-300 transition">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="icon-tile w-10 h-10 bg-blue-50 text-blue-600"><i data-lucide="smartphone" class="w-5 h-5"></i></span>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[11px] font-bold">${ph.condition}</span>
+          </div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">${ph.brand}</div>
+          <h3 class="font-display font-bold text-base text-ink leading-snug">${ph.name}</h3>
+          <div class="text-xs text-slate-500 mt-2 line-clamp-2">${ph.specs || ""}</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] font-semibold text-slate-400">View Details</span>
+          <span class="font-display text-xl font-extrabold text-ink">Rs. ${Number(ph.price).toLocaleString()}</span>
+        </div>
+      </a>`
+    )
+    .join("");
+  icons();
 }
 
 /* ---------------- Mobile Phones Store ---------------- */

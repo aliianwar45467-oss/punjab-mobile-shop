@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Phones for Sale — Brand New &amp; PTA Approved | Punjab Mobile Shop</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <meta name="description" content="Shop box-packed new smartphones and verified PTA-approved used phones with warranty at Punjab Mobile Shop, Rawalpindi." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#070d1a",
+            paper: "#f5f4ef",
+            saffron: "#ffb703"
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            display: ['"Sora"', '"Plus Jakarta Sans"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="text-slate-800 antialiased bg-[#f5f8ff]">
+
+  <!-- Top Info Bar -->
+  <div class="bg-ink text-slate-300 text-xs py-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#00c389]"></i>Main Asghar Mall Road, Opp. HBL Bank, Rawalpindi</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/923365202011" target="_blank" rel="noopener" class="hover:text-[#00c389] transition font-semibold flex items-center gap-1.5">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-[#25d366]"></i>+92 336 520 2011
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+      <a href="index.html" class="brand flex items-center shrink-0" aria-label="Punjab Mobile Shop home">
+        <img src="assets/logo.jpg" alt="Punjab Mobile Shop" class="h-12 sm:h-14 w-auto object-contain" />
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <a href="checkout.html" class="relative h-10 px-4 inline-flex items-center gap-2 rounded-full bg-[#00c389] hover:bg-[#00b07b] text-ink text-xs sm:text-sm font-extrabold transition">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Checkout</span>
+          <span id="ph-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-ink text-white text-[11px] font-bold">0</span>
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-ink text-xs sm:text-sm font-bold transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Phones Catalog -->
+  <main class="sec sec-phones !py-10 min-h-[calc(100vh-120px)]">
+    <div class="sec-glow"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="sec-head !mb-8">
+        <div>
+          <span class="sec-tag"><span class="sec-num">STORE</span>New &amp; PTA Approved</span>
+          <h1 class="sec-h2">Mobile Phones for Sale</h1>
+          <p class="sec-sub">Box-packed new smartphones and verified PTA-approved used phones with shop warranty.</p>
+        </div>
+        <div class="sec-aside !p-2.5">
+          <div class="relative w-full">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input id="ph-search" type="text" placeholder="Search Samsung, iPhone, Redmi..." class="field !rounded-xl !pl-11 !bg-white !border-transparent" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+        <div id="ph-brand-filters" class="flex flex-wrap gap-2">
+          <button data-brand="All" class="ph-brand-btn cat-btn active">All Brands</button>
+          <button data-brand="Samsung" class="ph-brand-btn cat-btn">Samsung</button>
+          <button data-brand="iPhone" class="ph-brand-btn cat-btn">iPhone</button>
+          <button data-brand="Xiaomi" class="ph-brand-btn cat-btn">Xiaomi</button>
+          <button data-brand="Infinix" class="ph-brand-btn cat-btn">Infinix</button>
+          <button data-brand="Tecno" class="ph-brand-btn cat-btn">Tecno</button>
+          <button data-brand="Vivo" class="ph-brand-btn cat-btn">Vivo</button>
+        </div>
+
+        <div id="ph-cond-filters" class="flex flex-wrap gap-2">
+          <button data-cond="All" class="ph-cond-btn cat-btn active">All Conditions</button>
+          <button data-cond="Brand New" class="ph-cond-btn cat-btn">Brand New</button>
+          <button data-cond="Used · PTA Approved" class="ph-cond-btn cat-btn">Used · PTA</button>
+        </div>
+      </div>
+
+      <div id="phones-page-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </main>
+
+  <footer class="bg-ink text-slate-400 text-xs py-6 px-4 text-center">
+    © <span id="year"></span> Punjab Mobile Shop — Main Asghar Mall Road, Rawalpindi.
+  </footer>
+
+  <div id="ph-toast" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg"></div>
+
+  <script src="store.js?v=11"></script>
+  <script src="phones.js?v=1"></script>
+</body>
+</html>
