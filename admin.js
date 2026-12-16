@@ -556,7 +556,11 @@ function renderAdminMediaGrid(prefix) {
       (url, idx) => `
       <div class="relative group aspect-square rounded-xl border ${idx === 0 ? "border-[#00a372] ring-2 ring-[#00a372]/20" : "border-slate-200"} bg-slate-50 overflow-hidden">
         <img src="${url}" alt="Media ${idx + 1}" onclick="setMainAdminImage('${prefix}', ${idx})" class="w-full h-full object-contain p-1 cursor-pointer" title="${idx === 0 ? "Main image" : "Click to set as Main"}" />
-        ${idx === 0 ? `<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#00a372] text-white text-[9px] font-bold">Main</span>` : ""}
+        ${
+          idx === 0
+            ? `<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#00a372] text-white text-[9px] font-bold shadow-sm">Main</span>`
+            : `<button type="button" onclick="setMainAdminImage('${prefix}', ${idx})" class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#0b1623]/85 hover:bg-[#00a372] text-white text-[9px] font-bold transition shadow-sm">Set Main</button>`
+        }
         <button type="button" onclick="removeAdminImage('${prefix}', ${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center opacity-90 hover:opacity-100">&times;</button>
       </div>`
     )
