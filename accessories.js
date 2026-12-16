@@ -110,21 +110,33 @@ function renderAccessories() {
       const stockText = outOfStock ? "Out of Stock" : stock <= 5 ? `Low Stock (${stock})` : `In Stock (${stock})`;
       const stockClass = outOfStock ? "bg-rose-100 text-rose-700" : stock <= 5 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800";
 
+      const imgs = p.images && p.images.length ? p.images : p.image ? [p.image] : [];
+      const mainImg = imgs[0] || "";
+      const thumbsHtml =
+        imgs.length > 1
+          ? `<div class="flex items-center gap-1.5 mb-3 overflow-x-auto">${imgs
+              .map(
+                (u, i) =>
+                  `<button type="button" onclick="document.getElementById('acc-img-${p.id}').src='${u}'" class="w-10 h-10 rounded-lg border ${i === 0 ? "border-amber-400" : "border-slate-200"} bg-slate-50 p-0.5 shrink-0 overflow-hidden"><img src="${u}" alt="" class="w-full h-full object-contain" /></button>`
+              )
+              .join("")}</div>`
+          : "";
+
       return `
       <div class="card p-6 flex flex-col justify-between bg-white">
         <div>
           ${
-            p.image
-              ? `<div class="mb-4 rounded-2xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center h-44 overflow-hidden"><img src="${p.image}" alt="${p.name}" class="max-h-full max-w-full object-contain" /></div>`
+            mainImg
+              ? `<div class="mb-3 rounded-2xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center h-44 overflow-hidden"><img id="acc-img-${p.id}" src="${mainImg}" alt="${p.name}" class="max-h-full max-w-full object-contain" /></div>${thumbsHtml}`
               : ""
           }
           <div class="flex items-start justify-between gap-3 mb-4">
             ${
-              p.image
+              mainImg
                 ? ""
                 : `<span class="icon-tile w-12 h-12 shrink-0" style="background:${p.tint || "#fff4d6"};color:${p.color || "#f59e0b"}"><i data-lucide="${p.icon || "package"}" class="w-6 h-6"></i></span>`
             }
-            <div class="flex flex-wrap items-center justify-end gap-1.5 ${p.image ? "w-full" : ""}">
+            <div class="flex flex-wrap items-center justify-end gap-1.5 ${mainImg ? "w-full" : ""}">
               ${p.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">${p.badge}</span>` : ""}
               <span class="px-2.5 py-0.5 rounded-full ${stockClass} text-[11px] font-bold">${stockText}</span>
             </div>

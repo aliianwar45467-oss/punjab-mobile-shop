@@ -185,11 +185,11 @@ function bindAdminEvents() {
   }
   const prodImgFile = document.getElementById("prod-image-file");
   if (prodImgFile) {
-    prodImgFile.addEventListener("change", () => uploadAdminImage("prod"));
+    prodImgFile.addEventListener("change", () => uploadAdminImages("prod"));
   }
   const phImgFile = document.getElementById("ph-image-file");
   if (phImgFile) {
-    phImgFile.addEventListener("change", () => uploadAdminImage("ph"));
+    phImgFile.addEventListener("change", () => uploadAdminImages("ph"));
   }
 
   const phoneForm = document.getElementById("phone-form");
@@ -198,6 +198,7 @@ function bindAdminEvents() {
       e.preventDefault();
       const idVal = document.getElementById("ph-id").value;
       const list = PMSStore.getPhones();
+      const imgs = [...(adminMedia.ph || [])];
       const phone = {
         id: idVal ? Number(idVal) : Date.now(),
         name: document.getElementById("ph-name").value.trim(),
@@ -208,7 +209,8 @@ function bindAdminEvents() {
         stock: Number(document.getElementById("ph-stock").value),
         badge: document.getElementById("ph-badge").value,
         warranty: document.getElementById("ph-warranty").value.trim(),
-        image: document.getElementById("ph-image").value.trim()
+        image: imgs[0] || "",
+        images: imgs
       };
       if (idVal) {
         const idx = list.findIndex((x) => x.id === Number(idVal));
@@ -230,6 +232,7 @@ function bindAdminEvents() {
     const style = CAT_STYLES[cat] || CAT_STYLES.Protection;
     const products = PMSStore.getProducts();
 
+    const imgs = [...(adminMedia.prod || [])];
     const item = {
       id: idVal ? Number(idVal) : Date.now(),
       name: document.getElementById("prod-name").value.trim(),
@@ -238,7 +241,8 @@ function bindAdminEvents() {
       stock: Number(document.getElementById("prod-stock").value),
       badge: document.getElementById("prod-badge").value.trim() || "In Stock",
       warranty: document.getElementById("prod-warranty").value.trim(),
-      image: document.getElementById("prod-image").value.trim(),
+      image: imgs[0] || "",
+      images: imgs,
       icon: style.icon,
       tint: style.tint,
       color: style.color
@@ -530,50 +534,89 @@ function renderProducts() {
   if (window.lucide) lucide.createIcons();
 }
 
-function setAdminImagePreview(prefix, url) {
-  const hidden = document.getElementById(`${prefix}-image`);
-  const wrap = document.getElementById(`${prefix}-image-preview`);
-  const img = document.getElementById(`${prefix}-image-img`);
+const adminMedia = { prod: [], ph: [] };
+const MAX_MEDIA_IMAGES = 6;
+
+function renderAdminMediaGrid(prefix) {
+  const grid = document.getElementById(`${prefix}-media-grid`);
   const status = document.getElementById(`${prefix}-image-status`);
-  if (hidden) hidden.value = url || "";
-  if (url && wrap && img) {
-    img.src = url;
-    wrap.classList.remove("hidden");
-    if (status) status.textContent = "Image ready";
-  } else if (wrap && img) {
-    img.src = "";
-    wrap.classList.add("hidden");
-    if (status) status.textContent = "JPG, PNG, or WebP";
+  const list = adminMedia[prefix] || [];
+  if (status) {
+    status.textContent = list.length ? `${list.length}/${MAX_MEDIA_IMAGES} image${list.length > 1 ? "s" : ""}` : `Up to ${MAX_MEDIA_IMAGES} images`;
   }
+  if (!grid) return;
+  if (list.length === 0) {
+    grid.innerHTML = "";
+    grid.classList.add("hidden");
+    return;
+  }
+  grid.classList.remove("hidden");
+  grid.innerHTML = list
+    .map(
+      (url, idx) => `
+      <div class="relative group aspect-square rounded-xl border ${idx === 0 ? "border-[#00a372] ring-2 ring-[#00a372]/20" : "border-slate-200"} bg-slate-50 overflow-hidden">
+        <img src="${url}" alt="Media ${idx + 1}" onclick="setMainAdminImage('${prefix}', ${idx})" class="w-full h-full object-contain p-1 cursor-pointer" title="${idx === 0 ? "Main image" : "Click to set as Main"}" />
+        ${idx === 0 ? `<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#00a372] text-white text-[9px] font-bold">Main</span>` : ""}
+        <button type="button" onclick="removeAdminImage('${prefix}', ${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center opacity-90 hover:opacity-100">&times;</button>
+      </div>`
+    )
+    .join("");
 }
 
-function clearAdminImage(prefix) {
-  const fileEl = document.getElementById(`${prefix}-image-file`);
-  if (fileEl) fileEl.value = "";
-  setAdminImagePreview(prefix, "");
+function setAdminMediaList(prefix, urls) {
+  adminMedia[prefix] = Array.isArray(urls) ? urls.filter(Boolean).slice(0, MAX_MEDIA_IMAGES) : [];
+  renderAdminMediaGrid(prefix);
 }
 
-async function uploadAdminImage(prefix) {
+function setMainAdminImage(prefix, idx) {
+  const list = adminMedia[prefix];
+  if (!list || idx <= 0 || idx >= list.length) return;
+  const [picked] = list.splice(idx, 1);
+  list.unshift(picked);
+  renderAdminMediaGrid(prefix);
+  showAdminToast("Main image updated.");
+}
+
+function removeAdminImage(prefix, idx) {
+  if (!adminMedia[prefix]) return;
+  adminMedia[prefix].splice(idx, 1);
+  renderAdminMediaGrid(prefix);
+}
+
+async function uploadAdminImages(prefix) {
   const fileEl = document.getElementById(`${prefix}-image-file`);
   const status = document.getElementById(`${prefix}-image-status`);
-  const file = fileEl && fileEl.files && fileEl.files[0];
-  if (!file) return;
-  if (status) status.textContent = "Uploading image...";
-  try {
-    const fd = new FormData();
-    fd.append("file", file);
-    const res = await fetch("upload.php", { method: "POST", body: fd });
-    const data = await res.json();
-    if (res.ok && data.ok && data.fileUrl) {
-      setAdminImagePreview(prefix, data.fileUrl);
-      showAdminToast("Picture uploaded!");
-    } else {
-      if (status) status.textContent = data.error || "Upload failed";
-      showAdminToast(data.error || "Picture upload failed.");
-    }
-  } catch (err) {
-    if (status) status.textContent = "Upload error";
-    showAdminToast("Could not upload picture.");
+  const files = fileEl && fileEl.files ? Array.from(fileEl.files) : [];
+  if (files.length === 0) return;
+
+  const remaining = MAX_MEDIA_IMAGES - (adminMedia[prefix]?.length || 0);
+  if (remaining <= 0) {
+    showAdminToast(`Maximum ${MAX_MEDIA_IMAGES} images allowed.`);
+    fileEl.value = "";
+    return;
+  }
+  const toUpload = files.slice(0, remaining);
+  if (status) status.textContent = `Uploading ${toUpload.length} image(s)...`;
+
+  let uploadedCount = 0;
+  for (const file of toUpload) {
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("upload.php", { method: "POST", body: fd });
+      const data = await res.json();
+      if (res.ok && data.ok && data.fileUrl) {
+        adminMedia[prefix].push(data.fileUrl);
+        uploadedCount++;
+      }
+    } catch (err) {}
+  }
+  fileEl.value = "";
+  renderAdminMediaGrid(prefix);
+  if (uploadedCount > 0) {
+    showAdminToast(`Uploaded ${uploadedCount} image${uploadedCount > 1 ? "s" : ""}!`);
+  } else {
+    showAdminToast("Could not upload image(s).");
   }
 }
 
@@ -581,7 +624,7 @@ function openProductModal(id = null) {
   const form = document.getElementById("product-form");
   form.reset();
   document.getElementById("prod-id").value = "";
-  clearAdminImage("prod");
+  setAdminMediaList("prod", []);
   document.getElementById("product-modal-title").textContent = id ? "Edit Product" : "Add Product";
 
   if (id) {
@@ -594,12 +637,13 @@ function openProductModal(id = null) {
       document.getElementById("prod-stock").value = p.stock ?? 10;
       document.getElementById("prod-badge").value = p.badge || "In Stock";
       document.getElementById("prod-warranty").value = p.warranty;
-      setAdminImagePreview("prod", p.image || "");
+      setAdminMediaList("prod", p.images && p.images.length ? p.images : p.image ? [p.image] : []);
     }
   }
   const modal = document.getElementById("product-modal");
   modal.classList.remove("hidden");
   modal.classList.add("flex");
+  if (window.lucide) lucide.createIcons();
 }
 
 function deleteProduct(id) {
@@ -653,7 +697,7 @@ function openPhoneModal(id = null) {
   const form = document.getElementById("phone-form");
   form.reset();
   document.getElementById("ph-id").value = "";
-  clearAdminImage("ph");
+  setAdminMediaList("ph", []);
   document.getElementById("phone-modal-title").textContent = id ? "Edit Mobile Phone" : "Add Mobile Phone";
   if (id) {
     const ph = PMSStore.getPhones().find((x) => x.id === id);
@@ -662,7 +706,7 @@ function openPhoneModal(id = null) {
       document.getElementById("ph-name").value = ph.name;
       document.getElementById("ph-brand").value = ph.brand;
       document.getElementById("ph-cond").value = ph.condition;
-      setAdminImagePreview("ph", ph.image || "");
+      setAdminMediaList("ph", ph.images && ph.images.length ? ph.images : ph.image ? [ph.image] : []);
       document.getElementById("ph-specs").value = ph.specs;
       document.getElementById("ph-price").value = ph.price;
       document.getElementById("ph-stock").value = ph.stock ?? 1;

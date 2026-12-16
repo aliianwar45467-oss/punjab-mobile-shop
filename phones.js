@@ -125,21 +125,33 @@ function renderPhonesPage() {
       const outOfStock = stock <= 0;
       const condClass = ph.condition === "Brand New" ? "bg-emerald-100 text-emerald-800" : "bg-sky-100 text-sky-800";
 
+      const imgs = ph.images && ph.images.length ? ph.images : ph.image ? [ph.image] : [];
+      const mainImg = imgs[0] || "";
+      const thumbsHtml =
+        imgs.length > 1
+          ? `<div class="flex items-center gap-1.5 mb-3 overflow-x-auto">${imgs
+              .map(
+                (u, i) =>
+                  `<button type="button" onclick="document.getElementById('ph-img-${ph.id}').src='${u}'" class="w-10 h-10 rounded-lg border ${i === 0 ? "border-blue-400" : "border-slate-200"} bg-slate-50 p-0.5 shrink-0 overflow-hidden"><img src="${u}" alt="" class="w-full h-full object-contain" /></button>`
+              )
+              .join("")}</div>`
+          : "";
+
       return `
       <div class="card p-6 flex flex-col justify-between bg-white">
         <div>
           ${
-            ph.image
-              ? `<div class="mb-4 rounded-2xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center h-44 overflow-hidden"><img src="${ph.image}" alt="${ph.name}" class="max-h-full max-w-full object-contain" /></div>`
+            mainImg
+              ? `<div class="mb-3 rounded-2xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center h-44 overflow-hidden"><img id="ph-img-${ph.id}" src="${mainImg}" alt="${ph.name}" class="max-h-full max-w-full object-contain" /></div>${thumbsHtml}`
               : ""
           }
           <div class="flex items-start justify-between gap-2 mb-4">
             ${
-              ph.image
+              mainImg
                 ? ""
                 : `<span class="icon-tile w-12 h-12 bg-blue-50 text-blue-600 shrink-0"><i data-lucide="smartphone" class="w-6 h-6"></i></span>`
             }
-            <div class="flex flex-wrap items-center justify-end gap-1.5 ${ph.image ? "w-full" : ""}">
+            <div class="flex flex-wrap items-center justify-end gap-1.5 ${mainImg ? "w-full" : ""}">
               <span class="px-2.5 py-0.5 rounded-full ${condClass} text-[11px] font-bold">${ph.condition}</span>
               ${ph.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">${ph.badge}</span>` : ""}
             </div>
