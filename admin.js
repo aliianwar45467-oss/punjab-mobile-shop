@@ -183,6 +183,15 @@ function bindAdminEvents() {
       renderServices();
     });
   }
+  const prodImgFile = document.getElementById("prod-image-file");
+  if (prodImgFile) {
+    prodImgFile.addEventListener("change", () => uploadAdminImage("prod"));
+  }
+  const phImgFile = document.getElementById("ph-image-file");
+  if (phImgFile) {
+    phImgFile.addEventListener("change", () => uploadAdminImage("ph"));
+  }
+
   const phoneForm = document.getElementById("phone-form");
   if (phoneForm) {
     phoneForm.addEventListener("submit", (e) => {
@@ -198,7 +207,8 @@ function bindAdminEvents() {
         price: Number(document.getElementById("ph-price").value),
         stock: Number(document.getElementById("ph-stock").value),
         badge: document.getElementById("ph-badge").value,
-        warranty: document.getElementById("ph-warranty").value.trim()
+        warranty: document.getElementById("ph-warranty").value.trim(),
+        image: document.getElementById("ph-image").value.trim()
       };
       if (idVal) {
         const idx = list.findIndex((x) => x.id === Number(idVal));
@@ -228,6 +238,7 @@ function bindAdminEvents() {
       stock: Number(document.getElementById("prod-stock").value),
       badge: document.getElementById("prod-badge").value.trim() || "In Stock",
       warranty: document.getElementById("prod-warranty").value.trim(),
+      image: document.getElementById("prod-image").value.trim(),
       icon: style.icon,
       tint: style.tint,
       color: style.color
@@ -490,11 +501,14 @@ function renderProducts() {
             ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">${stock} left (Low)</span>`
             : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${stock} in stock</span>`;
         const st = CAT_STYLES[p.category] || CAT_STYLES.Protection;
+        const thumbHtml = p.image
+          ? `<img src="${p.image}" alt="${p.name}" class="w-9 h-9 rounded-lg object-contain bg-slate-50 border border-slate-200 shrink-0" />`
+          : `<span class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:${p.tint || st.tint};color:${p.color || st.color}"><i data-lucide="${p.icon || st.icon}" class="w-4 h-4"></i></span>`;
         return `
       <tr class="hover:bg-slate-50">
         <td class="py-3 px-4">
           <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:${p.tint || st.tint};color:${p.color || st.color}"><i data-lucide="${p.icon || st.icon}" class="w-4 h-4"></i></span>
+            ${thumbHtml}
             <div>
               <div class="font-bold text-[#0b1623]">${p.name}</div>
               <div class="text-[11px] text-slate-400">${p.warranty}</div>
@@ -516,10 +530,58 @@ function renderProducts() {
   if (window.lucide) lucide.createIcons();
 }
 
+function setAdminImagePreview(prefix, url) {
+  const hidden = document.getElementById(`${prefix}-image`);
+  const wrap = document.getElementById(`${prefix}-image-preview`);
+  const img = document.getElementById(`${prefix}-image-img`);
+  const status = document.getElementById(`${prefix}-image-status`);
+  if (hidden) hidden.value = url || "";
+  if (url && wrap && img) {
+    img.src = url;
+    wrap.classList.remove("hidden");
+    if (status) status.textContent = "Image ready";
+  } else if (wrap && img) {
+    img.src = "";
+    wrap.classList.add("hidden");
+    if (status) status.textContent = "JPG, PNG, or WebP";
+  }
+}
+
+function clearAdminImage(prefix) {
+  const fileEl = document.getElementById(`${prefix}-image-file`);
+  if (fileEl) fileEl.value = "";
+  setAdminImagePreview(prefix, "");
+}
+
+async function uploadAdminImage(prefix) {
+  const fileEl = document.getElementById(`${prefix}-image-file`);
+  const status = document.getElementById(`${prefix}-image-status`);
+  const file = fileEl && fileEl.files && fileEl.files[0];
+  if (!file) return;
+  if (status) status.textContent = "Uploading image...";
+  try {
+    const fd = new FormData();
+    fd.append("file", file);
+    const res = await fetch("upload.php", { method: "POST", body: fd });
+    const data = await res.json();
+    if (res.ok && data.ok && data.fileUrl) {
+      setAdminImagePreview(prefix, data.fileUrl);
+      showAdminToast("Picture uploaded!");
+    } else {
+      if (status) status.textContent = data.error || "Upload failed";
+      showAdminToast(data.error || "Picture upload failed.");
+    }
+  } catch (err) {
+    if (status) status.textContent = "Upload error";
+    showAdminToast("Could not upload picture.");
+  }
+}
+
 function openProductModal(id = null) {
   const form = document.getElementById("product-form");
   form.reset();
   document.getElementById("prod-id").value = "";
+  clearAdminImage("prod");
   document.getElementById("product-modal-title").textContent = id ? "Edit Product" : "Add Product";
 
   if (id) {
@@ -532,6 +594,7 @@ function openProductModal(id = null) {
       document.getElementById("prod-stock").value = p.stock ?? 10;
       document.getElementById("prod-badge").value = p.badge || "In Stock";
       document.getElementById("prod-warranty").value = p.warranty;
+      setAdminImagePreview("prod", p.image || "");
     }
   }
   const modal = document.getElementById("product-modal");
@@ -565,8 +628,13 @@ function renderPhonesAdmin() {
         (ph) => `
       <tr class="hover:bg-slate-50">
         <td class="py-3 px-4">
-          <div class="font-bold text-[#0b1623]">${ph.name}</div>
-          <div class="text-[11px] text-slate-400">${ph.specs}</div>
+          <div class="flex items-center gap-3">
+            ${ph.image ? `<img src="${ph.image}" alt="${ph.name}" class="w-9 h-9 rounded-lg object-contain bg-slate-50 border border-slate-200 shrink-0" />` : ""}
+            <div>
+              <div class="font-bold text-[#0b1623]">${ph.name}</div>
+              <div class="text-[11px] text-slate-400">${ph.specs}</div>
+            </div>
+          </div>
         </td>
         <td class="py-3 px-4 font-semibold">${ph.brand}</td>
         <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700">${ph.condition}</span></td>
@@ -585,6 +653,7 @@ function openPhoneModal(id = null) {
   const form = document.getElementById("phone-form");
   form.reset();
   document.getElementById("ph-id").value = "";
+  clearAdminImage("ph");
   document.getElementById("phone-modal-title").textContent = id ? "Edit Mobile Phone" : "Add Mobile Phone";
   if (id) {
     const ph = PMSStore.getPhones().find((x) => x.id === id);
@@ -593,6 +662,7 @@ function openPhoneModal(id = null) {
       document.getElementById("ph-name").value = ph.name;
       document.getElementById("ph-brand").value = ph.brand;
       document.getElementById("ph-cond").value = ph.condition;
+      setAdminImagePreview("ph", ph.image || "");
       document.getElementById("ph-specs").value = ph.specs;
       document.getElementById("ph-price").value = ph.price;
       document.getElementById("ph-stock").value = ph.stock ?? 1;

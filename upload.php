@@ -23,7 +23,7 @@ if ($file['size'] > $maxBytes) {
 
 $origName = basename($file['name']);
 $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
-$allowed = ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'];
+$allowed = ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png', 'webp'];
 if (!in_array($ext, $allowed, true)) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'Unsupported file type']);

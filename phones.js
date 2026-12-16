@@ -128,11 +128,18 @@ function renderPhonesPage() {
       return `
       <div class="card p-6 flex flex-col justify-between bg-white">
         <div>
+          ${
+            ph.image
+              ? `<div class="mb-4 rounded-2xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center h-44 overflow-hidden"><img src="${ph.image}" alt="${ph.name}" class="max-h-full max-w-full object-contain" /></div>`
+              : ""
+          }
           <div class="flex items-start justify-between gap-2 mb-4">
-            <span class="icon-tile w-12 h-12 bg-blue-50 text-blue-600 shrink-0">
-              <i data-lucide="smartphone" class="w-6 h-6"></i>
-            </span>
-            <div class="flex flex-wrap items-center justify-end gap-1.5">
+            ${
+              ph.image
+                ? ""
+                : `<span class="icon-tile w-12 h-12 bg-blue-50 text-blue-600 shrink-0"><i data-lucide="smartphone" class="w-6 h-6"></i></span>`
+            }
+            <div class="flex flex-wrap items-center justify-end gap-1.5 ${ph.image ? "w-full" : ""}">
               <span class="px-2.5 py-0.5 rounded-full ${condClass} text-[11px] font-bold">${ph.condition}</span>
               ${ph.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">${ph.badge}</span>` : ""}
             </div>
