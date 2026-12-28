@@ -2,12 +2,37 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
-$dataDir = __DIR__ . '/data';
-$dbFile = $dataDir . '/db.json';
+$localDataDir = __DIR__ . '/data';
+$parentDir = dirname(__DIR__);
+$persistentDir = $parentDir . '/pms_data';
+$storageMode = 'local';
 
-if (!is_dir($dataDir)) {
-    mkdir($dataDir, 0755, true);
+if (@is_dir($persistentDir) && @is_writable($persistentDir)) {
+    $dataDir = $persistentDir;
+    $storageMode = 'persistent';
+} elseif (@is_writable($parentDir) && (@mkdir($persistentDir, 0755, true) || @is_dir($persistentDir))) {
+    $dataDir = $persistentDir;
+    $storageMode = 'persistent';
+} else {
+    $dataDir = $localDataDir;
 }
+
+if (!@is_dir($dataDir)) {
+    @mkdir($dataDir, 0755, true);
+}
+
+// One-time migration from local /data into persistent /pms_data (so existing records aren't lost)
+if ($storageMode === 'persistent' && @is_dir($localDataDir)) {
+    foreach (['db.json', 'traffic.json', 'geo_cache.json'] as $fname) {
+        $src = $localDataDir . '/' . $fname;
+        $dst = $dataDir . '/' . $fname;
+        if (@file_exists($src) && !@file_exists($dst)) {
+            @copy($src, $dst);
+        }
+    }
+}
+
+$dbFile = $dataDir . '/db.json';
 
 $allowedCollections = ['products', 'phones', 'packages', 'orders', 'services', 'prints', 'settings'];
 $action = $_GET['action'] ?? '';
@@ -176,8 +201,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
     foreach ($recentList as $v) {
         $cityLabel = trim(($v['city'] ?? 'Unknown') . (!empty($v['country']) && $v['country'] !== 'Pakistan' ? ', ' . $v['country'] : ''));
         $cityCounts[$cityLabel] = ($cityCounts[$cityLabel] ?? 0) + 1;
-        $pg = $v['page'] ?? 'Home';
-        $pageCounts[$pg] = ($pageCounts[$pg] ?? 0) + ($v['hits'] ?? 1);
         $src = $v['referrer'] ?? 'Direct';
         $sourceCounts[$src] = ($sourceCounts[$src] ?? 0) + 1;
         $dev = $v['device'] ?? 'Desktop';
@@ -187,12 +210,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
             $deviceCounts['Desktop']++;
         }
     }
-    arsort($cityCounts);
-    arsort($pageCounts);
-    arsort($sourceCounts);
 
     $rangeViews = 0;
     $rangeUniqueSet = [];
+    $hasDailyPages = false;
     for ($i = $days - 1; $i >= 0; $i--) {
         $dKey = gmdate('Y-m-d', $pktNow - ($i * 86400));
         $dEntry = $t['daily'][$dKey] ?? null;
@@ -203,11 +224,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'traffic') {
                     $rangeUniqueSet[$uid] = true;
                 }
             }
+            if (isset($dEntry['pages']) && is_array($dEntry['pages'])) {
+                $hasDailyPages = true;
+                foreach ($dEntry['pages'] as $pgName => $pgHits) {
+                    $pageCounts[$pgName] = ($pageCounts[$pgName] ?? 0) + (int)$pgHits;
+                }
+            }
         }
     }
+    if (!$hasDailyPages) {
+        foreach ($recentList as $v) {
+            $pg = $v['page'] ?? 'Home';
+            $pageCounts[$pg] = ($pageCounts[$pg] ?? 0) + ($v['hits'] ?? 1);
+        }
+    }
+    arsort($cityCounts);
+    arsort($pageCounts);
+    arsort($sourceCounts);
 
     echo json_encode([
         'ok' => true,
+        'storageMode' => $storageMode,
         'serverTime' => $now,
         'range' => $range,
         'liveCount' => count($liveList),
@@ -260,18 +297,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!isset($t['daily']) || !is_array($t['daily'])) $t['daily'] = [];
             if (!isset($t['totalViews'])) $t['totalViews'] = 0;
 
+            if (!isset($t['daily'][$todayKey])) {
+                $t['daily'][$todayKey] = ['views' => 0, 'uniqueIds' => [], 'pages' => []];
+            }
+            if (!isset($t['daily'][$todayKey]['pages']) || !is_array($t['daily'][$todayKey]['pages'])) {
+                $t['daily'][$todayKey]['pages'] = [];
+            }
+
             $existing = $t['visitors'][$vid] ?? null;
             $hits = $existing ? (int)($existing['hits'] ?? 1) : 0;
             if ($isNewView || !$existing) {
                 $hits += 1;
                 $t['totalViews'] += 1;
-                if (!isset($t['daily'][$todayKey])) {
-                    $t['daily'][$todayKey] = ['views' => 0, 'uniqueIds' => []];
-                }
                 $t['daily'][$todayKey]['views'] += 1;
-            }
-            if (!isset($t['daily'][$todayKey])) {
-                $t['daily'][$todayKey] = ['views' => 0, 'uniqueIds' => []];
+                $t['daily'][$todayKey]['pages'][$page] = (int)($t['daily'][$todayKey]['pages'][$page] ?? 0) + 1;
             }
             if (!in_array($vid, $t['daily'][$todayKey]['uniqueIds'], true)) {
                 $t['daily'][$todayKey]['uniqueIds'][] = $vid;
