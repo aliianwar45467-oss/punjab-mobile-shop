@@ -114,7 +114,17 @@
 
   <div id="ph-toast" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg"></div>
 
+  <!-- Shopify-style Phone Quick-View Modal -->
+  <div id="ph-quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <button type="button" onclick="closePhQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center shadow-sm" aria-label="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="ph-qv-body" class="grid md:grid-cols-2"></div>
+    </div>
+  </div>
+
   <script src="store.js?v=11"></script>
-  <script src="phones.js?v=3"></script>
+  <script src="phones.js?v=4"></script>
 </body>
 </html>

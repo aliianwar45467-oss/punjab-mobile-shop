@@ -1226,33 +1226,35 @@ function renderFeaturedPhones() {
   if (!grid || !window.PMSStore) return;
   const items = PMSStore.getPhones().slice(0, 3);
   grid.innerHTML = items
-    .map(
-      (ph) => `
-      <a href="phones.html" class="card p-5 flex flex-col justify-between hover:border-blue-300 transition">
+    .map((ph) => {
+      const imgs = ph.images && ph.images.length ? ph.images : ph.image ? [ph.image] : [];
+      const mainImg = imgs[0] || "";
+      const condClass = ph.condition === "Brand New" ? "bg-emerald-600 text-white" : "bg-sky-600 text-white";
+      const mediaHtml = mainImg
+        ? `<div class="relative w-full aspect-[4/3] bg-slate-100 overflow-hidden">
+             <img src="${mainImg}" alt="${ph.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full ${condClass} text-[10px] font-extrabold shadow-sm">${ph.condition}</span>
+           </div>`
+        : `<div class="relative w-full aspect-[4/3] bg-blue-50/70 flex items-center justify-center">
+             <i data-lucide="smartphone" class="w-14 h-14 text-blue-600"></i>
+             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full ${condClass} text-[10px] font-extrabold shadow-sm">${ph.condition}</span>
+           </div>`;
+      return `
+      <a href="phones.html" class="group bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden flex flex-col justify-between">
         <div>
-          ${
-            ph.image
-              ? `<div class="mb-3 rounded-xl bg-slate-50 border border-slate-100 p-2 flex items-center justify-center h-36 overflow-hidden"><img src="${ph.image}" alt="${ph.name}" class="max-h-full max-w-full object-contain" /></div>`
-              : ""
-          }
-          <div class="flex items-center justify-between gap-2 mb-3">
-            ${
-              ph.image
-                ? ""
-                : `<span class="icon-tile w-10 h-10 bg-blue-50 text-blue-600"><i data-lucide="smartphone" class="w-5 h-5"></i></span>`
-            }
-            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[11px] font-bold">${ph.condition}</span>
+          ${mediaHtml}
+          <div class="p-5 pb-3">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">${ph.brand}</div>
+            <h3 class="font-display font-bold text-base text-ink leading-snug group-hover:text-blue-700 transition">${ph.name}</h3>
+            <div class="text-xs text-slate-500 mt-1.5 line-clamp-2">${ph.specs || ""}</div>
           </div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">${ph.brand}</div>
-          <h3 class="font-display font-bold text-base text-ink leading-snug">${ph.name}</h3>
-          <div class="text-xs text-slate-500 mt-2 line-clamp-2">${ph.specs || ""}</div>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+        <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
           <span class="text-[11px] font-semibold text-slate-400">View Details</span>
           <span class="font-display text-xl font-extrabold text-ink">Rs. ${Number(ph.price).toLocaleString()}</span>
         </div>
-      </a>`
-    )
+      </a>`;
+    })
     .join("");
   icons();
 }
