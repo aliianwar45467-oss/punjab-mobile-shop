@@ -1189,33 +1189,34 @@ function renderFeaturedAccessories() {
   if (!grid || !window.PMSStore) return;
   const items = PMSStore.getProducts().slice(0, 3);
   grid.innerHTML = items
-    .map(
-      (p) => `
-      <a href="accessories.html" class="card p-5 flex flex-col justify-between hover:border-amber-300 transition">
+    .map((p) => {
+      const imgs = p.images && p.images.length ? p.images : p.image ? [p.image] : [];
+      const mainImg = imgs[0] || "";
+      const mediaHtml = mainImg
+        ? `<div class="relative w-full aspect-[4/3] bg-slate-100 overflow-hidden">
+             <img src="${mainImg}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+             ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-ink text-[10px] font-extrabold shadow-sm">${p.badge}</span>` : ""}
+           </div>`
+        : `<div class="relative w-full aspect-[4/3] flex items-center justify-center" style="background:${p.tint || "#fff4d6"}">
+             <i data-lucide="${p.icon || "package"}" class="w-14 h-14" style="color:${p.color || "#f59e0b"}"></i>
+             ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-ink text-[10px] font-extrabold shadow-sm">${p.badge}</span>` : ""}
+           </div>`;
+      return `
+      <a href="accessories.html" class="group bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-amber-300 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden flex flex-col justify-between">
         <div>
-          ${
-            p.image
-              ? `<div class="mb-3 rounded-xl bg-slate-50 border border-slate-100 p-2 flex items-center justify-center h-36 overflow-hidden"><img src="${p.image}" alt="${p.name}" class="max-h-full max-w-full object-contain" /></div>`
-              : ""
-          }
-          <div class="flex items-center justify-between gap-2 mb-3">
-            ${
-              p.image
-                ? ""
-                : `<span class="icon-tile w-10 h-10" style="background:${p.tint || "#fff4d6"};color:${p.color || "#f59e0b"}"><i data-lucide="${p.icon || "package"}" class="w-5 h-5"></i></span>`
-            }
-            ${p.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold">${p.badge}</span>` : ""}
+          ${mediaHtml}
+          <div class="p-5 pb-3">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1">${p.category}</div>
+            <h3 class="font-display font-bold text-base text-ink leading-snug group-hover:text-amber-700 transition">${p.name}</h3>
+            <div class="text-xs text-slate-500 mt-1.5">${p.warranty || "Shop Warranty"}</div>
           </div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1">${p.category}</div>
-          <h3 class="font-display font-bold text-base text-ink leading-snug">${p.name}</h3>
-          <div class="text-xs text-slate-500 mt-2">${p.warranty || "Shop Warranty"}</div>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+        <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
           <span class="text-[11px] font-semibold text-slate-400">View &amp; Order</span>
           <span class="font-display text-xl font-extrabold text-ink">Rs. ${Number(p.price).toLocaleString()}</span>
         </div>
-      </a>`
-    )
+      </a>`;
+    })
     .join("");
   icons();
 }
