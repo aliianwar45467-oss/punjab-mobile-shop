@@ -30,9 +30,20 @@ if (!in_array($ext, $allowed, true)) {
     exit;
 }
 
-$uploadDir = __DIR__ . '/uploads';
-if (!is_dir($uploadDir)) {
-    mkdir($uploadDir, 0755, true);
+$localUploadDir = __DIR__ . '/uploads';
+$parentDir = dirname(__DIR__);
+$persistentUploadDir = $parentDir . '/pms_uploads';
+
+if (@is_dir($persistentUploadDir) && @is_writable($persistentUploadDir)) {
+    $uploadDir = $persistentUploadDir;
+} elseif (@is_writable($parentDir) && (@mkdir($persistentUploadDir, 0755, true) || @is_dir($persistentUploadDir))) {
+    $uploadDir = $persistentUploadDir;
+} else {
+    $uploadDir = $localUploadDir;
+}
+
+if (!@is_dir($uploadDir)) {
+    @mkdir($uploadDir, 0755, true);
 }
 
 $safeBase = preg_replace('/[^a-zA-Z0-9_-]/', '_', pathinfo($origName, PATHINFO_FILENAME));
